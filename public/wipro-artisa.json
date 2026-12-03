@@ -1,0 +1,2454 @@
+{
+ "brand": "Wipro",
+ "range": "Artisa",
+ "source": "Wipro North-West Artisa price list, pages 07, 09, 11",
+ "priceNote": "MRP in INR. Silver Grey and Galaxy Black share one price; plates also share it with Champagne Gold.",
+ "colors": {
+  "White": "#F7F7F4",
+  "Silver Grey": "#A9ABAE",
+  "Galaxy Black": "#2B2B2F",
+  "Champagne Gold": "#D6BD8A",
+  "Back Grid": "#5A5A5A",
+  "Aqua Green": "#7CC6B6",
+  "Frozen Matt": "#DCE4E8",
+  "Dapper Black": "#151515",
+  "Abstract Silver": "#C3C5C8",
+  "Retro Bronze": "#8A5A34",
+  "Natural Teak": "#B57B45",
+  "Cherry Mahogany": "#6B2A1E"
+ },
+ "groups": [
+  {
+   "id": "switches",
+   "name": "Switches"
+  },
+  {
+   "id": "flat-switches",
+   "name": "Flat Switches"
+  },
+  {
+   "id": "sockets",
+   "name": "Sockets"
+  },
+  {
+   "id": "fan-dimmers",
+   "name": "Fan Regulators & Dimmers"
+  },
+  {
+   "id": "hospitality",
+   "name": "Hospitality & Accessories"
+  },
+  {
+   "id": "safety",
+   "name": "Safety Devices"
+  },
+  {
+   "id": "plates",
+   "name": "Plates"
+  },
+  {
+   "id": "back-grid",
+   "name": "Back Grid Frames"
+  },
+  {
+   "id": "designer-plates",
+   "name": "Designer Plates (Glass / Metal / Wood)"
+  }
+ ],
+ "items": [
+  {
+   "id": "R0110",
+   "code": "R0110",
+   "name": "6A 1 Way Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0110",
+     "mrp": 235
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0110",
+     "mrp": 295
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0110",
+     "mrp": 295
+    }
+   ]
+  },
+  {
+   "id": "R0111",
+   "code": "R0111",
+   "name": "6A 1 Way Switch with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0111",
+     "mrp": 385
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0111",
+     "mrp": 455
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0111",
+     "mrp": 455
+    }
+   ]
+  },
+  {
+   "id": "R0210",
+   "code": "R0210",
+   "name": "6A 2 Way Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0210",
+     "mrp": 370
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0210",
+     "mrp": 465
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0210",
+     "mrp": 465
+    }
+   ]
+  },
+  {
+   "id": "R0130",
+   "code": "R0130",
+   "name": "16A 1 Way Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0130",
+     "mrp": 420
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0130",
+     "mrp": 515
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0130",
+     "mrp": 515
+    }
+   ]
+  },
+  {
+   "id": "R0131",
+   "code": "R0131",
+   "name": "16A 1 Way Switch with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0131",
+     "mrp": 510
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0131",
+     "mrp": 570
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0131",
+     "mrp": 570
+    }
+   ]
+  },
+  {
+   "id": "R0230",
+   "code": "R0230",
+   "name": "16A 2 Way Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0230",
+     "mrp": 535
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0230",
+     "mrp": 635
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0230",
+     "mrp": 635
+    }
+   ]
+  },
+  {
+   "id": "R0132",
+   "code": "R0132",
+   "name": "16A 1 Way Mega Switch",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0132",
+     "mrp": 525
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0132",
+     "mrp": 630
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0132",
+     "mrp": 630
+    }
+   ]
+  },
+  {
+   "id": "R0133",
+   "code": "R0133",
+   "name": "16A 1 Way Mega Switch with Indicator",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0133",
+     "mrp": 605
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0133",
+     "mrp": 735
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0133",
+     "mrp": 735
+    }
+   ]
+  },
+  {
+   "id": "R0233",
+   "code": "R0233",
+   "name": "16A 2 Way Mega Switch with Indicator",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0233",
+     "mrp": 715
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0233",
+     "mrp": 865
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0233",
+     "mrp": 865
+    }
+   ]
+  },
+  {
+   "id": "R0150",
+   "code": "R0150",
+   "name": "25A 1 Way Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0150",
+     "mrp": 565
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0150",
+     "mrp": 690
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0150",
+     "mrp": 690
+    }
+   ]
+  },
+  {
+   "id": "R0151",
+   "code": "R0151",
+   "name": "25A 1 Way Switch with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0151",
+     "mrp": 645
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0151",
+     "mrp": 760
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0151",
+     "mrp": 760
+    }
+   ]
+  },
+  {
+   "id": "R0171",
+   "code": "R0171",
+   "name": "32A DP Switch with Indicator",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "8/160",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0171",
+     "mrp": 1480
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0171",
+     "mrp": 1605
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0171",
+     "mrp": 1605
+    }
+   ]
+  },
+  {
+   "id": "R0310",
+   "code": "R0310",
+   "name": "6A Bell Push Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0310",
+     "mrp": 380
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0310",
+     "mrp": 465
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0310",
+     "mrp": 465
+    }
+   ]
+  },
+  {
+   "id": "R0311",
+   "code": "R0311",
+   "name": "6A Bell Push Switch with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0311",
+     "mrp": 485
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0311",
+     "mrp": 600
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0311",
+     "mrp": 600
+    }
+   ]
+  },
+  {
+   "id": "R0341",
+   "code": "R0341",
+   "name": "6A Mega Bell Push with Indicator Palm",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0341",
+     "mrp": 580
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0341",
+     "mrp": 715
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0341",
+     "mrp": 715
+    }
+   ]
+  },
+  {
+   "id": "R0271",
+   "code": "R0271",
+   "name": "32A 2 Way DP Master W1",
+   "group": "switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "8/160",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0271",
+     "mrp": 1965
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0271",
+     "mrp": 2085
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0271",
+     "mrp": 2085
+    }
+   ]
+  },
+  {
+   "id": "R0330",
+   "code": "R0330",
+   "name": "10A 1M Intermediate Switch",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R0330",
+     "mrp": 2260
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R0330",
+     "mrp": 2430
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R0330",
+     "mrp": 2430
+    }
+   ]
+  },
+  {
+   "id": "RF110",
+   "code": "RF110",
+   "name": "6A 1 Way Switch Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF110",
+     "mrp": 335
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF110",
+     "mrp": 410
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF110",
+     "mrp": 410
+    }
+   ]
+  },
+  {
+   "id": "RF111",
+   "code": "RF111",
+   "name": "6A 1 Way Switch with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF111",
+     "mrp": 540
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF111",
+     "mrp": 630
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF111",
+     "mrp": 630
+    }
+   ]
+  },
+  {
+   "id": "RF210",
+   "code": "RF210",
+   "name": "6A 2 Way Switch Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF210",
+     "mrp": 490
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF210",
+     "mrp": 615
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF210",
+     "mrp": 615
+    }
+   ]
+  },
+  {
+   "id": "RF211",
+   "code": "RF211",
+   "name": "6A 2 Way Switch with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF211",
+     "mrp": 605
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF211",
+     "mrp": 835
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF211",
+     "mrp": 835
+    }
+   ]
+  },
+  {
+   "id": "RF130",
+   "code": "RF130",
+   "name": "16A 1 Way Switch Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF130",
+     "mrp": 555
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF130",
+     "mrp": 630
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF130",
+     "mrp": 630
+    }
+   ]
+  },
+  {
+   "id": "RF131",
+   "code": "RF131",
+   "name": "16A 1 Way Switch with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF131",
+     "mrp": 735
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF131",
+     "mrp": 965
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF131",
+     "mrp": 965
+    }
+   ]
+  },
+  {
+   "id": "RF230",
+   "code": "RF230",
+   "name": "16A 2 Way Switch Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF230",
+     "mrp": 765
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF230",
+     "mrp": 835
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF230",
+     "mrp": 835
+    }
+   ]
+  },
+  {
+   "id": "RF231",
+   "code": "RF231",
+   "name": "16A 2 Way Switch with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF231",
+     "mrp": 925
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF231",
+     "mrp": 685
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF231",
+     "mrp": 685
+    }
+   ]
+  },
+  {
+   "id": "RF161",
+   "code": "RF161",
+   "name": "20A 1 Way Switch with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF161",
+     "mrp": 765
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF161",
+     "mrp": 830
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF161",
+     "mrp": 830
+    }
+   ]
+  },
+  {
+   "id": "RF310",
+   "code": "RF310",
+   "name": "6A Switch Bell Push Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF310",
+     "mrp": 650
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF310",
+     "mrp": 685
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF310",
+     "mrp": 685
+    }
+   ]
+  },
+  {
+   "id": "RF311",
+   "code": "RF311",
+   "name": "6A Switch Bell Push with Neon Indicator Artisa Flat",
+   "group": "flat-switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RF311",
+     "mrp": 785
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RF311",
+     "mrp": 830
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RF311",
+     "mrp": 830
+    }
+   ]
+  },
+  {
+   "id": "R1212",
+   "code": "R1212",
+   "name": "6A 3 Pin Socket",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1212",
+     "mrp": 450
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1212",
+     "mrp": 530
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1212",
+     "mrp": 530
+    }
+   ]
+  },
+  {
+   "id": "R1332",
+   "code": "R1332",
+   "name": "6-16A Socket",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1332",
+     "mrp": 620
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1332",
+     "mrp": 770
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1332",
+     "mrp": 770
+    }
+   ]
+  },
+  {
+   "id": "R1352",
+   "code": "R1352",
+   "name": "6-16A Heavy Duty Socket",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1352",
+     "mrp": 720
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1352",
+     "mrp": 885
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1352",
+     "mrp": 885
+    }
+   ]
+  },
+  {
+   "id": "R1332P",
+   "code": "R1332P",
+   "name": "6-16A Socket Power Protruded",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "8/160",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1332P",
+     "mrp": 635
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1332P",
+     "mrp": 780
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1332P",
+     "mrp": 780
+    }
+   ]
+  },
+  {
+   "id": "R1352P",
+   "code": "R1352P",
+   "name": "6-16A Heavy Duty Power Protruded",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "8/160",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1352P",
+     "mrp": 740
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1352P",
+     "mrp": 905
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1352P",
+     "mrp": 905
+    }
+   ]
+  },
+  {
+   "id": "R1700",
+   "code": "R1700",
+   "name": "4 Step Fan Regulator",
+   "group": "fan-dimmers",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1700",
+     "mrp": 1055
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1700",
+     "mrp": 1265
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1700",
+     "mrp": 1265
+    }
+   ]
+  },
+  {
+   "id": "R1920",
+   "code": "R1920",
+   "name": "5 Step Fan Regulator",
+   "group": "fan-dimmers",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1920",
+     "mrp": 1610
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1920",
+     "mrp": 1915
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1920",
+     "mrp": 1915
+    }
+   ]
+  },
+  {
+   "id": "R1500",
+   "code": "R1500",
+   "name": "400W Dimmer",
+   "group": "fan-dimmers",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1500",
+     "mrp": 1425
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1500",
+     "mrp": 1710
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1500",
+     "mrp": 1710
+    }
+   ]
+  },
+  {
+   "id": "R2700",
+   "code": "R2700",
+   "name": "1000W Dimmer",
+   "group": "fan-dimmers",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R2700",
+     "mrp": 1860
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R2700",
+     "mrp": 2315
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R2700",
+     "mrp": 2315
+    }
+   ]
+  },
+  {
+   "id": "R4300",
+   "code": "R4300",
+   "name": "Volume Controller",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4300",
+     "mrp": 1715
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4300",
+     "mrp": 1785
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4300",
+     "mrp": 1785
+    }
+   ]
+  },
+  {
+   "id": "R4401",
+   "code": "R4401",
+   "name": "Buzzer",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4401",
+     "mrp": 1500
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4401",
+     "mrp": 1795
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4401",
+     "mrp": 1795
+    }
+   ]
+  },
+  {
+   "id": "R4797",
+   "code": "R4797",
+   "name": "TV Co-Axial",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4797",
+     "mrp": 380
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4797",
+     "mrp": 440
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4797",
+     "mrp": 440
+    }
+   ]
+  },
+  {
+   "id": "R4900",
+   "code": "R4900",
+   "name": "RJ11 Telephone Socket Single Shutter",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4900",
+     "mrp": 365
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4900",
+     "mrp": 430
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4900",
+     "mrp": 430
+    }
+   ]
+  },
+  {
+   "id": "R5200",
+   "code": "R5200",
+   "name": "RJ45 Computer Socket Cat6",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R5200",
+     "mrp": 1095
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R5200",
+     "mrp": 1205
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R5200",
+     "mrp": 1205
+    }
+   ]
+  },
+  {
+   "id": "R5300",
+   "code": "R5300",
+   "name": "Cat 6A Socket STP Type (price on request)",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R5300",
+     "mrp": null
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R5300",
+     "mrp": null
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R5300",
+     "mrp": null
+    }
+   ]
+  },
+  {
+   "id": "R5310",
+   "code": "R5310",
+   "name": "Cat 6A Socket UTP Type",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R5310",
+     "mrp": 1175
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R5310",
+     "mrp": 1290
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R5310",
+     "mrp": 1290
+    }
+   ]
+  },
+  {
+   "id": "R4921",
+   "code": "R4921",
+   "name": "2A USB Charger",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4921",
+     "mrp": 2910
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4921",
+     "mrp": 3185
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4921",
+     "mrp": 3185
+    }
+   ]
+  },
+  {
+   "id": "R4600",
+   "code": "R4600",
+   "name": "LED Indicator Lamp",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4600",
+     "mrp": 465
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4600",
+     "mrp": 555
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4600",
+     "mrp": 555
+    }
+   ]
+  },
+  {
+   "id": "RFL922",
+   "code": "RFL922",
+   "name": "LED Night Lamp (Foot Light)",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "6/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RFL922",
+     "mrp": 1120
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RFL922",
+     "mrp": 1270
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RFL922",
+     "mrp": 1270
+    }
+   ]
+  },
+  {
+   "id": "RFL922 WW",
+   "code": "RFL922 WW",
+   "name": "Warm White LED Foot Light",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "6/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RFL922 WW",
+     "mrp": 1120
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RFL922 WW",
+     "mrp": 1270
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RFL922 WW",
+     "mrp": 1270
+    }
+   ]
+  },
+  {
+   "id": "R4604",
+   "code": "R4604",
+   "name": "DND-CMR Internal Indicator",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4604",
+     "mrp": 860
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4604",
+     "mrp": 895
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4604",
+     "mrp": 895
+    }
+   ]
+  },
+  {
+   "id": "R4605",
+   "code": "R4605",
+   "name": "DND-CMR External Indicator",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4605",
+     "mrp": 470
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4605",
+     "mrp": 485
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4605",
+     "mrp": 485
+    }
+   ]
+  },
+  {
+   "id": "R5500",
+   "code": "R5500",
+   "name": "30A Electronic Key Tag",
+   "group": "hospitality",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "2/20",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R5500",
+     "mrp": 5855
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R5500",
+     "mrp": 6020
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R5500",
+     "mrp": 6020
+    }
+   ]
+  },
+  {
+   "id": "R1542",
+   "code": "R1542",
+   "name": "Shaver Socket",
+   "group": "hospitality",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "1/10",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R1542",
+     "mrp": 7595
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R1542",
+     "mrp": 7655
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R1542",
+     "mrp": 7655
+    }
+   ]
+  },
+  {
+   "id": "R3900",
+   "code": "R3900",
+   "name": "Blanking Plate",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "20/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R3900",
+     "mrp": 95
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R3900",
+     "mrp": 125
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R3900",
+     "mrp": 125
+    }
+   ]
+  },
+  {
+   "id": "R4931",
+   "code": "R4931",
+   "name": "3A USB Type C Charger",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4931",
+     "mrp": 3685
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4931",
+     "mrp": 4340
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4931",
+     "mrp": 4340
+    }
+   ]
+  },
+  {
+   "id": "R4932",
+   "code": "R4932",
+   "name": "3A Type C Fast Charger",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4932",
+     "mrp": 5330
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4932",
+     "mrp": 6275
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4932",
+     "mrp": 6275
+    }
+   ]
+  },
+  {
+   "id": "R4912",
+   "code": "R4912",
+   "name": "HDMI Port",
+   "group": "hospitality",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "R4912",
+     "mrp": 1805
+    },
+    {
+     "color": "Silver Grey",
+     "code": "R4912",
+     "mrp": 2345
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "R4912",
+     "mrp": 2345
+    }
+   ]
+  },
+  {
+   "id": "safety-56",
+   "code": "",
+   "name": "6A - 32A Single Pole Tiny Trip",
+   "group": "safety",
+   "module": "",
+   "unit": "Pcs",
+   "caseLot": "10/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 700
+    },
+    {
+     "color": "Silver Grey",
+     "code": "",
+     "mrp": 850
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "",
+     "mrp": 850
+    }
+   ]
+  },
+  {
+   "id": "safety-57",
+   "code": "",
+   "name": "6A - 32A Double Pole Tiny Trip",
+   "group": "safety",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "4/80",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 1515
+    },
+    {
+     "color": "Silver Grey",
+     "code": "",
+     "mrp": 1835
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "",
+     "mrp": 1835
+    }
+   ]
+  },
+  {
+   "id": "RP911",
+   "code": "RP911",
+   "name": "1 Module Plate",
+   "group": "plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP911",
+     "mrp": 305
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP911",
+     "mrp": 500
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP911",
+     "mrp": 500
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP911",
+     "mrp": 500
+    }
+   ]
+  },
+  {
+   "id": "RP922",
+   "code": "RP922",
+   "name": "2 Module Plate",
+   "group": "plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP922",
+     "mrp": 335
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP922",
+     "mrp": 535
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP922",
+     "mrp": 535
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP922",
+     "mrp": 535
+    }
+   ]
+  },
+  {
+   "id": "RP933",
+   "code": "RP933",
+   "name": "3 Module Plate",
+   "group": "plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP933",
+     "mrp": 380
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP933",
+     "mrp": 595
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP933",
+     "mrp": 595
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP933",
+     "mrp": 595
+    }
+   ]
+  },
+  {
+   "id": "RP944",
+   "code": "RP944",
+   "name": "4 Module Plate",
+   "group": "plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "10/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP944",
+     "mrp": 400
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP944",
+     "mrp": 660
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP944",
+     "mrp": 660
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP944",
+     "mrp": 660
+    }
+   ]
+  },
+  {
+   "id": "RP966",
+   "code": "RP966",
+   "name": "6 Module Plate with Metal Frame",
+   "group": "plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP966",
+     "mrp": 790
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP966",
+     "mrp": 1345
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP966",
+     "mrp": 1345
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP966",
+     "mrp": 1345
+    }
+   ]
+  },
+  {
+   "id": "RP968H",
+   "code": "RP968H",
+   "name": "8 Module Horizontal Plate",
+   "group": "plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP968H",
+     "mrp": 855
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP968H",
+     "mrp": 1470
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP968H",
+     "mrp": 1470
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP968H",
+     "mrp": 1470
+    }
+   ]
+  },
+  {
+   "id": "RP968S",
+   "code": "RP968S",
+   "name": "8 Module Square Plate",
+   "group": "plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "caseLot": "5/50",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP968S",
+     "mrp": 1010
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP968S",
+     "mrp": 1675
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP968S",
+     "mrp": 1675
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP968S",
+     "mrp": 1675
+    }
+   ]
+  },
+  {
+   "id": "RP9712S",
+   "code": "RP9712S",
+   "name": "12 Module Plate",
+   "group": "plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "caseLot": "5/50",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP9712S",
+     "mrp": 1220
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP9712S",
+     "mrp": 2025
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP9712S",
+     "mrp": 2025
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP9712S",
+     "mrp": 2025
+    }
+   ]
+  },
+  {
+   "id": "RP9716S",
+   "code": "RP9716S",
+   "name": "16 Module Plate",
+   "group": "plates",
+   "module": "16M",
+   "unit": "Pcs",
+   "caseLot": "5/20",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP9716S",
+     "mrp": 1305
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP9716S",
+     "mrp": 2200
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP9716S",
+     "mrp": 2200
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP9716S",
+     "mrp": 2200
+    }
+   ]
+  },
+  {
+   "id": "RP9718S",
+   "code": "RP9718S",
+   "name": "18 Module Plate",
+   "group": "plates",
+   "module": "18M",
+   "unit": "Pcs",
+   "caseLot": "5/30",
+   "colors": [
+    {
+     "color": "White",
+     "code": "RP9718S",
+     "mrp": 1425
+    },
+    {
+     "color": "Silver Grey",
+     "code": "RP9718S",
+     "mrp": 2380
+    },
+    {
+     "color": "Galaxy Black",
+     "code": "RP9718S",
+     "mrp": 2380
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "RP9718S",
+     "mrp": 2380
+    }
+   ]
+  },
+  {
+   "id": "RB911BACKF",
+   "code": "RB911BACKF",
+   "name": "1 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB911BACKF",
+     "mrp": 190
+    }
+   ]
+  },
+  {
+   "id": "RB922BACKF",
+   "code": "RB922BACKF",
+   "name": "2 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB922BACKF",
+     "mrp": 215
+    }
+   ]
+  },
+  {
+   "id": "RB933BACKF",
+   "code": "RB933BACKF",
+   "name": "3 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB933BACKF",
+     "mrp": 235
+    }
+   ]
+  },
+  {
+   "id": "RB944BACKF",
+   "code": "RB944BACKF",
+   "name": "4 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "10/100",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB944BACKF",
+     "mrp": 240
+    }
+   ]
+  },
+  {
+   "id": "RB956BACKF",
+   "code": "RB956BACKF",
+   "name": "6 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB956BACKF",
+     "mrp": 565
+    }
+   ]
+  },
+  {
+   "id": "RB966BACKF",
+   "code": "RB966BACKF",
+   "name": "6 Module Metal Back Grid Frame",
+   "group": "back-grid",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB966BACKF",
+     "mrp": 565
+    }
+   ]
+  },
+  {
+   "id": "RB968HBACKF",
+   "code": "RB968HBACKF",
+   "name": "8 Module Horizontal Back Grid Frame",
+   "group": "back-grid",
+   "module": "8MH",
+   "unit": "Pcs",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB968HBACKF",
+     "mrp": 605
+    }
+   ]
+  },
+  {
+   "id": "RB968SBACKF",
+   "code": "RB968SBACKF",
+   "name": "8 Module Square Back Grid Frame",
+   "group": "back-grid",
+   "module": "8MS",
+   "unit": "Pcs",
+   "caseLot": "5/50",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB968SBACKF",
+     "mrp": 620
+    }
+   ]
+  },
+  {
+   "id": "RB9712BACKF",
+   "code": "RB9712BACKF",
+   "name": "12 Module Back Grid Frame",
+   "group": "back-grid",
+   "module": "12M",
+   "unit": "Pcs",
+   "caseLot": "5/50",
+   "colors": [
+    {
+     "color": "Back Grid",
+     "code": "RB9712BACKF",
+     "mrp": 740
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-1M",
+   "code": "",
+   "name": "1 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB911BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD911GLAAG",
+     "mrp": 1255
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD911GLAFM",
+     "mrp": 1755
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD911GLADB",
+     "mrp": 1255
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD911METAS",
+     "mrp": 2410
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD911METRB",
+     "mrp": 2410
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD911WOONT",
+     "mrp": 1800
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD911WOOCM",
+     "mrp": 1800
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-2M",
+   "code": "",
+   "name": "2 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB922BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD922GLAAG",
+     "mrp": 1265
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD922GLAFM",
+     "mrp": 1775
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD922GLADB",
+     "mrp": 1265
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD922METAS",
+     "mrp": 2465
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD922METRB",
+     "mrp": 2465
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD922WOONT",
+     "mrp": 1905
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD922WOOCM",
+     "mrp": 1905
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-3M",
+   "code": "",
+   "name": "3 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB933BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD933GLAAG",
+     "mrp": 1330
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD933GLAFM",
+     "mrp": 1810
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD933GLADB",
+     "mrp": 1330
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD933METAS",
+     "mrp": 2625
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD933METRB",
+     "mrp": 2625
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD933WOONT",
+     "mrp": 2380
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD933WOOCM",
+     "mrp": 2380
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-4M",
+   "code": "",
+   "name": "4 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB944BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD944GLAAG",
+     "mrp": 1535
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD944GLAFM",
+     "mrp": 2030
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD944GLADB",
+     "mrp": 1535
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD944METAS",
+     "mrp": 2945
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD944METRB",
+     "mrp": 2945
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD944WOONT",
+     "mrp": 2655
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD944WOOCM",
+     "mrp": 2655
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-6M",
+   "code": "",
+   "name": "6 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB956BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD966GLAAG",
+     "mrp": 1605
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD966GLAFM",
+     "mrp": 2185
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD966GLADB",
+     "mrp": 1605
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD966METAS",
+     "mrp": 3575
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD966METRB",
+     "mrp": 3575
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD956WOONT",
+     "mrp": 3885
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD956WOOCM",
+     "mrp": 3885
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-8MH",
+   "code": "",
+   "name": "8 M Horizontal Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968HBACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD968HGLAAG",
+     "mrp": 1680
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD968HGLAFM",
+     "mrp": 2495
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD968HGLADB",
+     "mrp": 1680
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD968HMETAS",
+     "mrp": 3900
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD968HMETRB",
+     "mrp": 3900
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD968HWOONT",
+     "mrp": 4560
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD968HWOOCM",
+     "mrp": 4560
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-8MS",
+   "code": "",
+   "name": "8 M Square Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968SBACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD968SGLAAG",
+     "mrp": 2055
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD968SGLAFM",
+     "mrp": 2770
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD968SGLADB",
+     "mrp": 2055
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD968SMETAS",
+     "mrp": 6420
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD968SMETRB",
+     "mrp": 6420
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD968SWOONT",
+     "mrp": 5505
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD968SWOOCM",
+     "mrp": 5505
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-12M",
+   "code": "",
+   "name": "12 M Plate With Back Grid Frame",
+   "group": "designer-plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB9712BACKF",
+   "colors": [
+    {
+     "color": "Aqua Green",
+     "material": "Glass",
+     "code": "RD9712GLAAG",
+     "mrp": 2665
+    },
+    {
+     "color": "Frozen Matt",
+     "material": "Glass",
+     "code": "RD9712GLAFM",
+     "mrp": 3605
+    },
+    {
+     "color": "Dapper Black",
+     "material": "Glass",
+     "code": "RD9712GLADB",
+     "mrp": 2665
+    },
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD9712METAS",
+     "mrp": 8025
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD9712METRB",
+     "mrp": 8025
+    },
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD9712WOONT",
+     "mrp": 7460
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD9712WOOCM",
+     "mrp": 7460
+    }
+   ]
+  }
+ ]
+}
