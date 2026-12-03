@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect, useState } from "react";
-import FindProduct from "./FindProduct"; // Import FindProduct component
+import FindProductVoucher from "./FindProductVoucher"; // Import FindProductVoucher component
 
 const OutvocuherTable = ({ items = [], onRowsUpdate }) => {
   const [rows, setRows] = useState([]);
@@ -424,8 +424,8 @@ const OutvocuherTable = ({ items = [], onRowsUpdate }) => {
         </div>
       )}
 
-      {/* FindProduct Modal */}
-      <FindProduct
+      {/* FindProductVoucher Modal */}
+      <FindProductVoucher
         showModal={showModal}
         setShowModal={setShowModal}
         productList={productList}
