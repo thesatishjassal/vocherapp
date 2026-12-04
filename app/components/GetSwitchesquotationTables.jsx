@@ -7,18 +7,27 @@ import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "r
 
 const MAX_RESULTS = 60;
 
+/* The plain "6A One Way" switch (first item of each Switches group) has its own discount.
+   Variants with indicator, CMR, DND, two-way, bell push or flat are NOT included.          */
+const isPlain6A1Way = (groupName, itemName) =>
+  /switch/i.test(groupName) &&
+  /\b6\s*a\b/i.test(itemName) &&
+  /\b(one|1)[\s-]*way\b/i.test(itemName) &&
+  !/\b(ind|indicator|cmr|dnd|flat|two|2[\s-]*way|bell)\b/i.test(itemName);
+
 /* One entry per range. Default discount is still editable per line in the table.
-   Rules are checked in order against the catalogue group name; the first match wins.
-   alsoName: true  -> the rule is also checked against the product name.             */
+   Rules are checked in order; the first match wins.
+   match:    tested against the catalogue group name (alsoName: true -> also the product name)
+   test:     a custom check (groupName, itemName) => true/false                               */
 const BRANDS = {
   artisa: {
     label: "Artisa",
     url: "/wipro-artisa.json?v=1",
     rules: [
       { match: /designer/i, discount: 40, alsoName: true },    // Designer Plates (Glass / Metal / Wood)
-      { match: /plate/i, discount: 52 },                       // normal plates (checked before "switch", so "Switch Plates" stay 52%)
-      { match: /\bflat\b/i, discount: 52, alsoName: true },   // Flat switches
-      { match: /switch/i, discount: 61 },                      // Switches
+      { match: /plate/i, discount: 52 },                       // normal plates
+      { test: isPlain6A1Way, discount: 61 },                   // 6A 1 Way switch
+      { match: /switch/i, discount: 52 },                      // rest of the Switches (flat switches included)
     ],
     defaultDiscount: 52,                                       // everything else in Artisa
   },
@@ -26,7 +35,8 @@ const BRANDS = {
     label: "Nowa",
     url: "/wipro-nowa.json?v=1",
     rules: [
-      { match: /switch/i, discount: 69 },                      // Switches
+      { test: isPlain6A1Way, discount: 60 },                   // 6A 1 Way switch (AS110)
+      { match: /switch/i, discount: 69 },                      // rest of the Switches
     ],
     defaultDiscount: 60,                                       // all accessories (plates, sockets, regulators, modules, etc.)
   },
@@ -34,7 +44,8 @@ const BRANDS = {
     label: "Venia",
     url: "/wipro-venia.json?v=1",
     rules: [
-      { match: /switch/i, discount: 78 },                      // Switches
+      { test: isPlain6A1Way, discount: 78 },                   // 6A 1 Way switch (BS110)
+      { match: /switch/i, discount: 60 },                      // rest of the Switches
     ],
     defaultDiscount: 60,                                       // all accessories
   },
@@ -45,7 +56,9 @@ const discountFor = (brand, groupName, itemName = "") => {
   const cfg = BRANDS[brand];
   if (!cfg) return 0;
   const g = String(groupName || ""), n = String(itemName || "");
-  const rule = cfg.rules.find((r) => r.match.test(g) || (r.alsoName && r.match.test(n)));
+  const rule = cfg.rules.find((r) =>
+    r.test ? r.test(g, n) : r.match.test(g) || (r.alsoName && r.match.test(n))
+  );
   return rule ? rule.discount : cfg.defaultDiscount;
 };
 
@@ -448,10 +461,6 @@ const CSS = `
 .sq-btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1px solid #d9d9d9; border-radius:8px; background:#fff; color:#333; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
 .sq-btn:hover { border-color:#d3a01d; }
 .sq-btn b { min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#d3a01d; color:#fff; font-size:11px; line-height:18px; text-align:center; }
-.sq-seg { display:inline-flex; align-items:center; padding:3px; gap:2px; border:1px solid #e3e3e3; border-radius:9px; background:#f6f5f1; }
-.sq-seg span { padding:0 6px 0 4px; color:#8a8a8a; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
-.sq-seg button { display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:#777; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
-.sq-seg button.on { background:#fff; color:#222; box-shadow:0 1px 3px rgba(0,0,0,.15); }
 .sq-drop { position:relative; }
 .sq-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:50; width:220px; padding:8px; border:1px solid #e3e3e3; border-radius:10px; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.16); }
 .sq-menu label { display:flex; align-items:center; gap:8px; margin:0; padding:7px 8px; border-radius:6px; font-size:13px; cursor:pointer; }
@@ -472,12 +481,8 @@ const CSS = `
   .sq-table .sq-cell { width:50px; height:28px; padding:0 4px; }
   .sq-table td.sq-name { min-width:150px; }
   .sq-bar { gap:6px; }
-  .sq-seg span { display:none; }
 }
 
-/* compact text (screen + print) */
-.sq-compact.table td, .sq-compact.table th { padding:4px 6px !important; font-size:11px !important; }
-.sq-compact .sq-cell { height:26px; width:56px; font-size:11px; }
 
 @media print {
   .sq-table td.sq-name { min-width:0; }
@@ -518,18 +523,12 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
 
   /* table + print preferences */
   const [hidden, setHidden] = useState([]);              // keys of hidden columns
-  const [orient, setOrient] = useState("portrait");       // print page: portrait | landscape
-  const [compact, setCompact] = useState(false);          // smaller text and rows
   const [colMenu, setColMenu] = useState(false);
   const colMenuRef = useRef(null);
   useEffect(() => {                                       // load saved choices (browser only)
     setHidden(readPref("sq-hidden-cols", []));
-    setOrient(readPref("sq-print-orient", "portrait"));
-    setCompact(readPref("sq-compact", false));
   }, []);
   useEffect(() => { writePref("sq-hidden-cols", hidden); }, [hidden]);
-  useEffect(() => { writePref("sq-print-orient", orient); }, [orient]);
-  useEffect(() => { writePref("sq-compact", compact); }, [compact]);
   useEffect(() => {                                       // close the Columns menu on outside click / Esc
     if (!colMenu) return;
     const off = (e) => { if (colMenuRef.current && !colMenuRef.current.contains(e.target)) setColMenu(false); };
@@ -638,8 +637,6 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
   return (
     <div>
       <style>{CSS}</style>
-      {/* page size for printing (applies to the whole quotation page) */}
-      <style>{`@media print { @page { size: A4 ${orient}; margin: 10mm; } }`}</style>
 
       <div className="sq-bar no-print">
         <button type="button" className="btn btn-warning sq-findbtn" style={{ fontWeight: 700, margin: 0 }} disabled={!anyLoaded} onClick={() => setShow(true)}>
@@ -668,32 +665,13 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
           )}
         </div>
 
-        <div className="sq-seg" role="group" aria-label="Print page">
-          <span>Page</span>
-          <button type="button" className={orient === "portrait" ? "on" : ""} onClick={() => setOrient("portrait")} title="Print portrait">
-            <i className="fa-regular fa-file" /> Portrait
-          </button>
-          <button type="button" className={orient === "landscape" ? "on" : ""} onClick={() => setOrient("landscape")} title="Print landscape">
-            <i className="fa-regular fa-file" style={{ transform: "rotate(90deg)" }} /> Landscape
-          </button>
-        </div>
-
-        <div className="sq-seg" role="group" aria-label="Text size">
-          <span>Text</span>
-          <button type="button" className={!compact ? "on" : ""} onClick={() => setCompact(false)}>Normal</button>
-          <button type="button" className={compact ? "on" : ""} onClick={() => setCompact(true)}>Compact</button>
-        </div>
-
-        <button type="button" className="sq-btn" onClick={() => window.print()} disabled={!lines.length} title="Print the quotation">
-          <i className="fa-solid fa-print" /> Print
-        </button>
       </div>
 
       {show && anyLoaded && (
         <FindSwitchModal catalogs={catalogs} errors={errors} brand={brand} setBrand={setBrand} onAdd={onAdd} onClose={() => setShow(false)} />
       )}
 
-      <table className={`tm_round_border table align-items-center mb-0 sq-table${compact ? " sq-compact" : ""}`}>
+      <table className="tm_round_border table align-items-center mb-0 sq-table">
         <thead>
           <tr>
             {visibleCols.map((c) => <th key={c.k} className={c.end ? "text-end" : ""}>{c.label}</th>)}

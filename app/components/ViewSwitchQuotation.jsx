@@ -1,48 +1,171 @@
-// components/ClientViewQuotation.js (or appropriate location) - Client Component
+// components/ClientViewQuotation.js - Client Component (Switch quotation view)
 "use client";
 import axios from "axios";
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import html2canvas from "html2canvas";
-
-// const QUOTATION_API_URL = "https://api.panvic.in/switch-quotations";
-// const CLIENT_API_URL = "https://api.panvic.in/clients/";
 import Cookies from "js-cookie";
 import SwithcQuotationItemsTable from "./SwitchQuotationItemsTable";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-/* ---------- view + print preferences (remembered on this computer) ---------- */
+/* ------------------------------------------------------------------ */
+/*  Company details (edit here) – same as the lighting quotation view  */
+/* ------------------------------------------------------------------ */
+const COMPANY = {
+  name: "PANVIK LIGHTING",
+  addressLines: [
+    "Nakodar Road, Near Ravidass Chowk,",
+    "Jalandhar City-144003, Punjab",
+  ],
+  gst: "03ADWPG0246P1Z8",
+  phone: "+91 9417281252 / 9815037755",
+  email: "sales@panvik.com",
+  website: "www.panvik.com",
+  bank: "PANVIK LIGHTING, ICICI BANK, A/C No. 7777-0535-3121, IFSC Code: ICIC0001510, Jalandhar.",
+};
+
+/* ---------- view preferences (remembered on this computer) ---------- */
 const readPref = (k, fallback) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch { return fallback; } };
 const writePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 // columns that always stay (matched against the table heading text)
-const LOCKED_COL = /^(sr|s\.?\s?no\.?|#|item name|description|qty|quantity|total( amount)?|amount)$/i;
+const LOCKED_COL = /^(sr|sr\.? ?no\.?|s\.?\s?no\.?|#|item name|description|qty|quantity|total( amount)?|amount)$/i;
 
-const CVQ_CSS = `
-.cvq-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid #eee; background:#fcfbf8; font-family:Arial, Helvetica, sans-serif; font-size:13px; }
-.cvq-bar .cvq-title { font-weight:700; color:#333; margin-right:4px; }
-.cvq-bar .cvq-sp { flex:1; }
-.cvq-btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1px solid #d9d9d9; border-radius:8px; background:#fff; color:#333; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
-.cvq-btn:hover { border-color:#d3a01d; }
-.cvq-btn.pri { border-color:#d3a01d; background:#d3a01d; color:#fff; }
-.cvq-btn.pri:hover { background:#b88a14; }
-.cvq-btn b { min-width:18px; height:18px; padding:0 6px; border-radius:999px; background:#d3a01d; color:#fff; font-size:11px; line-height:18px; }
-.cvq-seg { display:inline-flex; align-items:center; padding:3px; gap:2px; border:1px solid #e3e3e3; border-radius:9px; background:#f6f5f1; }
-.cvq-seg > span { padding:0 6px 0 4px; color:#8a8a8a; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
-.cvq-seg button { display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:#777; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
-.cvq-seg button.on { background:#fff; color:#222; box-shadow:0 1px 3px rgba(0,0,0,.15); }
-.cvq-drop { position:relative; }
-.cvq-menu { position:absolute; left:0; top:calc(100% + 6px); z-index:50; width:230px; padding:8px; border:1px solid #e3e3e3; border-radius:10px; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.16); }
-.cvq-menu label { display:flex; align-items:center; gap:8px; margin:0; padding:7px 8px; border-radius:6px; font-size:13px; font-weight:400; cursor:pointer; }
-.cvq-menu label:hover { background:#fbf5e9; }
-.cvq-menu label.lock { color:#aaa; cursor:default; }
-.cvq-menu label.lock:hover { background:none; }
-.cvq-menu input { margin:0; accent-color:#d3a01d; }
-.cvq-menu .cvq-empty { padding:8px; color:#999; font-size:12px; }
-.cvq-menu .cvq-mfoot { display:flex; justify-content:space-between; margin-top:6px; padding:8px 8px 2px; border-top:1px solid #eee; }
-.cvq-menu .cvq-mfoot button { border:0; background:none; padding:0; color:#8a6a10; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
-.cvq-compact .cvq-items td, .cvq-compact .cvq-items th { padding-top:4px !important; padding-bottom:4px !important; font-size:11px !important; }
-.cvq-remarks { margin:0 0 10px; padding:8px 10px; border-left:3px solid #d3a01d; background:#fcfaf3; font-size:13px; }
-@media print { .cvq-bar { display:none !important; } }
+/* ------------------------------------------------------------------ */
+/*  Embedded CSS – "pvq-" = same look as the lighting quotation view,  */
+/*  "cvq-" = the small toolbar (not printed)                           */
+/* ------------------------------------------------------------------ */
+const PVQ_CSS = `
+.pvq-root{
+  --pvq-maroon:#7a0a0a;
+  --pvq-red:#c0141b;
+  --pvq-gold:#d4a91c;
+  --pvq-ink:#1c1c1c;
+  --pvq-muted:#555;
+  --pvq-soft:#faf6f0;
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+  color:var(--pvq-ink);
+  max-width:900px;
+  margin:16px auto;
+  padding:0 8px;
+  box-sizing:border-box;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.pvq-root *,.pvq-root *::before,.pvq-root *::after{box-sizing:border-box}
+.pvq-root p{margin:0;font-size:12px}
+.pvq-status{padding:32px 16px;text-align:center;font-size:15px}
+
+/* Sheet */
+.pvq-sheet{background:#fff;border:1px solid var(--pvq-ink);overflow:hidden}
+
+/* Header */
+.pvq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 16px 10px}
+.pvq-brand{flex:1 1 55%;min-width:0}
+.pvq-logo{display:block;width:100%;max-width:170px;height:auto}
+.pvq-brand-line{display:flex;align-items:center;gap:10px;margin:10px auto}
+.pvq-brand-line::before,.pvq-brand-line::after{content:"";flex:1;height:2px;background:var(--pvq-gold)}
+.pvq-brand-name{color:var(--pvq-gold);font-weight:700;font-size:clamp(15px,3.2vw,24px);letter-spacing:.18em;white-space:nowrap}
+.pvq-head-right{text-align:right}
+.pvq-title{margin:0;font-size:clamp(20px,4vw,27px);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.pvq-meta{margin-top:6px;font-size:14px;line-height:1.6}
+.pvq-meta b{font-weight:700}
+.pvq-bar{height:14px;background:var(--pvq-maroon)}
+
+/* Client + company */
+.pvq-parties{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:12px 16px 6px}
+.pvq-client{flex:1 1 50%;min-width:0}
+.pvq-heading{margin:0 0 8px;font-size:18px;font-weight:700}
+.pvq-details{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0;font-size:14px}
+.pvq-details dt{margin:0;font-weight:400}
+.pvq-details dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.pvq-company{flex:1 1 50%;min-width:0;text-align:right;font-size:14px;line-height:1.75}
+.pvq-company a{color:inherit;text-decoration:none}
+
+/* Subject row */
+.pvq-subject-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:8px 16px 10px;font-size:14px}
+.pvq-subject-row b{font-weight:700}
+
+/* Items table (styles the SwitchQuotationItemsTable output) */
+.pvq-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pvq-table-scroll table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;margin:0}
+.pvq-table-scroll thead th,.pvq-table-scroll thead td{
+  background:var(--pvq-maroon);color:#fff!important;font-weight:700;text-align:center;padding:8px 6px;line-height:1.2;
+  border:0!important;border-left:1px solid #e3e3e7!important;
+}
+.pvq-table-scroll thead th:first-child{border-left:0!important}
+.pvq-table-scroll tbody td,.pvq-table-scroll tfoot td{
+  padding:10px 6px;text-align:center;vertical-align:middle;border:1px solid var(--pvq-ink);background:#fff;
+}
+.pvq-table-scroll tbody td:first-child{border-left:0}
+.pvq-table-scroll tbody td:last-child{border-right:0;font-weight:700}
+.pvq-table-scroll img{max-width:70px;max-height:60px;height:auto;object-fit:contain}
+
+/* Totals */
+.pvq-footer{display:flex;justify-content:flex-end;padding:14px 16px}
+.pvq-totals{width:100%;max-width:340px;border-collapse:collapse;font-size:14px}
+.pvq-totals td{padding:6px 10px;font-weight:600}
+.pvq-totals td:last-child{text-align:right;white-space:nowrap}
+.pvq-totals tr + tr td{border-top:1px solid #e3d9c6}
+.pvq-total-row td{font-size:15px;font-weight:700;border-top:0!important}
+.pvq-discount td{color:var(--pvq-red)}
+
+/* Thank-you + terms */
+.pvq-thanks{padding:0 16px 12px;font-size:14px;font-style:italic;font-weight:700}
+.pvq-terms{margin:0 16px 16px;padding:12px 14px;font-size:13px;line-height:1.55}
+.pvq-terms-title{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--pvq-maroon)}
+.pvq-terms p + p{margin-top:6px}
+.pvq-terms hr{border:0;border-top:1px solid #dccfb4;margin:12px 0 8px}
+.pvq-sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--pvq-ink)}
+.pvq-remarks{padding:0 16px 12px;font-size:13px;white-space:pre-wrap}
+
+/* Toolbar (screen only) */
+.cvq-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid #e6e1d6;border-radius:10px;background:#fcfbf8;font-family:"Segoe UI",Arial,sans-serif;font-size:13px}
+.cvq-title{font-weight:700;color:#333;margin-right:4px}
+.cvq-sp{flex:1}
+.cvq-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #d9d9d9;border-radius:8px;background:#fff;color:#333;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.cvq-btn:hover{border-color:var(--pvq-gold)}
+.cvq-btn.pri{border-color:var(--pvq-maroon);background:var(--pvq-maroon);color:#fff}
+.cvq-btn.pri:hover{background:var(--pvq-red)}
+.cvq-btn b{min-width:18px;height:18px;padding:0 6px;border-radius:999px;background:var(--pvq-gold);color:#fff;font-size:11px;line-height:18px}
+.cvq-drop{position:relative}
+.cvq-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:230px;padding:8px;border:1px solid #e3e3e3;border-radius:10px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.cvq-menu label{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border-radius:6px;font-size:13px;font-weight:400;cursor:pointer}
+.cvq-menu label:hover{background:var(--pvq-soft)}
+.cvq-menu label.lock{color:#aaa;cursor:default}
+.cvq-menu label.lock:hover{background:none}
+.cvq-menu input{margin:0;accent-color:var(--pvq-maroon)}
+.cvq-empty{padding:8px;color:#999;font-size:12px}
+.cvq-mfoot{display:flex;justify-content:space-between;margin-top:6px;padding:8px 8px 2px;border-top:1px solid #eee}
+.cvq-mfoot button{border:0;background:none;padding:0;color:var(--pvq-maroon);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+
+/* Tablet & mobile */
+@media (max-width:768px){
+  .pvq-root{padding:0 6px;margin:8px auto}
+  .pvq-head,.pvq-parties{padding-left:12px;padding-right:12px}
+  .pvq-subject-row,.pvq-footer{padding-left:12px;padding-right:12px}
+  .pvq-thanks{padding-left:12px;padding-right:12px}
+  .pvq-terms{margin-left:12px;margin-right:12px}
+}
+@media (max-width:600px){
+  .pvq-head{flex-direction:column;gap:8px}
+  .pvq-head-right{text-align:left;width:100%}
+  .pvq-brand{width:100%;flex-basis:auto}
+  .pvq-parties{flex-direction:column;gap:14px}
+  .pvq-company{text-align:left;width:100%}
+  .pvq-subject-row{flex-direction:column;gap:4px}
+  .pvq-totals{max-width:none}
+}
+
+/* Print */
+@media print{
+  .pvq-no-print,.cvq-bar{display:none!important}
+  .pvq-root{margin:0;padding:0;max-width:none}
+  .pvq-sheet{border:0}
+}
 `;
+
+const money = (v) =>
+  `₹${(Number(v) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const showText = (v) => v && String(v).trim() && !["0", "N/A", "NULL"].includes(String(v).trim().toUpperCase());
 
 export default function ClientViewQuotation({ quote }) {
   const [userDetails, setUserDetails] = useState(null);
@@ -51,27 +174,21 @@ export default function ClientViewQuotation({ quote }) {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  /* view + print preferences */
-  const [hiddenCols, setHiddenCols] = useState([]);       // heading texts of hidden columns
-  const [cols, setCols] = useState([]);                   // headings found in the items table
-  const [orient, setOrient] = useState("portrait");
-  const [compact, setCompact] = useState(false);
+  /* ---------------- view preferences ---------------- */
+  const [hiddenCols, setHiddenCols] = useState([]);   // heading texts of hidden columns
+  const [cols, setCols] = useState([]);               // headings found in the items table
   const [showTerms, setShowTerms] = useState(true);
   const [showRemarks, setShowRemarks] = useState(true);
-  const [menu, setMenu] = useState("");                   // "cols" | "sections" | ""
+  const [menu, setMenu] = useState("");               // "cols" | "sections" | ""
   const itemsRef = useRef(null);
   const barRef = useRef(null);
 
   useEffect(() => {
     setHiddenCols(readPref("cvq-hidden-cols", []));
-    setOrient(readPref("cvq-print-orient", "portrait"));
-    setCompact(readPref("cvq-compact", false));
     setShowTerms(readPref("cvq-show-terms", true));
     setShowRemarks(readPref("cvq-show-remarks", true));
   }, []);
   useEffect(() => { writePref("cvq-hidden-cols", hiddenCols); }, [hiddenCols]);
-  useEffect(() => { writePref("cvq-print-orient", orient); }, [orient]);
-  useEffect(() => { writePref("cvq-compact", compact); }, [compact]);
   useEffect(() => { writePref("cvq-show-terms", showTerms); }, [showTerms]);
   useEffect(() => { writePref("cvq-show-remarks", showRemarks); }, [showRemarks]);
 
@@ -93,8 +210,7 @@ export default function ClientViewQuotation({ quote }) {
   const hiddenIdxRef = useRef(hiddenIdx);
   hiddenIdxRef.current = hiddenIdx;
 
-  // Rows with merged cells (e.g. "Sub Total" spanning several columns) can't be hidden by
-  // position, so their spans are shortened by the number of hidden columns they cover.
+  // Rows with merged cells (e.g. "Sub Total") get their span shortened by the hidden columns they cover
   const fixSpans = useCallback(() => {
     const box = itemsRef.current;
     if (!box) return;
@@ -131,8 +247,7 @@ export default function ClientViewQuotation({ quote }) {
   }, [quotation, fixSpans]);
   useEffect(() => { fixSpans(); }, [hiddenIdx, fixSpans]);
 
-  // CSS that hides the chosen columns (by position) on screen and in print;
-  // rows with merged cells are skipped here and handled by fixSpans()
+  // hides the chosen columns (by position) on screen and in print
   const hideCss = useMemo(() => {
     const row = (part) => `.cvq-items ${part} tr:not(:has(> [colspan]:not([colspan="1"])))`;
     return hiddenIdx
@@ -142,6 +257,7 @@ export default function ClientViewQuotation({ quote }) {
   const toggleCol = (l) => setHiddenCols((h) => (h.includes(l) ? h.filter((x) => x !== l) : [...h, l]));
   const hiddenCount = cols.filter((l) => l && hiddenCols.includes(l)).length;
 
+  /* ---------------- Salesperson from cookie ---------------- */
   useEffect(() => {
     const userDetailsCookie = Cookies.get("user_details");
     if (userDetailsCookie) {
@@ -153,65 +269,49 @@ export default function ClientViewQuotation({ quote }) {
     }
   }, []);
 
-// ===== GST + ADDITIONAL DISCOUNT =====
-// Uses the saved discount fields when the API returns them; otherwise works the
-// discount out from the totals (amount before GST + GST - final total), so older
-// quotations with a discount still show it.
-const totals = useMemo(() => {
-  if (!quotation) return null;
-  const base = Number(quotation.without_gst) || 0;
-  const gst = Number(quotation.gst_amount) || 0;
-  const total = Number(quotation.amount_with_gst) || 0;
-  const beforeDiscount = base + gst;
+  /* ---------------- GST + additional discount ----------------
+     Uses the saved discount fields when the API returns them; otherwise works the discount
+     out from the totals (amount + GST - final total), so older quotations still show it. */
+  const totals = useMemo(() => {
+    if (!quotation) return null;
+    const base = Number(quotation.without_gst) || 0;
+    const gst = Number(quotation.gst_amount) || 0;
+    const total = Number(quotation.amount_with_gst) || 0;
+    const beforeDiscount = base + gst;
 
-  let discAmt = Number(quotation.additional_discount_amount) || 0;
-  let discPct = Number(quotation.additional_discount_percentage) || 0;
-  if (!discAmt) {
-    const diff = beforeDiscount - total;
-    if (diff >= 1.5) discAmt = diff;            // ignore tiny rounding differences
-  }
-  if (discAmt && !discPct && beforeDiscount) discPct = (discAmt / beforeDiscount) * 100;
+    let discAmt = Number(quotation.additional_discount_amount) || 0;
+    let discPct = Number(quotation.additional_discount_percentage) || 0;
+    if (!discAmt) {
+      const diff = beforeDiscount - total;
+      if (diff >= 1.5) discAmt = diff;           // ignore tiny rounding differences
+    }
+    if (discAmt && !discPct && beforeDiscount) discPct = (discAmt / beforeDiscount) * 100;
 
-  const gstPct = quotation.gst_percentage != null && Number(quotation.gst_percentage) > 0
-    ? Number(quotation.gst_percentage)
-    : base ? (gst / base) * 100 : 0;
+    const gstPct = quotation.gst_percentage != null && Number(quotation.gst_percentage) > 0
+      ? Number(quotation.gst_percentage)
+      : base ? (gst / base) * 100 : 0;
 
-  return {
-    base, gst, total, discAmt,
-    discPct: Math.round(discPct * 100) / 100,
-    gstPct: Math.round(gstPct * 100) / 100,
-  };
-}, [quotation]);
-// ===========================================
+    return {
+      base, gst, total, discAmt,
+      discPct: Math.round(discPct * 100) / 100,
+      gstPct: Math.round(gstPct * 100) / 100,
+    };
+  }, [quotation]);
 
-
+  /* ---------------- Fetch quotation + client ---------------- */
   useEffect(() => {
     const fetchData = async () => {
       try {
         setIsLoading(true);
         setError(null);
-        // Fetch Quotation
-        const quotationResponse = await axios.get(
-          `${API_URL}/switch-quotations/${quote}`,
-          {
-            withCredentials: true,
-          }
-        );
-
+        const quotationResponse = await axios.get(`${API_URL}/switch-quotations/${quote}`, { withCredentials: true });
         if (quotationResponse.data) {
           setQuotation(quotationResponse.data);
-          // Fetch Client
           if (quotationResponse.data.client_id) {
-            const clientResponse = await axios.get(`${API_URL}/clients/`, {
-              withCredentials: true,
-            });
-            const foundClient = clientResponse.data.find(
-              (c) => c.id === quotationResponse.data.client_id
-            );
+            const clientResponse = await axios.get(`${API_URL}/clients/`, { withCredentials: true });
+            const foundClient = clientResponse.data.find((c) => c.id === quotationResponse.data.client_id);
             setClient(foundClient);
-            if (!foundClient) {
-              setError("Client not found!");
-            }
+            if (!foundClient) setError("Client not found!");
           }
         } else {
           setError("No quotation found!");
@@ -223,33 +323,38 @@ const totals = useMemo(() => {
         setIsLoading(false);
       }
     };
-
-    if (quote) {
-      fetchData();
-    }
+    if (quote) fetchData();
   }, [quote]);
 
-  if (isLoading) {
-    return <p>Loading...</p>;
+  /* ---------------- Guard states ---------------- */
+  if (isLoading || error || !quotation) {
+    return (
+      <div className="pvq-root">
+        <style>{PVQ_CSS}</style>
+        <div className="pvq-status">
+          {isLoading ? (
+            <div className="app-loading">
+              <div className="app-loading__spinner" aria-label="Loading" />
+            </div>
+          ) : (
+            error || "No quotation found!"
+          )}
+        </div>
+      </div>
+    );
   }
 
-  if (error) {
-    return <p>{error}</p>;
-  }
-
-  if (!quotation) {
-    return <p>No quotation found!</p>;
-  }
-
+  const quoteDate = quotation?.created_at ? new Date(quotation.created_at) : new Date();
+  const salesperson = showText(quotation?.salesperson) ? quotation.salesperson : userDetails?.name;
+  const gstAdded = totals && totals.gst > 0;
 
   return (
-    <div className={`card tm_container my-4${compact ? " cvq-compact" : ""}`}>
-      <style>{CVQ_CSS}</style>
-      <style>{`@media print { @page { size: A4 ${orient}; margin: 10mm; } }`}</style>
+    <div className="pvq-root">
+      <style>{PVQ_CSS}</style>
       {hideCss && <style>{hideCss}</style>}
 
-      {/* ---------- view / print toolbar (not printed) ---------- */}
-      <div className="cvq-bar no-print" ref={barRef}>
+      {/* ===== Toolbar (not printed) ===== */}
+      <div className="cvq-bar pvq-no-print" ref={barRef}>
         <span className="cvq-title">{quotation.quotation_no}</span>
 
         <div className="cvq-drop">
@@ -290,265 +395,175 @@ const totals = useMemo(() => {
         </div>
 
         <span className="cvq-sp" />
-
-        <div className="cvq-seg" role="group" aria-label="Print page">
-          <span>Page</span>
-          <button type="button" className={orient === "portrait" ? "on" : ""} onClick={() => setOrient("portrait")}>
-            <i className="fa-regular fa-file" /> Portrait
-          </button>
-          <button type="button" className={orient === "landscape" ? "on" : ""} onClick={() => setOrient("landscape")}>
-            <i className="fa-regular fa-file" style={{ transform: "rotate(90deg)" }} /> Landscape
-          </button>
-        </div>
-
-        <div className="cvq-seg" role="group" aria-label="Text size">
-          <span>Text</span>
-          <button type="button" className={!compact ? "on" : ""} onClick={() => setCompact(false)}>Normal</button>
-          <button type="button" className={compact ? "on" : ""} onClick={() => setCompact(true)}>Compact</button>
-        </div>
-
         <button type="button" className="cvq-btn pri" onClick={() => window.print()}>
           <i className="fa-solid fa-print" /> Print
         </button>
       </div>
 
-      <div className="tm_invoice_wrap">
-        <div className="tm_invoice tm_style1">
-          <div className="tm_invoice_in">
-            <div className="tm_invoice_head tm_align_center tm_mb20 mb-1">
-              <div className="tm_invoice_left">
-                <div className="tm_logo">
-                  <img src="/assets/img/panviclogo.jpg" alt="Logo" />
-                </div>
-              </div>
-              <div className="tm_invoice_right tm_text_right">
-                <div className="tm_primary_color tm_f50 tm_text_uppercase">
-                 SWITCH QUOTATION
-                </div>
-                <p className="tm_invoice_number">
-                  Quotation No:{" "}
-                  <b className="tm_primary_color">
-                    {" "}
-                   {quotation.quotation_no}
-                  </b>
-                </p>
-              </div>
-            </div>
-            <div className="tm_invoice_info tm_mb20 m-0">
-              <div className="tm_invoice_seperator tm_gray_bg"></div>
-              <div className="tm_invoice_info_list">
-                <p className="tm_invoice_number">
-                  Date: <b>{new Date().toLocaleDateString("en-GB")}</b>
-                </p>
-              </div>
-            </div>
-            <div className="tm_invoice_head tm_mb10">
-              {client && (
-                <div
-                  className="tm_invoice_left mt-0"
-                  style={{ flex: 1, textAlign: "left" }}
-                >
-                  <p className="tm_mb2">
-                    <b className="tm_primary_color">Client Details:</b>
-                  </p>
-                  <p>
-                    {client.businessname && (
-                      <>
-                        Business Name: <b>{client.businessname}</b>
-                        <br />
-                      </>
-                    )}
-
-                    {client?.client_name && (
-                      <>
-                        Name: <b>{client.client_name}</b>
-                        <br />
-                      </>
-                    )}
-
-                    {client?.city && (
-                      <>
-                        City: <b>{client.city}</b>
-                        {client?.client_phone && " | "}
-                      </>
-                    )}
-
-                    {client?.client_phone && (
-                      <>
-                        Phone: <b>{client.client_phone}</b>
-                        <br />
-                      </>
-                    )}
-                  </p>
-                </div>
-              )}
-              <div
-                className="tm_invoice_right tm_text_right"
-                style={{ flex: 1, textAlign: "right" }}
-              >
-                <p className="tm_mb2">
-                  <b className="tm_primary_color">PANVIK LIGHTING</b>
-                </p>
-                Address:
-                <b>
-                  Nakodar Road Beside Silver OAK Appartments <br /> Jalandhar
-                  City, Punjab-144003
-                </b>
-                <br />
-                GST: <b>03ADWPG0246P1Z8</b> <br />
-                Contact no: <b> 94172-81252,98150-37755 </b> <br />
-                Email id: <b> panviklighting@gmail.com </b> <br />
-                Salesperson: {quotation && <b>{userDetails?.name} </b>} |
-                Mobile Number : <b>{userDetails ? userDetails.phone : ""}</b>
-              </div>
-            </div>
-            Subject:{" "}
-            <span className="tm_primary_color mb-3">
-              {quotation && <b>{quotation.subject}</b>}
-            </span>
-            <div className="tm_table tm_style1 tm_mb30">
-              <div className="tm_round_border">
-                <div className="tm_table_responsive cvq-items" ref={itemsRef}>
-                  <SwithcQuotationItemsTable quotation_id={quotation.quotation_id} />
-                </div>
-              </div>
-            </div>
-            <div className="tm_invoice_footer my-2">
-              <div className="tm_left_footer px-0">
-                {showRemarks && quotation.remarks && quotation.remarks !== "N/A" && (
-                  <p className="cvq-remarks"><b>Remarks:</b> {quotation.remarks}</p>
-                )}
-              </div>
-
-              <div className="tm_right_footer">
-                <table>
-                  <tbody>
-                    {totals && (totals.gst > 0 || totals.discAmt > 0) && (
-                      <tr>
-                        <td className="tm_width_3 tm_primary_color tm_border_none tm_bold pb-0 pt-1">
-                          <p className="m-0">Amount :</p>
-                        </td>
-                        <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          {totals.base.toFixed(2)}
-                        </td>
-                      </tr>
-                    )}
-                    {totals && totals.gst > 0 && (
-                      <tr>
-                        <td className="tm_width_3 tm_primary_color tm_border_none tm_bold pb-0 pt-1">
-                          <p className="m-0">Excluded GST ({totals.gstPct}%) :</p>
-                        </td>
-                        <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          + {totals.gst.toFixed(2)}
-                        </td>
-                      </tr>
-                    )}
-                    {totals && totals.discAmt > 0 && (
-                      <tr>
-                        <td className="tm_width_3 tm_border_none tm_bold pb-0 pt-1" style={{ color: "#c0392b" }}>
-                          <p className="m-0">Additional Discount ({totals.discPct}%) :</p>
-                        </td>
-                        <td className="tm_width_2 tm_text_right tm_border_none tm_bold" style={{ color: "#c0392b" }}>
-                          - {totals.discAmt.toFixed(2)}
-                        </td>
-                      </tr>
-                    )}
-                    {totals && totals.total > 0 && (
-                      <tr>
-                        <td className="tm_width_3 tm_primary_color tm_border_none tm_bold">
-                          <p className="m-0">
-                            Total Amount{totals.gst === 0 ? " (GST Included)" : ""}:
-                          </p>
-                        </td>
-                        <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          {totals.total.toFixed(2)}
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-            </div>
-            <p>
-              <b>
-                <i>
-                  Thank you for considering us for your needs. Here is the proposal as
-                  you requested.
-                </i>
-              </b>
+      <div className="pvq-sheet">
+        {/* ===== Header ===== */}
+        <div className="pvq-head">
+          <div className="pvq-brand">
+            <img className="pvq-logo" src="/assets/img/panvik_colored_logo.png" alt="Panvik logo" />
+          </div>
+          <div className="pvq-head-right">
+            <h1 className="pvq-title">Switch Quotation</h1>
+            <p className="pvq-meta">
+              Quotation No: <b>{quotation.quotation_no}</b>
             </p>
-            {showTerms && (
-            <>
-            <div className="term_box">
-              <h6>Terms and Conditions:</h6>
-              <p>
-                GST:{" "}
-                <b>
-                  {!(totals && totals.gst > 0)
-                    ? "Included in above prices as applicable."
-                    : "Extra as applicable, as shown above."}
-                </b>
-              </p>
-              <p>
-                Payment Terms: <b>100% in advance with order.</b>
-              </p>
-              <p>
-                Validity: <b>15 days from date of quotation.</b>
-              </p>
-              <p className="m-0">
-                Warranty / Guarantee: <b>As per company norms {quotation.warranty_guarantee && quotation.warranty_guarantee !== "As per company norms" ? `– ${quotation.warranty_guarantee}` : ""}</b>
-              </p>
-              <p>
-                <b>
-                  No warranty in case of any type of LED burn directly connected with
-                  AC current without driver or in case of any type of failure raise.
-                </b>
-              </p>
-              <p>
-                <b>
-                  Our responsibility of counting of material ceases immediately after
-                  delivery of material.
-                </b>
-              </p>
-              <p>
-                <b>
-                  Installation &amp; fixing if any required of any kind of electrical
-                  job. We will arrange technician at extra cost. As per actual.
-                </b>
-              </p>
-              <p>
-                <b>Material will take 2 Weeks from date of order.</b>
-              </p>
-              <p>
-                <b>Freight charges extra as per actual.</b>
-              </p>
-              <p>
-                Bank Details:{" "}
-                <b>
-                  PANVIK LIGHTING, ICICI BANK, A/C No. 7777-0535-3121, IFSC Code:
-                  ICIC0001510, Jalandhar.
-                </b>
-              </p>
-              <p>
-                <b>
-                  We hope you will find our offer in quotation &amp; looking forward to
-                  your positive response. Please feel free to contact us for any
-                  queries.
-                </b>
-              </p>
-              <hr />
-              <p>
-                For:- Panvik Lighting This is a computer-generated document,
-                hence signature is not required.
-              </p>
-            </div>
-            </>
-            )}
+            <p className="pvq-meta">
+              <b>Date:</b> {quoteDate.toLocaleDateString("en-GB")}
+            </p>
           </div>
         </div>
-      </div>
+        <div className="pvq-brand-line">
+          <span className="pvq-brand-name">{COMPANY.name}</span>
+        </div>
+        <div className="pvq-bar" />
 
+        {/* ===== Client + company ===== */}
+        <div className="pvq-parties">
+          {client && (
+            <div className="pvq-client">
+              <h2 className="pvq-heading">Client Details:</h2>
+              <dl className="pvq-details">
+                {client.businessname && (<><dt>Business Name:</dt><dd>{client.businessname}</dd></>)}
+                {client.client_name && (<><dt>Name:</dt><dd>{client.client_name}</dd></>)}
+                {client.city && (<><dt>City:</dt><dd>{client.city}</dd></>)}
+                {client.client_phone && (<><dt>Phone:</dt><dd>{client.client_phone}</dd></>)}
+                {client.gst_number && (<><dt>GST:</dt><dd>{client.gst_number}</dd></>)}
+              </dl>
+            </div>
+          )}
+          <div className="pvq-company">
+            {COMPANY.addressLines.map((line) => (
+              <div key={line}>{line}</div>
+            ))}
+            <div>GST: {COMPANY.gst}</div>
+            <div>{COMPANY.phone}</div>
+            <div>{COMPANY.email}</div>
+            <div>{COMPANY.website}</div>
+          </div>
+        </div>
+
+        {/* ===== Subject + salesperson ===== */}
+        <div className="pvq-subject-row">
+          <span>
+            <b>Subject:</b> {quotation.subject}
+          </span>
+          <span>
+            Salesperson: <b>{salesperson || "—"}</b>
+            {userDetails?.phone && (
+              <>
+                {" "}| Mobile: <b>{userDetails.phone}</b>
+              </>
+            )}
+          </span>
+        </div>
+
+        {/* ===== Items table ===== */}
+        <div className="pvq-table-scroll cvq-items" ref={itemsRef}>
+          <SwithcQuotationItemsTable quotation_id={quotation.quotation_id} />
+        </div>
+
+        {/* ===== Totals ===== */}
+        <div className="pvq-footer">
+          <table className="pvq-totals">
+            <tbody>
+              <tr>
+                <td>Amount:</td>
+                <td>{money(totals.base)}</td>
+              </tr>
+              {gstAdded && (
+                <tr>
+                  <td>GST ({totals.gstPct}%):</td>
+                  <td>+ {money(totals.gst)}</td>
+                </tr>
+              )}
+              {totals.discAmt > 0 && (
+                <tr className="pvq-discount">
+                  <td>Additional Discount ({totals.discPct}%):</td>
+                  <td>- {money(totals.discAmt)}</td>
+                </tr>
+              )}
+              <tr className="pvq-total-row">
+                <td>Total Amount{gstAdded ? "" : " (GST incl.)"}:</td>
+                <td>{money(totals.total)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {showRemarks && showText(quotation.remarks) && (
+          <p className="pvq-remarks">
+            <b>Remarks:</b> {quotation.remarks}
+          </p>
+        )}
+
+        <p className="pvq-thanks">
+          Thank you for considering us for your needs. Here is the proposal as
+          you requested.
+        </p>
+
+        {/* ===== Terms ===== */}
+        {showTerms && (
+          <div className="pvq-terms">
+            <h6 className="pvq-terms-title">Terms and Conditions:</h6>
+            <p>
+              <b>GST:</b> {gstAdded ? "Extra as applicable, as shown above." : "Included in above prices as applicable."}
+            </p>
+            <p><b>Payment Terms:</b> 100% in advance with order.</p>
+            <p><b>Validity:</b> 15 days from date of quotation.</p>
+            <p>
+              <b>Warranty / Guarantee:</b>{" "}
+              {showText(quotation.warranty_guarantee) ? quotation.warranty_guarantee : "As per company norms."}
+            </p>
+            <p>
+              No warranty in case of any type of LED burn directly connected with
+              AC current without driver or in case of any type of failure raise.
+            </p>
+            <p>
+              Our responsibility of counting of material ceases immediately after
+              delivery of material.
+            </p>
+            <p>
+              Installation &amp; fixing if any required of any kind of electrical job.
+              We will arrange technician at extra cost. As per actual.
+            </p>
+            <p>Material will take 2 Weeks from date of order.</p>
+            <p>Freight charges extra as per actual.</p>
+            <p>
+              Bank Details: <b>{COMPANY.bank}</b>
+            </p>
+            <p>
+              <b>
+                We hope you will find our offer in quotation &amp; looking forward to
+                your positive response. Please feel free to contact us for any
+                queries.
+              </b>
+            </p>
+            <hr />
+            <div className="pvq-sign">
+              <span>
+                Regards,
+                <br />
+                <b>Panvik Lighting</b>
+              </span>
+              {salesperson && (
+                <span style={{ textAlign: "right" }}>
+                  <b>{salesperson}</b>
+                  {userDetails?.phone && (
+                    <>
+                      <br />
+                      Mob: <b>{userDetails.phone}</b>
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
