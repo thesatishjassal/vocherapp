@@ -1,0 +1,1512 @@
+{
+ "brand": "Wipro",
+ "range": "Nowa",
+ "source": "Wipro North-West price list, pages 25-26",
+ "groups": [
+  {
+   "id": "switches",
+   "name": "Switches"
+  },
+  {
+   "id": "sockets",
+   "name": "Sockets"
+  },
+  {
+   "id": "cover-plates",
+   "name": "Cover Plates"
+  },
+  {
+   "id": "regulators",
+   "name": "Fan Regulators and Dimmers"
+  },
+  {
+   "id": "communication",
+   "name": "Communication Modules"
+  },
+  {
+   "id": "support",
+   "name": "Support Modules"
+  },
+  {
+   "id": "tiny-trip",
+   "name": "Tiny Trip and Motor Starter"
+  },
+  {
+   "id": "enclosures",
+   "name": "Enclosures"
+  }
+ ],
+ "colors": {
+  "White": "#F7F7F4",
+  "Silver Grey": "#A9ABAE",
+  "Matt Black": "#232323",
+  "Standard": "#6B6E72"
+ },
+ "items": [
+  {
+   "id": "nw-AS110",
+   "code": "AS110",
+   "name": "Switch 6A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS110",
+     "mrp": 160
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS110",
+     "mrp": 225
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS110",
+     "mrp": 225
+    }
+   ]
+  },
+  {
+   "id": "nw-AS111",
+   "code": "AS111",
+   "name": "Switch 6A One Way With Ind",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS111",
+     "mrp": 290
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS111",
+     "mrp": 365
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS111",
+     "mrp": 365
+    }
+   ]
+  },
+  {
+   "id": "nw-AS210",
+   "code": "AS210",
+   "name": "Switch 6A Two Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS210",
+     "mrp": 285
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS210",
+     "mrp": 355
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS210",
+     "mrp": 355
+    }
+   ]
+  },
+  {
+   "id": "nw-AS120",
+   "code": "AS120",
+   "name": "Switch 10A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS120",
+     "mrp": 200
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS120",
+     "mrp": 270
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS120",
+     "mrp": 270
+    }
+   ]
+  },
+  {
+   "id": "nw-AS121",
+   "code": "AS121",
+   "name": "Switch 10A One Way with Ind",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS121",
+     "mrp": 325
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS121",
+     "mrp": 455
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS121",
+     "mrp": 455
+    }
+   ]
+  },
+  {
+   "id": "nw-AS130",
+   "code": "AS130",
+   "name": "Switch 16A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS130",
+     "mrp": 315
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS130",
+     "mrp": 390
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS130",
+     "mrp": 390
+    }
+   ]
+  },
+  {
+   "id": "nw-AS131",
+   "code": "AS131",
+   "name": "Switch 16A One Way With Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS131",
+     "mrp": 385
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS131",
+     "mrp": 500
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS131",
+     "mrp": 500
+    }
+   ]
+  },
+  {
+   "id": "nw-AS230",
+   "code": "AS230",
+   "name": "Switch 16A Two Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS230",
+     "mrp": 415
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS230",
+     "mrp": 510
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS230",
+     "mrp": 510
+    }
+   ]
+  },
+  {
+   "id": "nw-AS160",
+   "code": "AS160",
+   "name": "Switch 20A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS160",
+     "mrp": 325
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS160",
+     "mrp": 440
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS160",
+     "mrp": 440
+    }
+   ]
+  },
+  {
+   "id": "nw-AS161",
+   "code": "AS161",
+   "name": "Switch 20A One Way With Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS161",
+     "mrp": 415
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS161",
+     "mrp": 565
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS161",
+     "mrp": 565
+    }
+   ]
+  },
+  {
+   "id": "nw-AS150",
+   "code": "AS150",
+   "name": "Switch 25A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS150",
+     "mrp": 475
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS150",
+     "mrp": 635
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS150",
+     "mrp": 635
+    }
+   ]
+  },
+  {
+   "id": "nw-AS151",
+   "code": "AS151",
+   "name": "Switch 25A One Way With Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS151",
+     "mrp": 605
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS151",
+     "mrp": 820
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS151",
+     "mrp": 820
+    }
+   ]
+  },
+  {
+   "id": "nw-AS310",
+   "code": "AS310",
+   "name": "Switch Bell Push 6A",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS310",
+     "mrp": 290
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS310",
+     "mrp": 370
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS310",
+     "mrp": 370
+    }
+   ]
+  },
+  {
+   "id": "nw-AS311",
+   "code": "AS311",
+   "name": "Switch Bell Push 6A with Ind",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS311",
+     "mrp": 480
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS311",
+     "mrp": 635
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS311",
+     "mrp": 635
+    }
+   ]
+  },
+  {
+   "id": "nw-AS110CMR",
+   "code": "AS110CMR",
+   "name": "Switch 6A One Way - CMR",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS110CMR",
+     "mrp": 210
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS110CMR",
+     "mrp": 285
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS110CMR",
+     "mrp": 285
+    }
+   ]
+  },
+  {
+   "id": "nw-AS210DND",
+   "code": "AS210DND",
+   "name": "Switch 6A Two Way - DND",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AS210DND",
+     "mrp": 320
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AS210DND",
+     "mrp": 395
+    },
+    {
+     "color": "Matt Black",
+     "code": "AS210DND",
+     "mrp": 395
+    }
+   ]
+  },
+  {
+   "id": "nw-A0551",
+   "code": "A0551",
+   "name": "Switch 32A One Way With Indicator - DP 2M",
+   "module": "2M",
+   "group": "switches",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A0551",
+     "mrp": 885
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A0551",
+     "mrp": 1130
+    },
+    {
+     "color": "Matt Black",
+     "code": "A0551",
+     "mrp": 1130
+    }
+   ]
+  },
+  {
+   "id": "nw-A0341",
+   "code": "A0341",
+   "name": "Bell Push 6A With Indicator - Palm 2M",
+   "module": "2M",
+   "group": "switches",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A0341",
+     "mrp": 540
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A0341",
+     "mrp": 725
+    },
+    {
+     "color": "Matt Black",
+     "code": "A0341",
+     "mrp": 725
+    }
+   ]
+  },
+  {
+   "id": "nw-A1212",
+   "code": "A1212",
+   "name": "Socket 6A 3 Pin with Round Pin",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1212",
+     "mrp": 300
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1212",
+     "mrp": 420
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1212",
+     "mrp": 420
+    }
+   ]
+  },
+  {
+   "id": "nw-A1332",
+   "code": "A1332",
+   "name": "Socket 6/16A 3 Pin - Power",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1332",
+     "mrp": 530
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1332",
+     "mrp": 680
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1332",
+     "mrp": 680
+    }
+   ]
+  },
+  {
+   "id": "nw-A1352",
+   "code": "A1352",
+   "name": "6/16A 6 Pin Heavy Duty - Power",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1352",
+     "mrp": 605
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1352",
+     "mrp": 750
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1352",
+     "mrp": 750
+    }
+   ]
+  },
+  {
+   "id": "nw-AP911",
+   "code": "AP911",
+   "name": "1M Plate with frame",
+   "module": "1M",
+   "group": "cover-plates",
+   "caseLot": "10/360",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP911",
+     "mrp": 200
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP911",
+     "mrp": 350
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP911",
+     "mrp": 350
+    }
+   ]
+  },
+  {
+   "id": "nw-AP922",
+   "code": "AP922",
+   "name": "2M Plate with frame",
+   "module": "2M",
+   "group": "cover-plates",
+   "caseLot": "10/360",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP922",
+     "mrp": 200
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP922",
+     "mrp": 350
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP922",
+     "mrp": 350
+    }
+   ]
+  },
+  {
+   "id": "nw-AP933",
+   "code": "AP933",
+   "name": "3M Plate with frame",
+   "module": "3M",
+   "group": "cover-plates",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP933",
+     "mrp": 265
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP933",
+     "mrp": 445
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP933",
+     "mrp": 445
+    }
+   ]
+  },
+  {
+   "id": "nw-AP933M",
+   "code": "AP933M",
+   "name": "3M Plate with frame W/o Rib",
+   "module": "3M",
+   "group": "cover-plates",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP933M",
+     "mrp": 265
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP933M",
+     "mrp": 445
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP933M",
+     "mrp": 445
+    }
+   ]
+  },
+  {
+   "id": "nw-AP944",
+   "code": "AP944",
+   "name": "4M Plate with frame",
+   "module": "4M",
+   "group": "cover-plates",
+   "caseLot": "8/192",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP944",
+     "mrp": 300
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP944",
+     "mrp": 485
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP944",
+     "mrp": 485
+    }
+   ]
+  },
+  {
+   "id": "nw-AP956",
+   "code": "AP956",
+   "name": "6M Plate with frame",
+   "module": "6M",
+   "group": "cover-plates",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP956",
+     "mrp": 380
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP956",
+     "mrp": 600
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP956",
+     "mrp": 600
+    }
+   ]
+  },
+  {
+   "id": "nw-AP968H",
+   "code": "AP968H",
+   "name": "8MH Plate with frame (Horizontal)",
+   "module": "8M",
+   "group": "cover-plates",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP968H",
+     "mrp": 475
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP968H",
+     "mrp": 755
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP968H",
+     "mrp": 755
+    }
+   ]
+  },
+  {
+   "id": "nw-AP968S",
+   "code": "AP968S",
+   "name": "8MS Plate with frame (Square)",
+   "module": "8M",
+   "group": "cover-plates",
+   "caseLot": "5/95",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP968S",
+     "mrp": 490
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP968S",
+     "mrp": 800
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP968S",
+     "mrp": 800
+    }
+   ]
+  },
+  {
+   "id": "nw-AP979",
+   "code": "AP979",
+   "name": "9M Plate with frame",
+   "module": "9M",
+   "group": "cover-plates",
+   "caseLot": "5/60",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP979",
+     "mrp": 625
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP979",
+     "mrp": 940
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP979",
+     "mrp": 940
+    }
+   ]
+  },
+  {
+   "id": "nw-AP9712S",
+   "code": "AP9712S",
+   "name": "12M Plate with frame",
+   "module": "12M",
+   "group": "cover-plates",
+   "caseLot": "5/30",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP9712S",
+     "mrp": 680
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP9712S",
+     "mrp": 1080
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP9712S",
+     "mrp": 1080
+    }
+   ]
+  },
+  {
+   "id": "nw-AP9716S",
+   "code": "AP9716S",
+   "name": "16M Plate with frame",
+   "module": "16M",
+   "group": "cover-plates",
+   "caseLot": "5/10",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP9716S",
+     "mrp": 910
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP9716S",
+     "mrp": 1425
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP9716S",
+     "mrp": 1425
+    }
+   ]
+  },
+  {
+   "id": "nw-AP9718S",
+   "code": "AP9718S",
+   "name": "18M Plate with frame",
+   "module": "18M",
+   "group": "cover-plates",
+   "caseLot": "5/20",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AP9718S",
+     "mrp": 1020
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AP9718S",
+     "mrp": 1585
+    },
+    {
+     "color": "Matt Black",
+     "code": "AP9718S",
+     "mrp": 1585
+    }
+   ]
+  },
+  {
+   "id": "nw-A1700",
+   "code": "A1700",
+   "name": "Fan Reg. 4+1 Position Step Type 360 degree 1M",
+   "module": "1M",
+   "group": "regulators",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1700",
+     "mrp": 860
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1700",
+     "mrp": 1090
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1700",
+     "mrp": 1090
+    }
+   ]
+  },
+  {
+   "id": "nw-A1900",
+   "code": "A1900",
+   "name": "Fan Reg. 5+1 Position Step Type 360 degree 2M",
+   "module": "2M",
+   "group": "regulators",
+   "caseLot": "6/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1900",
+     "mrp": 1140
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1900",
+     "mrp": 1460
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1900",
+     "mrp": 1460
+    }
+   ]
+  },
+  {
+   "id": "nw-A1500",
+   "code": "A1500",
+   "name": "Dimmer 400W 1M",
+   "module": "1M",
+   "group": "regulators",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A1500",
+     "mrp": 1050
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A1500",
+     "mrp": 1345
+    },
+    {
+     "color": "Matt Black",
+     "code": "A1500",
+     "mrp": 1345
+    }
+   ]
+  },
+  {
+   "id": "nw-A2700",
+   "code": "A2700",
+   "name": "Dimmer 1000W 2M",
+   "module": "2M",
+   "group": "regulators",
+   "caseLot": "6/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A2700",
+     "mrp": 1565
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A2700",
+     "mrp": 2035
+    },
+    {
+     "color": "Matt Black",
+     "code": "A2700",
+     "mrp": 2035
+    }
+   ]
+  },
+  {
+   "id": "nw-A4900",
+   "code": "A4900",
+   "name": "Telephone Socket with single shutter - RJ11",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4900",
+     "mrp": 295
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4900",
+     "mrp": 405
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4900",
+     "mrp": 405
+    }
+   ]
+  },
+  {
+   "id": "nw-A5200",
+   "code": "A5200",
+   "name": "Computer Socket with shutter - RJ45 Cat 6",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A5200",
+     "mrp": 940
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A5200",
+     "mrp": 1060
+    },
+    {
+     "color": "Matt Black",
+     "code": "A5200",
+     "mrp": 1060
+    }
+   ]
+  },
+  {
+   "id": "nw-A5300",
+   "code": "A5300",
+   "name": "Computer Socket with shutter - RJ45 Cat6A STP",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A5300",
+     "mrp": null
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A5300",
+     "mrp": null
+    },
+    {
+     "color": "Matt Black",
+     "code": "A5300",
+     "mrp": null
+    }
+   ]
+  },
+  {
+   "id": "nw-A5310",
+   "code": "A5310",
+   "name": "Computer Socket with shutter - RJ45 Cat6A UTP",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A5310",
+     "mrp": 1100
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A5310",
+     "mrp": 1220
+    },
+    {
+     "color": "Matt Black",
+     "code": "A5310",
+     "mrp": 1220
+    }
+   ]
+  },
+  {
+   "id": "nw-A4797",
+   "code": "A4797",
+   "name": "Co-Axial TV Socket 1 Point",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4797",
+     "mrp": 310
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4797",
+     "mrp": 420
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4797",
+     "mrp": 420
+    }
+   ]
+  },
+  {
+   "id": "nw-A4910",
+   "code": "A4910",
+   "name": "USB Port",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4910",
+     "mrp": 1565
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4910",
+     "mrp": 1890
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4910",
+     "mrp": 1890
+    }
+   ]
+  },
+  {
+   "id": "nw-A4921",
+   "code": "A4921",
+   "name": "2A USB Charger",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4921",
+     "mrp": 1660
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4921",
+     "mrp": 2100
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4921",
+     "mrp": 2100
+    }
+   ]
+  },
+  {
+   "id": "nw-A4912",
+   "code": "A4912",
+   "name": "HDMI Port",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4912",
+     "mrp": 1805
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4912",
+     "mrp": 2350
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4912",
+     "mrp": 2350
+    }
+   ]
+  },
+  {
+   "id": "nw-A4931",
+   "code": "A4931",
+   "name": "3A USB Type C Charger",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4931",
+     "mrp": 3720
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4931",
+     "mrp": 4380
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4931",
+     "mrp": 4380
+    }
+   ]
+  },
+  {
+   "id": "nw-A4932",
+   "code": "A4932",
+   "name": "3A Type C Fast Charger",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4932",
+     "mrp": 5385
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4932",
+     "mrp": 6345
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4932",
+     "mrp": 6345
+    }
+   ]
+  },
+  {
+   "id": "nw-AFL922",
+   "code": "AFL922",
+   "name": "LED Night Lamp (Foot Light)",
+   "module": "2M",
+   "group": "communication",
+   "caseLot": "6/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "AFL922",
+     "mrp": 1265
+    },
+    {
+     "color": "Silver Grey",
+     "code": "AFL922",
+     "mrp": 1615
+    },
+    {
+     "color": "Matt Black",
+     "code": "AFL922",
+     "mrp": 1615
+    }
+   ]
+  },
+  {
+   "id": "nw-A5500",
+   "code": "A5500",
+   "name": "Electronic Key Tag - 20A",
+   "module": "3M",
+   "group": "support",
+   "caseLot": "1/20",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A5500",
+     "mrp": 5180
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A5500",
+     "mrp": 6950
+    },
+    {
+     "color": "Matt Black",
+     "code": "A5500",
+     "mrp": 6950
+    }
+   ]
+  },
+  {
+   "id": "nw-A3900",
+   "code": "A3900",
+   "name": "Blanking Plate",
+   "module": "1M",
+   "group": "support",
+   "caseLot": "40/1200",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A3900",
+     "mrp": 85
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A3900",
+     "mrp": 135
+    },
+    {
+     "color": "Matt Black",
+     "code": "A3900",
+     "mrp": 135
+    }
+   ]
+  },
+  {
+   "id": "nw-A4500",
+   "code": "A4500",
+   "name": "Cord Outlet",
+   "module": "1M",
+   "group": "support",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4500",
+     "mrp": 260
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4500",
+     "mrp": 340
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4500",
+     "mrp": 340
+    }
+   ]
+  },
+  {
+   "id": "nw-A4600",
+   "code": "A4600",
+   "name": "Indicator Lamp - LED",
+   "module": "1M",
+   "group": "support",
+   "caseLot": "20/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4600",
+     "mrp": 335
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4600",
+     "mrp": 415
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4600",
+     "mrp": 415
+    }
+   ]
+  },
+  {
+   "id": "nw-A4603",
+   "code": "A4603",
+   "name": "DND and CMR Combination",
+   "module": "1M",
+   "group": "support",
+   "caseLot": "20/400",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4603",
+     "mrp": 445
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4603",
+     "mrp": 545
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4603",
+     "mrp": 545
+    }
+   ]
+  },
+  {
+   "id": "nw-A4401",
+   "code": "A4401",
+   "name": "Buzzer",
+   "module": "2M",
+   "group": "support",
+   "caseLot": "8/160",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4401",
+     "mrp": 535
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4401",
+     "mrp": 690
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4401",
+     "mrp": 690
+    }
+   ]
+  },
+  {
+   "id": "nw-A4400",
+   "code": "A4400",
+   "name": "RJ45 Receptacle",
+   "module": "1M",
+   "group": "support",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "A4400",
+     "mrp": 170
+    },
+    {
+     "color": "Silver Grey",
+     "code": "A4400",
+     "mrp": 405
+    },
+    {
+     "color": "Matt Black",
+     "code": "A4400",
+     "mrp": 405
+    }
+   ]
+  },
+  {
+   "id": "nw-tiny-trip-1",
+   "code": "",
+   "name": "6A - 32A Single Pole Tiny Trip",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "10/80",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 650
+    },
+    {
+     "color": "Silver Grey",
+     "code": "",
+     "mrp": 815
+    },
+    {
+     "color": "Matt Black",
+     "code": "",
+     "mrp": 815
+    }
+   ]
+  },
+  {
+   "id": "nw-tiny-trip-2",
+   "code": "",
+   "name": "6A - 32A Double Pole Tiny Trip",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "4/32",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 1445
+    },
+    {
+     "color": "Silver Grey",
+     "code": "",
+     "mrp": 1775
+    },
+    {
+     "color": "Matt Black",
+     "code": "",
+     "mrp": 1775
+    }
+   ]
+  },
+  {
+   "id": "nw-tiny-trip-3",
+   "code": "",
+   "name": "20A, 25A Motor Starter Single Phase",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "4/32",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 1275
+    },
+    {
+     "color": "Silver Grey",
+     "code": "",
+     "mrp": 1485
+    },
+    {
+     "color": "Matt Black",
+     "code": "",
+     "mrp": 1485
+    }
+   ]
+  },
+  {
+   "id": "nw-NW-PU3MBTIP66",
+   "code": "NW-PU3MBTIP66",
+   "name": "Nowa 3M IP66 Surface Mounted Enclosure",
+   "module": "3M",
+   "group": "enclosures",
+   "caseLot": "1/30",
+   "colors": [
+    {
+     "color": "Standard",
+     "code": "NW-PU3MBTIP66",
+     "mrp": 2150
+    }
+   ]
+  }
+ ]
+}

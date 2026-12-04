@@ -1,53 +1,70 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
 
-/* Wipro Artisa switch quotation items — "Find product" modal (same style as FindProduct).
+/* Wipro switch quotation items (Artisa + Nowa) — "Find product" modal (same style as FindProduct).
    Same props as the old wizard: onRowsChange(rows), onTotalChange(total).
-   Data: /public/wipro-artisa.json                                                     */
+   Data: /public/wipro-artisa.json and /public/wipro-nowa.json                          */
 
-const CATALOG_URL = "/wipro-artisa.json?v=1";
 const MAX_RESULTS = 60;
-/* Default discount (still editable per line in the table).
-   Rules are checked in order; the first one that matches wins.
-   - plate groups come first, so every plate stays at 40% (even one named "Flat Plate")
-   - "flat" is checked against the group name AND the product name (flat switches are 52%, not 61%)
-   - then the remaining switches get 61%                                                          */
-const DISCOUNT_RULES = [
-  { match: /plate/i, discount: 40 },                       // Plates + Designer Plates
-  { match: /\bflat\b/i, discount: 52, alsoName: true },   // Flat switches
-  { match: /switch/i, discount: 61 },                      // Switches
-];
-const DEFAULT_DISCOUNT = 52;                               // everything else in Artisa
-const discountFor = (groupName, itemName = "") => {
+
+/* One entry per range. Default discount is still editable per line in the table.
+   Rules are checked in order against the catalogue group name; the first match wins.
+   alsoName: true  -> the rule is also checked against the product name.             */
+const BRANDS = {
+  artisa: {
+    label: "Artisa",
+    url: "/wipro-artisa.json?v=1",
+    rules: [
+      { match: /plate/i, discount: 40 },                       // Plates + Designer Plates (checked first, so every plate stays 40%)
+      { match: /\bflat\b/i, discount: 52, alsoName: true },   // Flat switches
+      { match: /switch/i, discount: 61 },                      // Switches
+    ],
+    defaultDiscount: 52,                                       // everything else in Artisa
+  },
+  nowa: {
+    label: "Nowa",
+    url: "/wipro-nowa.json?v=1",
+    rules: [
+      { match: /switch/i, discount: 69 },                      // Switches
+    ],
+    defaultDiscount: 60,                                       // all accessories (plates, sockets, regulators, modules, etc.)
+  },
+};
+const BRAND_KEYS = Object.keys(BRANDS);
+
+const discountFor = (brand, groupName, itemName = "") => {
+  const cfg = BRANDS[brand];
+  if (!cfg) return 0;
   const g = String(groupName || ""), n = String(itemName || "");
-  const rule = DISCOUNT_RULES.find((r) => r.match.test(g) || (r.alsoName && r.match.test(n)));
-  return rule ? rule.discount : DEFAULT_DISCOUNT;
+  const rule = cfg.rules.find((r) => r.match.test(g) || (r.alsoName && r.match.test(n)));
+  return rule ? rule.discount : cfg.defaultDiscount;
 };
 
 const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
   "Back Grid": "#5A5A5A", "Aqua Green": "#7CC6B6", "Frozen Matt": "#DCE4E8", "Dapper Black": "#151515",
   "Abstract Silver": "#C3C5C8", "Retro Bronze": "#8A5A34", "Natural Teak": "#B57B45", "Cherry Mahogany": "#6B2A1E",
+  "Matt Black": "#232323", Standard: "#6B6E72",
 };
 
-let cache = null;
-const loadCatalog = () =>
-  cache
-    ? Promise.resolve(cache)
-    : fetch(CATALOG_URL)
-        .then((r) => {
-          if (!r.ok) throw new Error("Could not load products");
-          return r.json();
-        })
-        .then((c) => {
-          c.items.forEach((it) => {
-            it._s = `${it.code} ${it.name} ${it.module} ${it.colors.map((v) => v.code).join(" ")}`.toLowerCase();
-            it._c = it._s.replace(/[^a-z0-9 ]/g, "");
-            const prices = it.colors.map((v) => v.mrp).filter((p) => p != null);
-            it._from = prices.length ? Math.min(...prices) : null;
-          });
-          return (cache = c);
-        });
+const cache = {};                       // one loaded catalogue per brand
+const loadCatalog = (brand) =>
+  cache[brand] ||
+  (cache[brand] = fetch(BRANDS[brand].url)
+    .then((r) => {
+      if (!r.ok) throw new Error(`Could not load ${BRANDS[brand].label} products`);
+      return r.json();
+    })
+    .then((c) => {
+      c.items.forEach((it) => {
+        it._s = `${it.code} ${it.name} ${it.module} ${it.colors.map((v) => v.code).join(" ")}`.toLowerCase();
+        it._c = it._s.replace(/[^a-z0-9 ]/g, "");
+        const prices = it.colors.map((v) => v.mrp).filter((p) => p != null);
+        it._from = prices.length ? Math.min(...prices) : null;
+      });
+      return c;
+    })
+    .catch((e) => { delete cache[brand]; throw e; }));   // allow a retry next time
 
 const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 const netOf = (l) => round2(l.mrp * (1 - Math.min(Math.max(Number(l.discount) || 0, 0), 100) / 100));
@@ -70,7 +87,7 @@ const S = {
   back: { height: 28, padding: "0 8px", border: 0, background: "transparent", color: MUTED, cursor: "pointer", fontSize: 13 },
   input: { width: "100%", height: 36, padding: "0 10px", border: `1px solid ${LINE}`, borderRadius: 7, outline: "none", font: "inherit", fontSize: 13, boxSizing: "border-box", marginBottom: 8, flexShrink: 0 },
   chips: { display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 8, flexShrink: 0 },
-  chip: { height: 24, padding: "0 10px", border: `1px solid ${LINE}`, borderRadius: 999, background: "#fff", color: MUTED, font: "inherit", fontSize: 11, cursor: "pointer" },
+  chip: { height: 24, padding: "0 10px", borderWidth: 1, borderStyle: "solid", borderColor: LINE, borderRadius: 999, background: "#fff", color: MUTED, font: "inherit", fontSize: 11, cursor: "pointer" },
   chipOn: { borderColor: GOLD, background: GOLD, color: "#fff" },
   list: { flex: 1, minHeight: 0, overflowY: "auto", margin: "0 -4px", padding: "0 4px" },
   row: { display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px", border: 0, borderRadius: 7, background: "#fff", textAlign: "left", cursor: "pointer", font: "inherit", color: "inherit" },
@@ -84,13 +101,16 @@ const S = {
   note: { padding: "18px 8px", color: MUTED, textAlign: "center" },
   foot: { marginTop: 8, display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: MUTED, flexShrink: 0 },
   link: { border: 0, background: "transparent", color: "#8a6a10", cursor: "pointer", font: "inherit", fontSize: 12, padding: 0, fontWeight: 700 },
-  colorBtn: { display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 12px", border: `1px solid ${LINE}`, borderRadius: 9, background: "#fff", cursor: "pointer", font: "inherit", marginBottom: 6, textAlign: "left" },
+  colorBtn: { display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 12px", borderWidth: 1, borderStyle: "solid", borderColor: LINE, borderRadius: 9, background: "#fff", cursor: "pointer", font: "inherit", marginBottom: 6, textAlign: "left" },
   colorOn: { borderColor: GOLD, background: "#fbf5e9", boxShadow: `0 0 0 1px ${GOLD}` },
   swatch: { width: 24, height: 24, borderRadius: "50%", border: "1px solid rgba(0,0,0,.25)", flex: "0 0 auto" },
   qtyRow: { display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexShrink: 0 },
   step: { width: 36, height: 36, border: `1px solid ${LINE}`, borderRadius: 7, background: "#fff", fontSize: 18, cursor: "pointer" },
   qty: { width: 70, height: 36, textAlign: "center", border: `1px solid ${LINE}`, borderRadius: 7, font: "inherit", fontSize: 15 },
   addBtn: { flex: 1, height: 40, border: 0, borderRadius: 8, background: GOLD, color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer" },
+  brands: { display: "inline-flex", padding: 3, gap: 3, borderRadius: 9, background: "#f3f1ea" },
+  brand: { height: 28, padding: "0 14px", border: 0, borderRadius: 7, background: "transparent", color: MUTED, font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer" },
+  brandOn: { background: "#fff", color: "#292929", boxShadow: "0 1px 3px rgba(0,0,0,.15)" },
   toast: { marginTop: 8, padding: "7px 10px", borderRadius: 7, background: "#eaf6ec", color: "#256b34", fontSize: 12, flexShrink: 0 },
 };
 
@@ -98,7 +118,9 @@ const hoverOn = (e) => (e.currentTarget.style.background = "#fbf5e9");
 const hoverOff = (e) => (e.currentTarget.style.background = "#fff");
 
 /* ---------- Find product modal ---------- */
-function FindSwitchModal({ catalog, onAdd, onClose }) {
+function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) {
+  const catalog = catalogs[brand] || { items: [], groups: [], colors: {} };
+  const loading = !catalogs[brand] && !errors[brand];
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
   const [item, setItem] = useState(null);     // product being added
@@ -113,6 +135,13 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
 
   useEffect(() => { searchRef.current?.focus(); }, []);
 
+  // switching brand: back to the full list of that brand
+  const pickBrand = (b) => {
+    if (b === brand) return;
+    setBrand(b); setGroup(""); setItem(null);
+    setTimeout(() => searchRef.current?.focus(), 0);
+  };
+
   const results = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return catalog.items.filter((it) => {
@@ -122,7 +151,7 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
   }, [catalog, q, group]);
 
   const groupName = (id) => catalog.groups.find((g) => g.id === id)?.name || id;
-  const itemDisc = item && !item.custom ? discountFor(groupName(item.group), item.name) : 0;
+  const itemDisc = item && !item.custom ? discountFor(brand, groupName(item.group), item.name) : 0;
 
   const open = (it) => {
     setItem(it);
@@ -150,8 +179,8 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
       onAdd({ custom: true, name: customName.trim(), mrp: Number(customPrice), qty: q1 });
       setAdded(`Added ${customName.trim()} × ${q1}`);
     } else {
-      onAdd({ item, color, qty: q1 });
-      setAdded(`Added ${item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ back grid frame)" : ""}`);
+      onAdd({ brand, item, color, qty: q1 });
+      setAdded(`Added ${BRANDS[brand].label} ${item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ back grid frame)" : ""}`);
     }
     backToList();
   };
@@ -169,6 +198,17 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
       <div style={S.card} onKeyDown={onKeyDown}>
         <header style={S.header}>
           {item ? <button type="button" style={S.back} onClick={backToList}>← Back</button> : <h1 style={S.title}>Find product</h1>}
+          {!item && (
+            <div style={S.brands} role="tablist" aria-label="Brand">
+              {BRAND_KEYS.map((b) => (
+                <button key={b} type="button" role="tab" aria-selected={brand === b}
+                  style={brand === b ? { ...S.brand, ...S.brandOn } : S.brand} onClick={() => pickBrand(b)}>
+                  {BRANDS[b].label}
+                </button>
+              ))}
+            </div>
+          )}
+          {item && !item.custom && <b style={{ fontSize: 12, color: MUTED }}>Wipro {BRANDS[brand].label}</b>}
           <button type="button" style={S.close} onClick={onClose} aria-label="Close">&times;</button>
         </header>
 
@@ -177,7 +217,8 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
           <>
             <input ref={searchRef} type="search" style={S.input} value={query} onChange={(e) => setQuery(e.target.value)}
               onFocus={(e) => (e.currentTarget.style.borderColor = GOLD)} onBlur={(e) => (e.currentTarget.style.borderColor = LINE)}
-              placeholder="Search code or name… e.g. R0110, 16A switch, 4M plate" aria-label="Search product" />
+              placeholder={brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate"}
+              aria-label="Search product" />
 
             <div style={S.chips}>
               {[{ id: "", name: "All" }, ...catalog.groups].map((g) => (
@@ -188,13 +229,15 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
             </div>
 
             <div style={S.list}>
-              {results.length === 0 && <div style={S.note}>No matching products</div>}
+              {loading && <div style={S.note}>Loading {BRANDS[brand].label} products…</div>}
+              {errors[brand] && <div style={{ ...S.note, color: "#c0392b" }}>{errors[brand]}</div>}
+              {!loading && !errors[brand] && results.length === 0 && <div style={S.note}>No matching products</div>}
               {results.slice(0, MAX_RESULTS).map((it) => (
                 <button key={it.id} type="button" style={S.row} onClick={() => open(it)} onMouseOver={hoverOn} onMouseOut={hoverOff} title={it.name}>
                   <div style={S.dots} aria-hidden="true">
                     {it.colors.slice(0, 8).map((v) => <span key={v.color} style={{ ...S.mini, background: catalog.colors?.[v.color] || HEX[v.color] }} />)}
                   </div>
-                  <div style={S.code}>{it.code || "Designer"}</div>
+                  <div style={S.code}>{it.code || (brand === "artisa" ? "Designer" : "—")}</div>
                   <div style={S.rowText}>
                     <div style={S.rowName}>{it.name}</div>
                     <div style={S.rowMeta}>{[it.module, groupName(it.group)].filter(Boolean).join(" · ")}</div>
@@ -281,28 +324,118 @@ const CSS = `
 .sq-x { border:0; background:transparent; color:#aaa; font-size:15px; cursor:pointer; }
 .sq-x:hover { color:#c0392b; }
 .sq-print { display:none; }
-@media print { .sq-cell, .sq-x, .sq-findbtn { display:none !important; } .sq-print { display:inline !important; } }
+
+/* toolbar above the table */
+.sq-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; font-family:Arial, Helvetica, sans-serif; font-size:13px; }
+.sq-bar .sq-sp { flex:1; }
+.sq-btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1px solid #d9d9d9; border-radius:8px; background:#fff; color:#333; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
+.sq-btn:hover { border-color:#d3a01d; }
+.sq-btn b { min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#d3a01d; color:#fff; font-size:11px; line-height:18px; text-align:center; }
+.sq-seg { display:inline-flex; align-items:center; padding:3px; gap:2px; border:1px solid #e3e3e3; border-radius:9px; background:#f6f5f1; }
+.sq-seg span { padding:0 6px 0 4px; color:#8a8a8a; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+.sq-seg button { display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:#777; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.sq-seg button.on { background:#fff; color:#222; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.sq-drop { position:relative; }
+.sq-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:50; width:220px; padding:8px; border:1px solid #e3e3e3; border-radius:10px; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.16); }
+.sq-menu label { display:flex; align-items:center; gap:8px; margin:0; padding:7px 8px; border-radius:6px; font-size:13px; cursor:pointer; }
+.sq-menu label:hover { background:#fbf5e9; }
+.sq-menu label.lock { color:#aaa; cursor:default; }
+.sq-menu label.lock:hover { background:none; }
+.sq-menu input { margin:0; accent-color:#d3a01d; }
+.sq-menu .sq-mfoot { display:flex; justify-content:space-between; margin-top:6px; padding:8px 8px 2px; border-top:1px solid #eee; }
+.sq-menu .sq-mfoot button { border:0; background:none; padding:0; color:#8a6a10; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+
+/* compact text (screen + print) */
+.sq-compact.table td, .sq-compact.table th { padding:4px 6px !important; font-size:11px !important; }
+.sq-compact .sq-cell { height:26px; width:56px; font-size:11px; }
+
+@media print {
+  .sq-cell, .sq-x, .sq-findbtn, .sq-bar, .sq-table .no-print { display:none !important; }
+  .sq-print { display:inline !important; }
+}
 `;
 
+/* columns that can be hidden (lock: always shown) */
+const COLS = [
+  { k: "sr", label: "Sr", lock: true },
+  { k: "code", label: "Item Code" },
+  { k: "name", label: "Item Name", lock: true },
+  { k: "color", label: "Color" },
+  { k: "brand", label: "Brand" },
+  { k: "unit", label: "Unit" },
+  { k: "mrp", label: "MRP", end: true },
+  { k: "qty", label: "Qty", lock: true },
+  { k: "disc", label: "Disc %" },
+  { k: "net", label: "Net Price", end: true },
+  { k: "amount", label: "Total Amount", end: true, lock: true },
+];
+
+// remembered on this computer
+const readPref = (k, fallback) => {
+  try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fallback; } catch { return fallback; }
+};
+const writePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const brandLabel = (l) => (l.model ? `${l.brand} (${l.model})` : l.brand);   // e.g. "Wipro (Nowa)"
+
 export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange }) {
-  const [catalog, setCatalog] = useState(null);
-  const [error, setError] = useState("");
+  const [catalogs, setCatalogs] = useState({});      // { artisa: {...}, nowa: {...} }
+  const [errors, setErrors] = useState({});
+  const [brand, setBrand] = useState(BRAND_KEYS[0]); // brand shown in the Find product popup
   const [show, setShow] = useState(false);
   const [lines, setLines] = useState([]);
 
-  useEffect(() => { loadCatalog().then(setCatalog).catch((e) => setError(e.message)); }, []);
+  /* table + print preferences */
+  const [hidden, setHidden] = useState([]);              // keys of hidden columns
+  const [orient, setOrient] = useState("portrait");       // print page: portrait | landscape
+  const [compact, setCompact] = useState(false);          // smaller text and rows
+  const [colMenu, setColMenu] = useState(false);
+  const colMenuRef = useRef(null);
+  useEffect(() => {                                       // load saved choices (browser only)
+    setHidden(readPref("sq-hidden-cols", []));
+    setOrient(readPref("sq-print-orient", "portrait"));
+    setCompact(readPref("sq-compact", false));
+  }, []);
+  useEffect(() => { writePref("sq-hidden-cols", hidden); }, [hidden]);
+  useEffect(() => { writePref("sq-print-orient", orient); }, [orient]);
+  useEffect(() => { writePref("sq-compact", compact); }, [compact]);
+  useEffect(() => {                                       // close the Columns menu on outside click / Esc
+    if (!colMenu) return;
+    const off = (e) => { if (colMenuRef.current && !colMenuRef.current.contains(e.target)) setColMenu(false); };
+    const esc = (e) => { if (e.key === "Escape") setColMenu(false); };
+    document.addEventListener("mousedown", off);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", off); document.removeEventListener("keydown", esc); };
+  }, [colMenu]);
+  const showCol = (k) => !hidden.includes(k);
+  const toggleCol = (k) => setHidden((h) => (h.includes(k) ? h.filter((x) => x !== k) : [...h, k]));
+  const visibleCols = COLS.filter((c) => showCol(c.k));
 
-  const onAdd = ({ custom, name, mrp, item, color, qty }) => {
+  // load every brand's catalogue once
+  useEffect(() => {
+    BRAND_KEYS.forEach((b) =>
+      loadCatalog(b)
+        .then((c) => setCatalogs((p) => ({ ...p, [b]: c })))
+        .catch((e) => setErrors((p) => ({ ...p, [b]: e.message })))
+    );
+  }, []);
+  const anyLoaded = Object.keys(catalogs).length > 0;
+  const allFailed = BRAND_KEYS.every((b) => errors[b]);
+
+  const onAdd = ({ custom, name, mrp, brand: b, item, color, qty }) => {
     if (custom) {
-      setLines((p) => [...p, { key: uid(), itemId: null, code: "-", name, color: "-", category: "Custom", brand: "-", mrp, qty, discount: 0 }]);
+      setLines((p) => [...p, { key: uid(), itemId: null, code: "-", name, color: "-", category: "Custom", brand: "-", model: "", mrp, qty, discount: 0 }]);
       return;
     }
+    const catalog = catalogs[b];
+    const model = BRANDS[b].label;
+    const lineId = `${b}:${item.id}`;   // brand prefix keeps Artisa and Nowa lines apart
     const group = catalog.groups.find((g) => g.id === item.group)?.name || item.group;
-    const row = (c, code, price, isFrame, cat = group, discName = item.name) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", mrp: price, qty, discount: discountFor(cat, discName) });
+    const row = (c, code, price, isFrame, cat = group, discName = item.name) => ({ key: uid(), itemId: lineId, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", model, mrp: price, qty, discount: discountFor(b, cat, discName) });
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
-        const fi = next.findIndex((l) => l.itemId === item.id && l.isFrame);
+        const fi = next.findIndex((l) => l.itemId === lineId && l.isFrame);
         const frame = catalog.items.find((x) => x.code === item.frameCode);
         if (fi >= 0) next[fi] = { ...next[fi], qty: Number(next[fi].qty) + qty };
         else {
@@ -311,11 +444,11 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
           next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || ""));
         }
       }
-      const ei = next.findIndex((l) => l.itemId === item.id && !l.isFrame && l.color === color.color);
+      const ei = next.findIndex((l) => l.itemId === lineId && !l.isFrame && l.color === color.color);
       if (ei >= 0) next[ei] = { ...next[ei], qty: Number(next[ei].qty) + qty };
       else {
         let last = -1;
-        next.forEach((l, i) => { if (l.itemId === item.id) last = i; });
+        next.forEach((l, i) => { if (l.itemId === lineId) last = i; });
         const r = row(color.color, color.code, color.mrp, false);
         last >= 0 ? next.splice(last + 1, 0, r) : next.push(r);
       }
@@ -331,7 +464,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
   useEffect(() => {
     const rows = lines.filter((l) => Number(l.qty) > 0).map((l) => ({
       itemCode: l.code, itemName: l.name, customerDescription: l.module ? `${l.name} (${l.module})` : l.name,
-      brand: l.brand, model: l.brand === "Wipro" ? "Artisa" : "-", color: l.color, category: l.category, image: null,
+      brand: brandLabel(l), model: l.model || "-", color: l.color, category: l.category, image: null,
       qty: Number(l.qty), mrp: l.mrp, netPrice: netOf(l), discount: Number(l.discount) || 0, amount: amountOf(l),
       unit: "pcs", comments: "N/A",
     }));
@@ -340,52 +473,104 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
   }, [lines]);
 
   const total = lines.reduce((s, l) => s + amountOf(l), 0);
-  const hex = (c) => catalog?.colors?.[c] || HEX[c];
+  const hex = (c) => BRAND_KEYS.map((b) => catalogs[b]?.colors?.[c]).find(Boolean) || HEX[c];
+
+  const cell = {
+    sr: (l, i) => <td key="sr">{i + 1}</td>,
+    code: (l) => <td key="code">{l.code}</td>,
+    name: (l) => <td key="name">{l.name}</td>,
+    color: (l) => <td key="color" style={{ whiteSpace: "nowrap" }}>{l.color !== "-" && <span className="sq-dot" style={{ background: hex(l.color) }} />}{l.color}</td>,
+    brand: (l) => <td key="brand" style={{ whiteSpace: "nowrap" }}>{brandLabel(l)}</td>,
+    unit: (l) => <td key="unit">Pcs</td>,
+    mrp: (l) => <td key="mrp" className="text-end">{inr(l.mrp)}</td>,
+    qty: (l) => (
+      <td key="qty">
+        <input className="sq-cell" type="number" min="1" value={l.qty} onChange={(e) => set(l.key, { qty: e.target.value })} />
+        <span className="sq-print">{l.qty}</span>
+      </td>
+    ),
+    disc: (l) => (
+      <td key="disc">
+        <input className="sq-cell" type="number" min="0" max="100" value={l.discount} onChange={(e) => set(l.key, { discount: e.target.value })} />
+        <span className="sq-print">{Number(l.discount) || 0}%</span>
+      </td>
+    ),
+    net: (l) => <td key="net" className="text-end">{inr(netOf(l))}</td>,
+    amount: (l) => <td key="amount" className="text-end"><b>{inr(amountOf(l))}</b></td>,
+  };
 
   return (
     <div>
       <style>{CSS}</style>
+      {/* page size for printing (applies to the whole quotation page) */}
+      <style>{`@media print { @page { size: A4 ${orient}; margin: 10mm; } }`}</style>
 
-      <div className="sq-findbtn no-print" style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 10 }}>
-        <button type="button" className="btn btn-warning" style={{ fontWeight: 700 }} disabled={!catalog} onClick={() => setShow(true)}>
+      <div className="sq-bar no-print">
+        <button type="button" className="btn btn-warning sq-findbtn" style={{ fontWeight: 700, margin: 0 }} disabled={!anyLoaded} onClick={() => setShow(true)}>
           <i className="fa-solid fa-magnifying-glass" /> &nbsp;Find product
         </button>
-        {!catalog && <span style={{ color: error ? "red" : "#999" }}>{error || "Loading products…"}</span>}
+        {!anyLoaded && <span style={{ color: allFailed ? "red" : "#999" }}>{allFailed ? "Could not load products" : "Loading products…"}</span>}
+        <span className="sq-sp" />
+
+        <div className="sq-drop" ref={colMenuRef}>
+          <button type="button" className="sq-btn" onClick={() => setColMenu((v) => !v)} aria-expanded={colMenu}>
+            <i className="fa-solid fa-table-columns" /> Columns {hidden.length > 0 && <b>{hidden.length} hidden</b>}
+          </button>
+          {colMenu && (
+            <div className="sq-menu" role="menu">
+              {COLS.map((c) => (
+                <label key={c.k} className={c.lock ? "lock" : ""} title={c.lock ? "Always shown" : ""}>
+                  <input type="checkbox" checked={showCol(c.k)} disabled={c.lock} onChange={() => toggleCol(c.k)} />
+                  {c.label}
+                </label>
+              ))}
+              <div className="sq-mfoot">
+                <button type="button" onClick={() => setHidden([])}>Show all</button>
+                <button type="button" onClick={() => setColMenu(false)}>Done</button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="sq-seg" role="group" aria-label="Print page">
+          <span>Page</span>
+          <button type="button" className={orient === "portrait" ? "on" : ""} onClick={() => setOrient("portrait")} title="Print portrait">
+            <i className="fa-regular fa-file" /> Portrait
+          </button>
+          <button type="button" className={orient === "landscape" ? "on" : ""} onClick={() => setOrient("landscape")} title="Print landscape">
+            <i className="fa-regular fa-file" style={{ transform: "rotate(90deg)" }} /> Landscape
+          </button>
+        </div>
+
+        <div className="sq-seg" role="group" aria-label="Text size">
+          <span>Text</span>
+          <button type="button" className={!compact ? "on" : ""} onClick={() => setCompact(false)}>Normal</button>
+          <button type="button" className={compact ? "on" : ""} onClick={() => setCompact(true)}>Compact</button>
+        </div>
+
+        <button type="button" className="sq-btn" onClick={() => window.print()} disabled={!lines.length} title="Print the quotation">
+          <i className="fa-solid fa-print" /> Print
+        </button>
       </div>
 
-      {show && catalog && <FindSwitchModal catalog={catalog} onAdd={onAdd} onClose={() => setShow(false)} />}
+      {show && anyLoaded && (
+        <FindSwitchModal catalogs={catalogs} errors={errors} brand={brand} setBrand={setBrand} onAdd={onAdd} onClose={() => setShow(false)} />
+      )}
 
-      <table className="tm_round_border table align-items-center mb-0">
+      <table className={`tm_round_border table align-items-center mb-0 sq-table${compact ? " sq-compact" : ""}`}>
         <thead>
           <tr>
-            <th>Sr</th><th>Item Code</th><th>Item Name</th><th>Color</th><th>Brand</th><th>Unit</th>
-            <th className="text-end">MRP</th><th>Qty</th><th>Disc %</th><th className="text-end">Net Price</th>
-            <th className="text-end">Total Amount</th><th className="no-print" />
+            {visibleCols.map((c) => <th key={c.k} className={c.end ? "text-end" : ""}>{c.label}</th>)}
+            <th className="no-print" />
           </tr>
         </thead>
         <tbody>
           {lines.length === 0 && (
-            <tr><td colSpan="12" className="text-center" style={{ color: "#999", padding: 18 }}>Click “Find product” to add items</td></tr>
+            <tr><td colSpan={visibleCols.length + 1} className="text-center" style={{ color: "#999", padding: 18 }}>Click “Find product” to add items</td></tr>
           )}
           {lines.map((l, i) => (
             <tr key={l.key}>
-              <td>{i + 1}</td>
-              <td>{l.code}</td>
-              <td>{l.name}</td>
-              <td style={{ whiteSpace: "nowrap" }}>{l.color !== "-" && <span className="sq-dot" style={{ background: hex(l.color) }} />}{l.color}</td>
-              <td>{l.brand}</td>
-              <td>Pcs</td>
-              <td className="text-end">{inr(l.mrp)}</td>
-              <td>
-                <input className="sq-cell" type="number" min="1" value={l.qty} onChange={(e) => set(l.key, { qty: e.target.value })} />
-                <span className="sq-print">{l.qty}</span>
-              </td>
-              <td>
-                <input className="sq-cell" type="number" min="0" max="100" value={l.discount} onChange={(e) => set(l.key, { discount: e.target.value })} />
-                <span className="sq-print">{Number(l.discount) || 0}%</span>
-              </td>
-              <td className="text-end">{inr(netOf(l))}</td>
-              <td className="text-end"><b>{inr(amountOf(l))}</b></td>
+              {visibleCols.map((c) => cell[c.k](l, i))}
               <td className="no-print">
                 <button type="button" className="sq-x" onClick={() => setLines((p) => p.filter((x) => x.key !== l.key))} aria-label="Remove">✖</button>
               </td>
@@ -395,7 +580,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
         {lines.length > 0 && (
           <tfoot>
             <tr>
-              <td colSpan="10" className="text-end"><b>Sub Total</b></td>
+              <td colSpan={visibleCols.length - 1} className="text-end"><b>Sub Total</b></td>
               <td className="text-end"><b>₹{inr(total)}</b></td>
               <td className="no-print" />
             </tr>
