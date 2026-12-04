@@ -8,6 +8,62 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 
+/* Compact, readable layout for tablets and for printing.
+   Scoped to .qp so it only affects this page; !important beats the invoice template's spacing. */
+const QP_CSS = `
+.qp .qp-print-only { display:none; }
+
+/* ---------- tablet + small laptop ---------- */
+@media screen and (max-width: 1024px) {
+  .qp.tm_container { margin-top:12px !important; margin-bottom:12px !important; }
+  .qp .tm_invoice { padding:20px 18px !important; }
+  .qp .tm_invoice_head { flex-wrap:wrap !important; gap:12px; }
+  .qp .tm_invoice_head .tm_invoice_left, .qp .tm_invoice_head .tm_invoice_right { flex:1 1 280px !important; }
+  .qp .tm_f50 { font-size:30px !important; line-height:1.1 !important; }
+  .qp .tm_logo img { max-height:56px !important; width:auto !important; }
+  .qp .tm_mb20 { margin-bottom:12px !important; }
+  .qp .tm_mb30 { margin-bottom:16px !important; }
+  .qp .tm_table_responsive { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .qp .tm_table_responsive table { font-size:13px; }
+  .qp .tm_invoice_footer { display:flex !important; flex-direction:column !important; gap:10px; }
+  .qp .tm_left_footer, .qp .tm_right_footer { width:100% !important; max-width:none !important; padding:0 !important; }
+  .qp .gst-calc { margin:0 !important; padding:14px !important; }
+  .qp .gst-calc > [class*="col-md-"] { flex:1 1 180px !important; max-width:none !important; width:auto !important; }
+  .qp .term_box p { margin:0 0 4px !important; font-size:13px; line-height:1.45; }
+  .qp .tm_invoice_btns { position:sticky; bottom:0; z-index:5; margin:0 !important; padding:10px !important; background:#fff !important; border-top:1px solid #e7e9ee; box-shadow:0 -6px 16px -10px rgba(0,0,0,.25); }
+}
+
+/* ---------- print (any device) ---------- */
+@media print {
+  html, body { background:#fff !important; }
+  .qp.tm_container, .qp .tm_invoice_wrap, .qp .tm_invoice { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; }
+  .qp { font-size:11.5px !important; line-height:1.35 !important; color:#000 !important; }
+  .qp .tm_invoice_in { padding:0 !important; }
+  .qp .tm_invoice_head { display:flex !important; flex-wrap:nowrap !important; align-items:flex-start !important; gap:16px; margin-bottom:6px !important; }
+  .qp .tm_f50 { font-size:22px !important; line-height:1.1 !important; }
+  .qp .tm_logo img { max-height:46px !important; width:auto !important; }
+  .qp .tm_mb20, .qp .tm_mb30, .qp .tm_mb10 { margin-bottom:6px !important; }
+  .qp .tm_mb2, .qp p { margin-bottom:2px !important; }
+  .qp .tm_invoice_info { margin:4px 0 !important; padding:4px 0 !important; }
+  .qp .tm_table_responsive { overflow:visible !important; }
+  .qp .tm_table_responsive table { width:100% !important; min-width:0 !important; font-size:10.5px !important; }
+  .qp .tm_table_responsive th, .qp .tm_table_responsive td { padding:3px 5px !important; line-height:1.25 !important; }
+  .qp table thead { display:table-header-group; }
+  .qp table tr { page-break-inside:avoid; break-inside:avoid; }
+  .qp .tm_invoice_footer { display:flex !important; flex-direction:row !important; justify-content:space-between; align-items:flex-start; gap:16px; margin:6px 0 !important; }
+  .qp .tm_left_footer { flex:1 1 50% !important; width:auto !important; padding:0 !important; }
+  .qp .tm_right_footer { flex:0 0 46% !important; width:46% !important; padding:0 !important; }
+  .qp .gst-calc { margin:0 !important; padding:0 !important; border:0 !important; }
+  .qp .gst-calc .gst-table td { padding:2px 6px !important; font-size:11px !important; }
+  .qp .qp-print-only { display:block; }
+  .qp hr { margin:6px 0 !important; }
+  .qp .term_box { break-inside:auto; }
+  .qp .term_box h6 { margin:4px 0 3px !important; font-size:12px !important; }
+  .qp .term_box p { margin:0 0 2px !important; font-size:10.5px !important; line-height:1.35 !important; }
+  .qp .modalaction_btn, .qp .tm_invoice_btns { display:none !important; }
+}
+`;
+
 const Quotation = () => {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
   const [infoModal, setInfoModal] = useState(false);
@@ -242,7 +298,8 @@ const Quotation = () => {
     generateItemData,
   ]);
   return (
-    <div className="card tm_container my-4">
+    <div className="card tm_container my-4 qp">
+      <style>{QP_CSS}</style>
       <div className="tm_invoice_wrap">
         <div className="tm_invoice tm_style1" id="tm_download_section">
           <div className="tm_invoice_in">
@@ -381,6 +438,9 @@ const Quotation = () => {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                   ></textarea>
+                  {remarks.trim() && (
+                    <p className="qp-print-only"><b>Remarks:</b> {remarks.trim()}</p>
+                  )}
                 </div>
                 <div className="tm_right_footer">
                   <GSTCalculator

@@ -15,7 +15,8 @@ const BRANDS = {
     label: "Artisa",
     url: "/wipro-artisa.json?v=1",
     rules: [
-      { match: /plate/i, discount: 40 },                       // Plates + Designer Plates (checked first, so every plate stays 40%)
+      { match: /designer/i, discount: 40, alsoName: true },    // Designer Plates (Glass / Metal / Wood)
+      { match: /plate/i, discount: 52 },                       // normal plates (checked before "switch", so "Switch Plates" stay 52%)
       { match: /\bflat\b/i, discount: 52, alsoName: true },   // Flat switches
       { match: /switch/i, discount: 61 },                      // Switches
     ],
@@ -461,11 +462,25 @@ const CSS = `
 .sq-menu .sq-mfoot { display:flex; justify-content:space-between; margin-top:6px; padding:8px 8px 2px; border-top:1px solid #eee; }
 .sq-menu .sq-mfoot button { border:0; background:none; padding:0; color:#8a6a10; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
 
+/* item name gets room to read on one or two lines */
+.sq-table td.sq-name { min-width:170px; }
+.sq-table td { white-space:normal; }
+
+/* tablets: tighter cells and edit boxes so the whole table fits */
+@media screen and (max-width:1024px) {
+  .sq-table.table td, .sq-table.table th { padding:6px 6px !important; font-size:12.5px !important; }
+  .sq-table .sq-cell { width:50px; height:28px; padding:0 4px; }
+  .sq-table td.sq-name { min-width:150px; }
+  .sq-bar { gap:6px; }
+  .sq-seg span { display:none; }
+}
+
 /* compact text (screen + print) */
 .sq-compact.table td, .sq-compact.table th { padding:4px 6px !important; font-size:11px !important; }
 .sq-compact .sq-cell { height:26px; width:56px; font-size:11px; }
 
 @media print {
+  .sq-table td.sq-name { min-width:0; }
   .sq-cell, .sq-x, .sq-findbtn, .sq-bar, .sq-table .no-print { display:none !important; }
   .sq-print { display:inline !important; }
 }
@@ -599,7 +614,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
   const cell = {
     sr: (l, i) => <td key="sr">{i + 1}</td>,
     code: (l) => <td key="code">{l.code}</td>,
-    name: (l) => <td key="name">{l.name}</td>,
+    name: (l) => <td key="name" className="sq-name">{l.name}</td>,
     color: (l) => <td key="color" style={{ whiteSpace: "nowrap" }}>{l.color !== "-" && <span className="sq-dot" style={{ background: hex(l.color) }} />}{l.color}</td>,
     brand: (l) => <td key="brand" style={{ whiteSpace: "nowrap" }}>{brandLabel(l)}</td>,
     unit: (l) => <td key="unit">{l.unit || "Pcs"}</td>,
