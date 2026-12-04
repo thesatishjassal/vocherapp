@@ -28,15 +28,34 @@ export default function ClientViewQuotation({ quote }) {
     }
   }, []);
 
-// ===== GST CALCULATION (DO NOT TOUCH UI) =====
-const gstPercentage = useMemo(() => {
-  if (!quotation?.without_gst || !quotation?.gst_amount) return "0.00";
-  return ((quotation.gst_amount / quotation.without_gst) * 100).toFixed(2);
-}, [quotation]);
+// ===== GST + ADDITIONAL DISCOUNT =====
+// Uses the saved discount fields when the API returns them; otherwise works the
+// discount out from the totals (amount before GST + GST - final total), so older
+// quotations with a discount still show it.
+const totals = useMemo(() => {
+  if (!quotation) return null;
+  const base = Number(quotation.without_gst) || 0;
+  const gst = Number(quotation.gst_amount) || 0;
+  const total = Number(quotation.amount_with_gst) || 0;
+  const beforeDiscount = base + gst;
 
-const isGstExcluded = useMemo(() => {
-  if (!quotation) return false;
-  return quotation.amount_including_gst === quotation.without_gst;
+  let discAmt = Number(quotation.additional_discount_amount) || 0;
+  let discPct = Number(quotation.additional_discount_percentage) || 0;
+  if (!discAmt) {
+    const diff = beforeDiscount - total;
+    if (diff >= 1.5) discAmt = diff;            // ignore tiny rounding differences
+  }
+  if (discAmt && !discPct && beforeDiscount) discPct = (discAmt / beforeDiscount) * 100;
+
+  const gstPct = quotation.gst_percentage != null && Number(quotation.gst_percentage) > 0
+    ? Number(quotation.gst_percentage)
+    : base ? (gst / base) * 100 : 0;
+
+  return {
+    base, gst, total, discAmt,
+    discPct: Math.round(discPct * 100) / 100,
+    gstPct: Math.round(gstPct * 100) / 100,
+  };
 }, [quotation]);
 // ===========================================
 
@@ -186,7 +205,7 @@ const isGstExcluded = useMemo(() => {
                 GST: <b>03ADWPG0246P1Z8</b> <br />
                 Contact no: <b> 94172-81252,98150-37755 </b> <br />
                 Email id: <b> panviklighting@gmail.com </b> <br />
-                Salesperson: {quotation && <b>{userDetails.name} </b>} |
+                Salesperson: {quotation && <b>{userDetails?.name} </b>} |
                 Mobile Number : <b>{userDetails ? userDetails.phone : ""}</b>
               </div>
             </div>
@@ -216,47 +235,45 @@ const isGstExcluded = useMemo(() => {
               <div className="tm_right_footer">
                 <table>
                   <tbody>
-                    {quotation && quotation.gst_amount === 0 && (
+                    {totals && (totals.gst > 0 || totals.discAmt > 0) && (
                       <tr>
                         <td className="tm_width_3 tm_primary_color tm_border_none tm_bold pb-0 pt-1">
-                          <p className="m-0"> GST Included :
-                          </p>
+                          <p className="m-0">Amount :</p>
                         </td>
                         <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          {quotation.amount_with_gst.toFixed(2)}
+                          {totals.base.toFixed(2)}
                         </td>
                       </tr>
                     )}
-                    {quotation && quotation.gst_amount > 0 && (
-                     <><tr>
+                    {totals && totals.gst > 0 && (
+                      <tr>
                         <td className="tm_width_3 tm_primary_color tm_border_none tm_bold pb-0 pt-1">
-                          <p className="m-0">Amount :
+                          <p className="m-0">Excluded GST ({totals.gstPct}%) :</p>
+                        </td>
+                        <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
+                          + {totals.gst.toFixed(2)}
+                        </td>
+                      </tr>
+                    )}
+                    {totals && totals.discAmt > 0 && (
+                      <tr>
+                        <td className="tm_width_3 tm_border_none tm_bold pb-0 pt-1" style={{ color: "#c0392b" }}>
+                          <p className="m-0">Additional Discount ({totals.discPct}%) :</p>
+                        </td>
+                        <td className="tm_width_2 tm_text_right tm_border_none tm_bold" style={{ color: "#c0392b" }}>
+                          - {totals.discAmt.toFixed(2)}
+                        </td>
+                      </tr>
+                    )}
+                    {totals && totals.total > 0 && (
+                      <tr>
+                        <td className="tm_width_3 tm_primary_color tm_border_none tm_bold">
+                          <p className="m-0">
+                            Total Amount{totals.gst === 0 ? " (GST Included)" : ""}:
                           </p>
                         </td>
                         <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          {quotation.without_gst.toFixed(2)}
-                        </td>
-                      </tr><tr>
-                          <td className="tm_width_3 tm_primary_color tm_border_none tm_bold pb-0 pt-1">
-                            <p className="m-0">
-                              {isGstExcluded
-                                ? `Excluded GST (${gstPercentage}%)`
-                                : `Included GST (${gstPercentage}%)`}
-                            </p>
-                          </td>
-                          <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                            {quotation.gst_amount.toFixed(2)}
-                          </td>
-                        </tr></>
-                    )}
-
-                    {quotation && quotation.amount_with_gst > 0 && (
-                      <tr>
-                        <td className="tm_width_3 tm_primary_color tm_border_none tm_bold">
-                          <p className="m-0">Total Amount:</p>
-                        </td>
-                        <td className="tm_width_2 tm_primary_color tm_text_right tm_border_none tm_bold">
-                          {quotation.amount_with_gst.toFixed(2)}
+                          {totals.total.toFixed(2)}
                         </td>
                       </tr>
                     )}
