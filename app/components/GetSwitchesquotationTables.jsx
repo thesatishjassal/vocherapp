@@ -7,16 +7,22 @@ import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "r
 
 const CATALOG_URL = "/wipro-artisa.json?v=1";
 const MAX_RESULTS = 60;
-/* Default discount by catalogue group (still editable per line in the table).
-   Checked in order against the group name, e.g. "Switches", "Plates", "Designer Plates (Glass / Metal / Wood)".
-   "plate" is checked first so plate groups never pick up the switch rate.                                   */
+/* Default discount (still editable per line in the table).
+   Rules are checked in order; the first one that matches wins.
+   - plate groups come first, so every plate stays at 40% (even one named "Flat Plate")
+   - "flat" is checked against the group name AND the product name (flat switches are 52%, not 61%)
+   - then the remaining switches get 61%                                                          */
 const DISCOUNT_RULES = [
-  { match: /plate/i, discount: 40 },    // Plates + Designer Plates
-  { match: /switch/i, discount: 61 },   // Switches
+  { match: /plate/i, discount: 40 },                       // Plates + Designer Plates
+  { match: /\bflat\b/i, discount: 52, alsoName: true },   // Flat switches
+  { match: /switch/i, discount: 61 },                      // Switches
 ];
-const DEFAULT_DISCOUNT = 52;            // everything else in Artisa
-const discountFor = (groupName) =>
-  (DISCOUNT_RULES.find((r) => r.match.test(String(groupName || ""))) || { discount: DEFAULT_DISCOUNT }).discount;
+const DEFAULT_DISCOUNT = 52;                               // everything else in Artisa
+const discountFor = (groupName, itemName = "") => {
+  const g = String(groupName || ""), n = String(itemName || "");
+  const rule = DISCOUNT_RULES.find((r) => r.match.test(g) || (r.alsoName && r.match.test(n)));
+  return rule ? rule.discount : DEFAULT_DISCOUNT;
+};
 
 const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
@@ -116,7 +122,7 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
   }, [catalog, q, group]);
 
   const groupName = (id) => catalog.groups.find((g) => g.id === id)?.name || id;
-  const itemDisc = item && !item.custom ? discountFor(groupName(item.group)) : 0;
+  const itemDisc = item && !item.custom ? discountFor(groupName(item.group), item.name) : 0;
 
   const open = (it) => {
     setItem(it);
@@ -292,7 +298,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
       return;
     }
     const group = catalog.groups.find((g) => g.id === item.group)?.name || item.group;
-    const row = (c, code, price, isFrame, cat = group) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", mrp: price, qty, discount: discountFor(cat) });
+    const row = (c, code, price, isFrame, cat = group, discName = item.name) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", mrp: price, qty, discount: discountFor(cat, discName) });
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
@@ -302,7 +308,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
         else {
           // the frame gets the discount of its own catalogue group (not the plate it came with)
           const frameGroup = frame ? catalog.groups.find((g) => g.id === frame.group)?.name || frame.group : group;
-          next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup));
+          next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || ""));
         }
       }
       const ei = next.findIndex((l) => l.itemId === item.id && !l.isFrame && l.color === color.color);
