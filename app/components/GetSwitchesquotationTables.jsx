@@ -35,8 +35,8 @@ const BRANDS = {
     label: "Nowa",
     url: "/wipro-nowa.json?v=1",
     rules: [
-      { test: isPlain6A1Way, discount: 60 },                   // 6A 1 Way switch (AS110)
-      { match: /switch/i, discount: 69 },                      // rest of the Switches
+      { test: isPlain6A1Way, discount: 69 },                   // 6A 1 Way switch (AS110)
+      { match: /switch/i, discount: 60 },                      // rest of the Switches
     ],
     defaultDiscount: 60,                                       // all accessories (plates, sockets, regulators, modules, etc.)
   },
