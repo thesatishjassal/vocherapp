@@ -394,60 +394,74 @@ const Quotation = () => {
             <p>
               <b>
                 <i>
-                  Thank You for considering us for your needs. Here is the
-                  purposal as you requested.
+                  Thank you for considering us for your needs. Here is the proposal as
+                  you requested.
                 </i>
               </b>
             </p>
             <div className="term_box">
               <h6>Terms and Conditions:</h6>
               <p>
-                GST: <b>Including in above prices as per applicable.</b>
+                GST:{" "}
+                <b>
+                  {gstDetails.gst_type !== "exclude" || !gstDetails.gstAmount
+                    ? "Included in above prices as applicable."
+                    : "Extra as applicable, as shown above."}
+                </b>
               </p>
               <p>
                 Payment Terms: <b>100% in advance with order.</b>
               </p>
               <p>
-                Validity: <b>15 days from the date of quotation.</b>
+                Validity: <b>15 days from date of quotation.</b>
               </p>
               <p className="m-0">
-                Warranty/Guarantee: <b>as per company norms.</b>
-                <textarea
-                  className="form-control tm_remarks_box no-print"
-                  placeholder="Enter warranty/guarantee details..."
-                  rows="1"
-                  cols="30"
-                  value={warrantyGuarantee}
-                  onChange={(e) => setWarrantyGuarantee(e.target.value)}
-                ></textarea>
+                Warranty / Guarantee: <b>As per company norms {warrantyGuarantee ? `– ${warrantyGuarantee}` : ""}</b>
+              <textarea
+                className="form-control tm_remarks_box no-print"
+                placeholder="Enter warranty/guarantee details..."
+                rows="1"
+                cols="30"
+                value={warrantyGuarantee}
+                onChange={(e) => setWarrantyGuarantee(e.target.value)}
+              ></textarea>
               </p>
               <p>
-                Responsibility:{" "}
                 <b>
-                  Our responsibility for material counting ceases immediately
-                  after delivery.
+                  No warranty in case of any type of LED burn directly connected with
+                  AC current without driver or in case of any type of failure raise.
                 </b>
               </p>
               <p>
-                Installation & Fixing:{" "}
                 <b>
-                  If required, for any electrical job, we will arrange a
-                  technician at extra cost. Installation will take 4-5 days from
-                  the date of order.
+                  Our responsibility of counting of material ceases immediately after
+                  delivery of material.
                 </b>
               </p>
               <p>
-                Freight Charges: <b> Extra as per actual.</b>
+                <b>
+                  Installation &amp; fixing if any required of any kind of electrical
+                  job. We will arrange technician at extra cost. As per actual.
+                </b>
+              </p>
+              <p>
+                <b>Material will take 2 Weeks from date of order.</b>
+              </p>
+              <p>
+                <b>Freight charges extra as per actual.</b>
               </p>
               <p>
                 Bank Details:{" "}
                 <b>
-                  PANVIK LIGHTING, ICICI BANK, A/C No. 7777-0535-3121, IFSC
-                  Code: ICIC0001510, Jalandhar.
-                  <br />
-                  We hope you will find our offer in quotation and look forward
-                  to your positive response. Please feel free to contact us for
-                  any queries.
+                  PANVIK LIGHTING, ICICI BANK, A/C No. 7777-0535-3121, IFSC Code:
+                  ICIC0001510, Jalandhar.
+                </b>
+              </p>
+              <p>
+                <b>
+                  We hope you will find our offer in quotation &amp; looking forward to
+                  your positive response. Please feel free to contact us for any
+                  queries.
                 </b>
               </p>
               <hr />

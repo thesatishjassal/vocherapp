@@ -1,0 +1,917 @@
+{
+ "brand": "Wipro",
+ "range": "Venia",
+ "source": "Wipro North-West price list, page 30",
+ "groups": [
+  {
+   "id": "switches",
+   "name": "Switches"
+  },
+  {
+   "id": "sockets",
+   "name": "Sockets"
+  },
+  {
+   "id": "regulators",
+   "name": "Fan Regulators"
+  },
+  {
+   "id": "communication",
+   "name": "Communication and Support Modules"
+  },
+  {
+   "id": "cover-plates",
+   "name": "Cover Plates"
+  },
+  {
+   "id": "tiny-trip",
+   "name": "Tiny Trip and Motor Starter"
+  }
+ ],
+ "colors": {
+  "White": "#F7F7F4",
+  "Dark Grey": "#4A4C50"
+ },
+ "items": [
+  {
+   "id": "vn-BS110",
+   "code": "BS110",
+   "name": "Switch 6A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS110",
+     "mrp": 140
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS110",
+     "mrp": 165
+    }
+   ]
+  },
+  {
+   "id": "vn-BS120",
+   "code": "BS120",
+   "name": "Switch 10A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS120",
+     "mrp": 140
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS120",
+     "mrp": 165
+    }
+   ]
+  },
+  {
+   "id": "vn-BS111",
+   "code": "BS111",
+   "name": "Switch 6A One Way with Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS111",
+     "mrp": 250
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS111",
+     "mrp": 310
+    }
+   ]
+  },
+  {
+   "id": "vn-BS210",
+   "code": "BS210",
+   "name": "Switch 6A Two Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS210",
+     "mrp": 235
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS210",
+     "mrp": 290
+    }
+   ]
+  },
+  {
+   "id": "vn-BS220",
+   "code": "BS220",
+   "name": "10A 2-way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS220",
+     "mrp": 240
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS220",
+     "mrp": 295
+    }
+   ]
+  },
+  {
+   "id": "vn-BS130",
+   "code": "BS130",
+   "name": "Switch 16A One Way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS130",
+     "mrp": 265
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS130",
+     "mrp": 325
+    }
+   ]
+  },
+  {
+   "id": "vn-BS230",
+   "code": "BS230",
+   "name": "16A Two Way Switch without Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS230",
+     "mrp": 335
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS230",
+     "mrp": 395
+    }
+   ]
+  },
+  {
+   "id": "vn-BS131",
+   "code": "BS131",
+   "name": "Switch 16A One Way with Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS131",
+     "mrp": 345
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS131",
+     "mrp": 405
+    }
+   ]
+  },
+  {
+   "id": "vn-BS160",
+   "code": "BS160",
+   "name": "Switch 20A one way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS160",
+     "mrp": 265
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS160",
+     "mrp": 325
+    }
+   ]
+  },
+  {
+   "id": "vn-BS161",
+   "code": "BS161",
+   "name": "Switch 20A one way with indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS161",
+     "mrp": 345
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS161",
+     "mrp": 405
+    }
+   ]
+  },
+  {
+   "id": "vn-BS150",
+   "code": "BS150",
+   "name": "Switch 25A one way",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS150",
+     "mrp": 290
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS150",
+     "mrp": 345
+    }
+   ]
+  },
+  {
+   "id": "vn-BS151",
+   "code": "BS151",
+   "name": "Switch 25A one way with indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS151",
+     "mrp": 380
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS151",
+     "mrp": 455
+    }
+   ]
+  },
+  {
+   "id": "vn-B0551",
+   "code": "B0551",
+   "name": "Switch 32A One Way with Indicator - DP",
+   "module": "2M",
+   "group": "switches",
+   "caseLot": "10/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B0551",
+     "mrp": 720
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B0551",
+     "mrp": 835
+    }
+   ]
+  },
+  {
+   "id": "vn-BS310",
+   "code": "BS310",
+   "name": "Bell Push 6A",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS310",
+     "mrp": 235
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS310",
+     "mrp": 280
+    }
+   ]
+  },
+  {
+   "id": "vn-BS311",
+   "code": "BS311",
+   "name": "Bell Push 6A with Indicator",
+   "module": "1M",
+   "group": "switches",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BS311",
+     "mrp": 335
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BS311",
+     "mrp": 390
+    }
+   ]
+  },
+  {
+   "id": "vn-B0341",
+   "code": "B0341",
+   "name": "Bell Push 6A with Indicator - Palm",
+   "module": "2M",
+   "group": "switches",
+   "caseLot": "10/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B0341",
+     "mrp": 390
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B0341",
+     "mrp": 465
+    }
+   ]
+  },
+  {
+   "id": "vn-B1212",
+   "code": "B1212",
+   "name": "Socket 6A 3 - Pin With Round Pin",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B1212",
+     "mrp": 250
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B1212",
+     "mrp": 295
+    }
+   ]
+  },
+  {
+   "id": "vn-B1332",
+   "code": "B1332",
+   "name": "Socket 6/16A 3 Pin - Power",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B1332",
+     "mrp": 415
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B1332",
+     "mrp": 490
+    }
+   ]
+  },
+  {
+   "id": "vn-B1352",
+   "code": "B1352",
+   "name": "6/16A 6 Pin Heavy Duty - Power",
+   "module": "2M",
+   "group": "sockets",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B1352",
+     "mrp": 505
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B1352",
+     "mrp": 595
+    }
+   ]
+  },
+  {
+   "id": "vn-B1700",
+   "code": "B1700",
+   "name": "Fan Regulator 4+1 Position Step Type 360°",
+   "module": "1M",
+   "group": "regulators",
+   "caseLot": "10/300",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B1700",
+     "mrp": 735
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B1700",
+     "mrp": 870
+    }
+   ]
+  },
+  {
+   "id": "vn-B1900",
+   "code": "B1900",
+   "name": "Fan Regulator 5+1 Position Step Type 360°",
+   "module": "2M",
+   "group": "regulators",
+   "caseLot": "6/180",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B1900",
+     "mrp": 885
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B1900",
+     "mrp": 1050
+    }
+   ]
+  },
+  {
+   "id": "vn-B4900",
+   "code": "B4900",
+   "name": "Telephone Socket with Single Shutter RJ11",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4900",
+     "mrp": 285
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4900",
+     "mrp": 345
+    }
+   ]
+  },
+  {
+   "id": "vn-B4797",
+   "code": "B4797",
+   "name": "Co-Axial Tv Socket 1 Point",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4797",
+     "mrp": 290
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4797",
+     "mrp": 350
+    }
+   ]
+  },
+  {
+   "id": "vn-B5200",
+   "code": "B5200",
+   "name": "Computer Socket with Shutter - RJ45 Cat 6",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B5200",
+     "mrp": 860
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B5200",
+     "mrp": 930
+    }
+   ]
+  },
+  {
+   "id": "vn-B5310",
+   "code": "B5310",
+   "name": "Computer Socket with Shutter - RJ45 Cat6A UTP",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B5310",
+     "mrp": 935
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B5310",
+     "mrp": 1050
+    }
+   ]
+  },
+  {
+   "id": "vn-B4600",
+   "code": "B4600",
+   "name": "Venia Indicator Lamp",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4600",
+     "mrp": 240
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4600",
+     "mrp": 285
+    }
+   ]
+  },
+  {
+   "id": "vn-B4921",
+   "code": "B4921",
+   "name": "2A USB Charger",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4921",
+     "mrp": 1420
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4921",
+     "mrp": 1685
+    }
+   ]
+  },
+  {
+   "id": "vn-B4922",
+   "code": "B4922",
+   "name": "2.4A Type A+C Comb Charger",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "5/100",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4922",
+     "mrp": 3445
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4922",
+     "mrp": 4095
+    }
+   ]
+  },
+  {
+   "id": "vn-B4500",
+   "code": "B4500",
+   "name": "Cord Outlet",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "20/600",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B4500",
+     "mrp": 190
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B4500",
+     "mrp": 245
+    }
+   ]
+  },
+  {
+   "id": "vn-B3900",
+   "code": "B3900",
+   "name": "Blanking Plate",
+   "module": "1M",
+   "group": "communication",
+   "caseLot": "30/900",
+   "colors": [
+    {
+     "color": "White",
+     "code": "B3900",
+     "mrp": 75
+    },
+    {
+     "color": "Dark Grey",
+     "code": "B3900",
+     "mrp": 85
+    }
+   ]
+  },
+  {
+   "id": "vn-BBP911",
+   "code": "BBP911",
+   "name": "1M Plate With Frame",
+   "module": "1M",
+   "group": "cover-plates",
+   "caseLot": "15/360",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BBP911",
+     "mrp": 170
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BBP911",
+     "mrp": 195
+    }
+   ]
+  },
+  {
+   "id": "vn-BP922",
+   "code": "BP922",
+   "name": "2M Plate With Frame",
+   "module": "2M",
+   "group": "cover-plates",
+   "caseLot": "15/360",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP922",
+     "mrp": 170
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP922",
+     "mrp": 195
+    }
+   ]
+  },
+  {
+   "id": "vn-BP933",
+   "code": "BP933",
+   "name": "3M Plate With Frame (Rib)",
+   "module": "3M",
+   "group": "cover-plates",
+   "caseLot": "10/240",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP933",
+     "mrp": 210
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP933",
+     "mrp": 245
+    }
+   ]
+  },
+  {
+   "id": "vn-BP944",
+   "code": "BP944",
+   "name": "4M Plate with frame",
+   "module": "4M",
+   "group": "cover-plates",
+   "caseLot": "8/192",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP944",
+     "mrp": 265
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP944",
+     "mrp": 305
+    }
+   ]
+  },
+  {
+   "id": "vn-BP956",
+   "code": "BP956",
+   "name": "6M Plate With Frame",
+   "module": "6M",
+   "group": "cover-plates",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP956",
+     "mrp": 355
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP956",
+     "mrp": 400
+    }
+   ]
+  },
+  {
+   "id": "vn-BP968H",
+   "code": "BP968H",
+   "name": "8MH Plate With Frame (Horizontal)",
+   "module": "8M",
+   "group": "cover-plates",
+   "caseLot": "5/120",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP968H",
+     "mrp": 410
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP968H",
+     "mrp": 475
+    }
+   ]
+  },
+  {
+   "id": "vn-BP968S",
+   "code": "BP968S",
+   "name": "8MS Plate With Frame (Square)",
+   "module": "8M",
+   "group": "cover-plates",
+   "caseLot": "5/95",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP968S",
+     "mrp": 435
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP968S",
+     "mrp": 500
+    }
+   ]
+  },
+  {
+   "id": "vn-BP979",
+   "code": "BP979",
+   "name": "9MH Plate with Frame",
+   "module": "9M",
+   "group": "cover-plates",
+   "caseLot": "5/20",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP979",
+     "mrp": 490
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP979",
+     "mrp": 565
+    }
+   ]
+  },
+  {
+   "id": "vn-BP9712S",
+   "code": "BP9712S",
+   "name": "12M Plate With Frame",
+   "module": "12M",
+   "group": "cover-plates",
+   "caseLot": "5/95",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP9712S",
+     "mrp": 595
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP9712S",
+     "mrp": 690
+    }
+   ]
+  },
+  {
+   "id": "vn-BP9716S",
+   "code": "BP9716S",
+   "name": "16M Plate with Frame",
+   "module": "16M",
+   "group": "cover-plates",
+   "caseLot": "5/40",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP9716S",
+     "mrp": 820
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP9716S",
+     "mrp": 955
+    }
+   ]
+  },
+  {
+   "id": "vn-BP9718S",
+   "code": "BP9718S",
+   "name": "18M Plate With Frame",
+   "module": "18M",
+   "group": "cover-plates",
+   "caseLot": "5/40",
+   "colors": [
+    {
+     "color": "White",
+     "code": "BP9718S",
+     "mrp": 905
+    },
+    {
+     "color": "Dark Grey",
+     "code": "BP9718S",
+     "mrp": 1040
+    }
+   ]
+  },
+  {
+   "id": "vn-tiny-trip-1",
+   "code": "",
+   "name": "6A - 32A Single Pole Tiny Trip",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "10/80",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 645
+    },
+    {
+     "color": "Dark Grey",
+     "code": "",
+     "mrp": 765
+    }
+   ]
+  },
+  {
+   "id": "vn-tiny-trip-2",
+   "code": "",
+   "name": "6A - 32A Double Pole Tiny Trip",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "4/32",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 1430
+    },
+    {
+     "color": "Dark Grey",
+     "code": "",
+     "mrp": 1700
+    }
+   ]
+  },
+  {
+   "id": "vn-tiny-trip-3",
+   "code": "",
+   "name": "20A, 25A Motor Starter Single Phase",
+   "module": "",
+   "group": "tiny-trip",
+   "caseLot": "4/32",
+   "colors": [
+    {
+     "color": "White",
+     "code": "",
+     "mrp": 1415
+    },
+    {
+     "color": "Dark Grey",
+     "code": "",
+     "mrp": 1685
+    }
+   ]
+  }
+ ]
+}

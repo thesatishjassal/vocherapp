@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
 
-/* Wipro switch quotation items (Artisa + Nowa) — "Find product" modal (same style as FindProduct).
+/* Wipro switch quotation items (Artisa, Nowa, Venia + custom items) — "Find product" modal.
    Same props as the old wizard: onRowsChange(rows), onTotalChange(total).
-   Data: /public/wipro-artisa.json and /public/wipro-nowa.json                          */
+   Data: /public/wipro-artisa.json, /public/wipro-nowa.json, /public/wipro-venia.json   */
 
 const MAX_RESULTS = 60;
 
@@ -29,6 +29,14 @@ const BRANDS = {
     ],
     defaultDiscount: 60,                                       // all accessories (plates, sockets, regulators, modules, etc.)
   },
+  venia: {
+    label: "Venia",
+    url: "/wipro-venia.json?v=1",
+    rules: [
+      { match: /switch/i, discount: 78 },                      // Switches
+    ],
+    defaultDiscount: 60,                                       // all accessories
+  },
 };
 const BRAND_KEYS = Object.keys(BRANDS);
 
@@ -44,7 +52,7 @@ const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
   "Back Grid": "#5A5A5A", "Aqua Green": "#7CC6B6", "Frozen Matt": "#DCE4E8", "Dapper Black": "#151515",
   "Abstract Silver": "#C3C5C8", "Retro Bronze": "#8A5A34", "Natural Teak": "#B57B45", "Cherry Mahogany": "#6B2A1E",
-  "Matt Black": "#232323", Standard: "#6B6E72",
+  "Matt Black": "#232323", Standard: "#6B6E72", "Dark Grey": "#4A4C50",
 };
 
 const cache = {};                       // one loaded catalogue per brand
@@ -111,14 +119,137 @@ const S = {
   brands: { display: "inline-flex", padding: 3, gap: 3, borderRadius: 9, background: "#f3f1ea" },
   brand: { height: 28, padding: "0 14px", border: 0, borderRadius: 7, background: "transparent", color: MUTED, font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer" },
   brandOn: { background: "#fff", color: "#292929", boxShadow: "0 1px 3px rgba(0,0,0,.15)" },
+  brandCustom: { color: "#8a6a10" },
+  label: { display: "block", margin: "0 0 4px", fontSize: 11, fontWeight: 700, color: MUTED, letterSpacing: ".03em" },
+  pick: { height: 30, padding: "0 12px", borderWidth: 1, borderStyle: "solid", borderColor: LINE, borderRadius: 999, background: "#fff", color: "#333", fontFamily: "inherit", fontSize: 12, fontWeight: 400, cursor: "pointer", whiteSpace: "nowrap" },
+  pickOn: { borderColor: GOLD, background: "#fbf5e9", color: "#5c460a", fontWeight: 700 },
+  recent: { display: "flex", alignItems: "center", gap: 6, height: 32, padding: "0 6px 0 12px", borderWidth: 1, borderStyle: "solid", borderColor: "#ecd9a6", borderRadius: 999, background: "#fffaf0", color: "#333", font: "inherit", fontSize: 12, cursor: "pointer", whiteSpace: "nowrap" },
+  recentX: { width: 20, height: 20, border: 0, borderRadius: "50%", background: "rgba(0,0,0,.06)", color: MUTED, fontSize: 13, lineHeight: "20px", cursor: "pointer", padding: 0 },
+  row2: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 },
   toast: { marginTop: 8, padding: "7px 10px", borderRadius: 7, background: "#eaf6ec", color: "#256b34", fontSize: 12, flexShrink: 0 },
 };
 
 const hoverOn = (e) => (e.currentTarget.style.background = "#fbf5e9");
 const hoverOff = (e) => (e.currentTarget.style.background = "#fff");
 
+/* ---------- Custom item pane (tape roll, cable ties, boxes…) ---------- */
+const UNITS = ["Pcs", "Roll", "Pack", "Box", "Mtr", "Coil", "Set"];
+const QUICK_PICKS = [
+  { name: "Insulation Tape Roll", unit: "Roll" },
+  { name: "Cable Tie", unit: "Pack" },
+  { name: "Modular Box", unit: "Pcs" },
+  { name: "Screws", unit: "Pack" },
+  { name: "Wall Plug (Gitti)", unit: "Pack" },
+  { name: "Wire", unit: "Coil" },
+  { name: "PVC Conduit Pipe", unit: "Pcs" },
+  { name: "Gang Box", unit: "Pcs" },
+];
+const RECENT_KEY = "sq-custom-recent";
+const readRecent = () => { try { const v = JSON.parse(localStorage.getItem(RECENT_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
+const saveRecent = (list) => { try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 12))); } catch {} };
+
+function CustomPane({ prefill, onAdd, onAdded }) {
+  const [name, setName] = useState(prefill || "");
+  const [unit, setUnit] = useState("Pcs");
+  const [price, setPrice] = useState("");
+  const [qty, setQty] = useState(1);
+  const [brandText, setBrandText] = useState("");
+  const [recent, setRecent] = useState([]);
+  const nameRef = useRef(null);
+  const priceRef = useRef(null);
+
+  useEffect(() => { setRecent(readRecent()); nameRef.current?.focus(); }, []);
+
+  const q1 = Math.max(1, parseInt(qty, 10) || 1);
+  const p1 = Number(price) || 0;
+  const canAdd = name.trim() && p1 > 0;
+
+  const fill = (x) => {
+    setName(x.name); setUnit(x.unit || "Pcs");
+    if (x.mrp != null) setPrice(String(x.mrp));
+    setBrandText(x.brand || "");
+    setTimeout(() => (x.mrp != null ? priceRef.current?.select() : priceRef.current?.focus()), 0);
+  };
+  const removeRecent = (i) => { const next = recent.filter((_, k) => k !== i); setRecent(next); saveRecent(next); };
+
+  const add = () => {
+    if (!canAdd) return;
+    const item = { name: name.trim(), unit, mrp: p1, brand: brandText.trim() };
+    onAdd({ custom: true, ...item, qty: q1 });
+    const next = [item, ...recent.filter((r) => !(r.name.toLowerCase() === item.name.toLowerCase() && r.unit === item.unit))];
+    setRecent(next); saveRecent(next);
+    onAdded(`Added ${item.name} × ${q1} ${unit}`);
+    setName(""); setPrice(""); setQty(1); setBrandText("");
+    setTimeout(() => nameRef.current?.focus(), 0);
+  };
+  const onKey = (e) => { if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); add(); } };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }} onKeyDown={onKey}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", margin: "0 -4px", padding: "0 4px" }}>
+        <div style={{ marginBottom: 12, color: MUTED, fontSize: 12 }}>
+          Add extras that are not in the price lists, like tape rolls, cable ties or boxes.
+        </div>
+
+        {recent.length > 0 && (
+          <div style={{ marginBottom: 12 }}>
+            <span style={S.label}>RECENTLY USED · tap to fill</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {recent.map((r, i) => (
+                <span key={r.name + r.unit} style={S.recent} onClick={() => fill(r)} role="button" tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); fill(r); } }}>
+                  {r.name} · <b>{rs(r.mrp)}</b>/{r.unit.toLowerCase()}
+                  <button type="button" style={S.recentX} aria-label={`Remove ${r.name}`} onClick={(e) => { e.stopPropagation(); removeRecent(i); }}>×</button>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <span style={S.label}>QUICK PICKS</span>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
+          {QUICK_PICKS.map((x) => (
+            <button key={x.name} type="button" style={name === x.name ? { ...S.pick, ...S.pickOn } : S.pick} onClick={() => fill(x)}>{x.name}</button>
+          ))}
+        </div>
+
+        <label style={S.label} htmlFor="sq-cname">ITEM NAME</label>
+        <input id="sq-cname" ref={nameRef} style={S.input} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Cable Tie 8 inch (100 pcs)" />
+
+        <span style={S.label}>UNIT</span>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+          {UNITS.map((u) => (
+            <button key={u} type="button" style={unit === u ? { ...S.pick, ...S.pickOn } : S.pick} onClick={() => setUnit(u)}>{u}</button>
+          ))}
+        </div>
+
+        <div style={S.row2}>
+          <div>
+            <label style={S.label} htmlFor="sq-cprice">PRICE (₹ per {unit.toLowerCase()})</label>
+            <input id="sq-cprice" ref={priceRef} type="number" min="0" style={S.input} value={price} onChange={(e) => setPrice(e.target.value)} placeholder="0" />
+          </div>
+          <div>
+            <label style={S.label} htmlFor="sq-cbrand">BRAND (optional)</label>
+            <input id="sq-cbrand" style={S.input} value={brandText} onChange={(e) => setBrandText(e.target.value)} placeholder="e.g. Anchor" />
+          </div>
+        </div>
+      </div>
+
+      <div style={S.qtyRow}>
+        <button type="button" style={S.step} onClick={() => setQty(Math.max(1, q1 - 1))} aria-label="Less">−</button>
+        <input type="number" min="1" style={S.qty} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Quantity" />
+        <button type="button" style={S.step} onClick={() => setQty(q1 + 1)} aria-label="More">+</button>
+        <button type="button" style={{ ...S.addBtn, opacity: canAdd ? 1 : 0.5 }} disabled={!canAdd} onClick={add}>
+          Add{canAdd ? ` · ${rs(round2(p1 * q1))}` : ""}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Find product modal ---------- */
 function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) {
+  const isCustom = brand === "custom";
   const catalog = catalogs[brand] || { items: [], groups: [], colors: {} };
   const loading = !catalogs[brand] && !errors[brand];
   const [query, setQuery] = useState("");
@@ -126,8 +257,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
   const [item, setItem] = useState(null);     // product being added
   const [color, setColor] = useState(null);
   const [qty, setQty] = useState(1);
-  const [customName, setCustomName] = useState("");
-  const [customPrice, setCustomPrice] = useState("");
+  const [prefill, setPrefill] = useState("");     // name carried into the Custom tab
   const [added, setAdded] = useState("");
   const q = useDeferredValue(query);
   const searchRef = useRef(null);
@@ -139,7 +269,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
   const pickBrand = (b) => {
     if (b === brand) return;
     setBrand(b); setGroup(""); setItem(null);
-    setTimeout(() => searchRef.current?.focus(), 0);
+    if (b !== "custom") setTimeout(() => searchRef.current?.focus(), 0);
   };
 
   const results = useMemo(() => {
@@ -151,7 +281,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
   }, [catalog, q, group]);
 
   const groupName = (id) => catalog.groups.find((g) => g.id === id)?.name || id;
-  const itemDisc = item && !item.custom ? discountFor(brand, groupName(item.group), item.name) : 0;
+  const itemDisc = item && !isCustom ? discountFor(brand, groupName(item.group), item.name) : 0;
 
   const open = (it) => {
     setItem(it);
@@ -159,34 +289,25 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
     setQty(1);
     setTimeout(() => qtyRef.current?.select(), 0);
   };
-  const openCustom = () => {
-    setItem({ custom: true });
-    setCustomName(query.trim());
-    setCustomPrice("");
-    setQty(1);
-  };
+  const openCustom = () => { setPrefill(query.trim()); pickBrand("custom"); };
   const backToList = () => {
     setItem(null);
     setTimeout(() => searchRef.current?.focus(), 0);
   };
 
   const q1 = Math.max(1, parseInt(qty, 10) || 1);
-  const canAdd = item?.custom ? customName.trim() && Number(customPrice) > 0 : !!color;
+  const canAdd = !!color;
 
   const add = () => {
     if (!canAdd) return;
-    if (item.custom) {
-      onAdd({ custom: true, name: customName.trim(), mrp: Number(customPrice), qty: q1 });
-      setAdded(`Added ${customName.trim()} × ${q1}`);
-    } else {
-      onAdd({ brand, item, color, qty: q1 });
-      setAdded(`Added ${BRANDS[brand].label} ${item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ back grid frame)" : ""}`);
-    }
+    onAdd({ brand, item, color, qty: q1 });
+    setAdded(`Added ${BRANDS[brand].label} ${item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ back grid frame)" : ""}`);
     backToList();
   };
 
   const onKeyDown = (e) => {
     if (e.key === "Escape") (item ? backToList() : onClose());
+    if (isCustom) return;                          // the Custom tab handles its own Enter key
     if (e.key === "Enter") {
       if (item) add();
       else if (results[0]) open(results[0]);
@@ -196,7 +317,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
   return (
     <div style={S.overlay} role="dialog" aria-modal="true" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div style={S.card} onKeyDown={onKeyDown}>
-        <header style={S.header}>
+        <header style={{ ...S.header, flexWrap: "wrap" }}>
           {item ? <button type="button" style={S.back} onClick={backToList}>← Back</button> : <h1 style={S.title}>Find product</h1>}
           {!item && (
             <div style={S.brands} role="tablist" aria-label="Brand">
@@ -206,14 +327,26 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
                   {BRANDS[b].label}
                 </button>
               ))}
+              <button type="button" role="tab" aria-selected={isCustom}
+                style={isCustom ? { ...S.brand, ...S.brandOn, ...S.brandCustom } : { ...S.brand, ...S.brandCustom }} onClick={() => pickBrand("custom")}>
+                + Custom
+              </button>
             </div>
           )}
-          {item && !item.custom && <b style={{ fontSize: 12, color: MUTED }}>Wipro {BRANDS[brand].label}</b>}
+          {item && <b style={{ fontSize: 12, color: MUTED }}>Wipro {BRANDS[brand]?.label}</b>}
           <button type="button" style={S.close} onClick={onClose} aria-label="Close">&times;</button>
         </header>
 
+        {/* ---------- custom tab ---------- */}
+        {isCustom && (
+          <>
+            <CustomPane prefill={prefill} onAdd={onAdd} onAdded={setAdded} />
+            {added && <div style={S.toast}>✓ {added}</div>}
+          </>
+        )}
+
         {/* ---------- step 1: search list ---------- */}
-        {!item && (
+        {!item && !isCustom && (
           <>
             <input ref={searchRef} type="search" style={S.input} value={query} onChange={(e) => setQuery(e.target.value)}
               onFocus={(e) => (e.currentTarget.style.borderColor = GOLD)} onBlur={(e) => (e.currentTarget.style.borderColor = LINE)}
@@ -256,7 +389,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
         )}
 
         {/* ---------- step 2: colour + qty ---------- */}
-        {item && !item.custom && (
+        {item && !isCustom && (
           <>
             <div style={{ marginBottom: 10, flexShrink: 0 }}>
               <div style={{ fontWeight: 700, fontSize: 15 }}>{item.name}</div>
@@ -295,23 +428,6 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
           </>
         )}
 
-        {/* ---------- custom item ---------- */}
-        {item?.custom && (
-          <>
-            <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 10 }}>Item not in list</div>
-            <label style={{ fontSize: 11, fontWeight: 700, color: MUTED }}>ITEM NAME</label>
-            <input autoFocus style={S.input} value={customName} onChange={(e) => setCustomName(e.target.value)} placeholder="e.g. 4M modular box" />
-            <label style={{ fontSize: 11, fontWeight: 700, color: MUTED }}>PRICE (₹ per piece)</label>
-            <input type="number" min="0" style={S.input} value={customPrice} onChange={(e) => setCustomPrice(e.target.value)} />
-            <div style={{ flex: 1 }} />
-            <div style={S.qtyRow}>
-              <button type="button" style={S.step} onClick={() => setQty(Math.max(1, q1 - 1))}>−</button>
-              <input ref={qtyRef} type="number" min="1" style={S.qty} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Quantity" />
-              <button type="button" style={S.step} onClick={() => setQty(q1 + 1)}>+</button>
-              <button type="button" style={{ ...S.addBtn, opacity: canAdd ? 1 : 0.5 }} disabled={!canAdd} onClick={add}>Add</button>
-            </div>
-          </>
-        )}
       </div>
     </div>
   );
@@ -422,9 +538,14 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
   const anyLoaded = Object.keys(catalogs).length > 0;
   const allFailed = BRAND_KEYS.every((b) => errors[b]);
 
-  const onAdd = ({ custom, name, mrp, brand: b, item, color, qty }) => {
+  const onAdd = ({ custom, name, mrp, unit, brand: b, item, color, qty }) => {
     if (custom) {
-      setLines((p) => [...p, { key: uid(), itemId: null, code: "-", name, color: "-", category: "Custom", brand: "-", model: "", mrp, qty, discount: 0 }]);
+      const brandText = b || "-";
+      setLines((p) => {
+        const i = p.findIndex((l) => l.category === "Custom" && l.name.toLowerCase() === name.toLowerCase() && l.unit === unit && l.mrp === mrp && l.brand === brandText);
+        if (i >= 0) { const next = [...p]; next[i] = { ...next[i], qty: Number(next[i].qty) + qty }; return next; }
+        return [...p, { key: uid(), itemId: null, code: "-", name, color: "-", category: "Custom", brand: brandText, model: "", unit, mrp, qty, discount: 0 }];
+      });
       return;
     }
     const catalog = catalogs[b];
@@ -466,7 +587,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
       itemCode: l.code, itemName: l.name, customerDescription: l.module ? `${l.name} (${l.module})` : l.name,
       brand: brandLabel(l), model: l.model || "-", color: l.color, category: l.category, image: null,
       qty: Number(l.qty), mrp: l.mrp, netPrice: netOf(l), discount: Number(l.discount) || 0, amount: amountOf(l),
-      unit: "pcs", comments: "N/A",
+      unit: (l.unit || "pcs").toLowerCase(), comments: "N/A",
     }));
     cb.current.onRowsChange?.(rows);
     cb.current.onTotalChange?.(rows.reduce((s, r) => s + r.amount, 0));
@@ -481,7 +602,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
     name: (l) => <td key="name">{l.name}</td>,
     color: (l) => <td key="color" style={{ whiteSpace: "nowrap" }}>{l.color !== "-" && <span className="sq-dot" style={{ background: hex(l.color) }} />}{l.color}</td>,
     brand: (l) => <td key="brand" style={{ whiteSpace: "nowrap" }}>{brandLabel(l)}</td>,
-    unit: (l) => <td key="unit">Pcs</td>,
+    unit: (l) => <td key="unit">{l.unit || "Pcs"}</td>,
     mrp: (l) => <td key="mrp" className="text-end">{inr(l.mrp)}</td>,
     qty: (l) => (
       <td key="qty">
