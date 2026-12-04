@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "r
 
 const CATALOG_URL = "/wipro-artisa.json?v=1";
 const MAX_RESULTS = 60;
+const ARTISA_DISCOUNT = 61;   // default discount % on every Wipro Artisa line (still editable per line)
 
 const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
@@ -219,12 +220,17 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
               ))}
             </div>
             {item.frameCode && <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>A matching Back Grid Frame ({item.frameCode}) is added with it.</div>}
+            {color && (
+              <div style={{ fontSize: 12, color: MUTED, marginTop: 6, flexShrink: 0 }}>
+                MRP {rs(color.mrp)} · <b style={{ color: "#256b34" }}>{ARTISA_DISCOUNT}% off</b> → {rs(round2(color.mrp * (1 - ARTISA_DISCOUNT / 100)))} each
+              </div>
+            )}
             <div style={S.qtyRow}>
               <button type="button" style={S.step} onClick={() => setQty(Math.max(1, q1 - 1))}>−</button>
               <input ref={qtyRef} type="number" min="1" style={S.qty} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Quantity" />
               <button type="button" style={S.step} onClick={() => setQty(q1 + 1)}>+</button>
               <button type="button" style={{ ...S.addBtn, opacity: canAdd ? 1 : 0.5 }} disabled={!canAdd} onClick={add}>
-                Add {color ? `· ${rs(color.mrp * q1)}` : ""}
+                Add {color ? `· ${rs(round2(color.mrp * (1 - ARTISA_DISCOUNT / 100) * q1))}` : ""}
               </button>
             </div>
           </>
@@ -276,7 +282,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
       return;
     }
     const group = catalog.groups.find((g) => g.id === item.group)?.name || item.group;
-    const row = (c, code, price, isFrame) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: group, brand: "Wipro", mrp: price, qty, discount: 0 });
+    const row = (c, code, price, isFrame) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: group, brand: "Wipro", mrp: price, qty, discount: ARTISA_DISCOUNT });
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
