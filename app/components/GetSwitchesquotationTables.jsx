@@ -7,7 +7,16 @@ import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "r
 
 const CATALOG_URL = "/wipro-artisa.json?v=1";
 const MAX_RESULTS = 60;
-const ARTISA_DISCOUNT = 61;   // default discount % on every Wipro Artisa line (still editable per line)
+/* Default discount by catalogue group (still editable per line in the table).
+   Checked in order against the group name, e.g. "Switches", "Plates", "Designer Plates (Glass / Metal / Wood)".
+   "plate" is checked first so plate groups never pick up the switch rate.                                   */
+const DISCOUNT_RULES = [
+  { match: /plate/i, discount: 40 },    // Plates + Designer Plates
+  { match: /switch/i, discount: 61 },   // Switches
+];
+const DEFAULT_DISCOUNT = 52;            // everything else in Artisa
+const discountFor = (groupName) =>
+  (DISCOUNT_RULES.find((r) => r.match.test(String(groupName || ""))) || { discount: DEFAULT_DISCOUNT }).discount;
 
 const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
@@ -107,6 +116,7 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
   }, [catalog, q, group]);
 
   const groupName = (id) => catalog.groups.find((g) => g.id === id)?.name || id;
+  const itemDisc = item && !item.custom ? discountFor(groupName(item.group)) : 0;
 
   const open = (it) => {
     setItem(it);
@@ -222,7 +232,7 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
             {item.frameCode && <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>A matching Back Grid Frame ({item.frameCode}) is added with it.</div>}
             {color && (
               <div style={{ fontSize: 12, color: MUTED, marginTop: 6, flexShrink: 0 }}>
-                MRP {rs(color.mrp)} · <b style={{ color: "#256b34" }}>{ARTISA_DISCOUNT}% off</b> → {rs(round2(color.mrp * (1 - ARTISA_DISCOUNT / 100)))} each
+                MRP {rs(color.mrp)} · <b style={{ color: "#256b34" }}>{itemDisc}% off</b> → {rs(round2(color.mrp * (1 - itemDisc / 100)))} each
               </div>
             )}
             <div style={S.qtyRow}>
@@ -230,7 +240,7 @@ function FindSwitchModal({ catalog, onAdd, onClose }) {
               <input ref={qtyRef} type="number" min="1" style={S.qty} value={qty} onChange={(e) => setQty(e.target.value)} aria-label="Quantity" />
               <button type="button" style={S.step} onClick={() => setQty(q1 + 1)}>+</button>
               <button type="button" style={{ ...S.addBtn, opacity: canAdd ? 1 : 0.5 }} disabled={!canAdd} onClick={add}>
-                Add {color ? `· ${rs(round2(color.mrp * (1 - ARTISA_DISCOUNT / 100) * q1))}` : ""}
+                Add {color ? `· ${rs(round2(color.mrp * (1 - itemDisc / 100) * q1))}` : ""}
               </button>
             </div>
           </>
@@ -282,14 +292,18 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
       return;
     }
     const group = catalog.groups.find((g) => g.id === item.group)?.name || item.group;
-    const row = (c, code, price, isFrame) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: group, brand: "Wipro", mrp: price, qty, discount: ARTISA_DISCOUNT });
+    const row = (c, code, price, isFrame, cat = group) => ({ key: uid(), itemId: item.id, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", mrp: price, qty, discount: discountFor(cat) });
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
         const fi = next.findIndex((l) => l.itemId === item.id && l.isFrame);
         const frame = catalog.items.find((x) => x.code === item.frameCode);
         if (fi >= 0) next[fi] = { ...next[fi], qty: Number(next[fi].qty) + qty };
-        else next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true));
+        else {
+          // the frame gets the discount of its own catalogue group (not the plate it came with)
+          const frameGroup = frame ? catalog.groups.find((g) => g.id === frame.group)?.name || frame.group : group;
+          next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup));
+        }
       }
       const ei = next.findIndex((l) => l.itemId === item.id && !l.isFrame && l.color === color.color);
       if (ei >= 0) next[ei] = { ...next[ei], qty: Number(next[ei].qty) + qty };
