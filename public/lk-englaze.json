@@ -1,0 +1,3382 @@
+{
+ "brand": "Lauritz Knudsen",
+ "range": "Englaze",
+ "source": "L&K Englaze price list 15.08.2026, pages 23-31",
+ "priceNote": "MRP in INR. Glass/metal/wood plates need a grid frame (ordered separately).",
+ "colors": {
+  "Snow White": "#F6F6F3",
+  "Mountain Grey": "#8E9094",
+  "Sparkle Black": "#1E1E22",
+  "Mocha Wood": "#5B3A29",
+  "Beige Wood": "#C9A77C",
+  "Oak Wood": "#A8794A",
+  "Metallic Gold": "#C9A24A",
+  "Brush Silver": "#B8BABD",
+  "Jet Black": "#111111",
+  "Icy White": "#EEF3F6",
+  "Champagne Gold": "#D6BD8A",
+  "Silky Silver": "#C8CBCF",
+  "Midnight Black": "#0F1012",
+  "Oceanic Green": "#2E6B5E",
+  "Matte Mirror": "#9EA3A8",
+  "Moonlight Silver": "#C4C7CC",
+  "Gold Blush": "#D9AE8E",
+  "Satin Chrome": "#AEB3B8",
+  "Plastic Grid": "#3A3A3A",
+  "Bi-Material Grid": "#5A5A5A"
+ },
+ "groups": [
+  {
+   "id": "switches",
+   "name": "Switches 1M (Soft Feel)"
+  },
+  {
+   "id": "mega-switches",
+   "name": "Switches 2M (Mega)"
+  },
+  {
+   "id": "bell-motor",
+   "name": "Bell Push & Motor Starter"
+  },
+  {
+   "id": "fan-dimmers",
+   "name": "Fan Regulators & Dimmers"
+  },
+  {
+   "id": "sockets",
+   "name": "Power & Data Sockets"
+  },
+  {
+   "id": "accessories",
+   "name": "Accessories & USB"
+  },
+  {
+   "id": "hospitality",
+   "name": "Hospitality"
+  },
+  {
+   "id": "mcb",
+   "name": "Mini MCBs"
+  },
+  {
+   "id": "plates",
+   "name": "Plastic Plates (with grid)"
+  },
+  {
+   "id": "designer-plates",
+   "name": "Glass / Metal / Wood Plates"
+  },
+  {
+   "id": "grid-frames",
+   "name": "Grid Frames"
+  }
+ ],
+ "items": [
+  {
+   "id": "CB92601SW10",
+   "code": "CB92601SW10",
+   "name": "Switch 10AX 1-way",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92601SW10",
+     "mrp": 254
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92601SM10",
+     "mrp": 290
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92601SB10",
+     "mrp": 290
+    }
+   ]
+  },
+  {
+   "id": "CB92801SW10",
+   "code": "CB92801SW10",
+   "name": "Switch 10AX 1-way with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92801SW10",
+     "mrp": 484
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92801SM10",
+     "mrp": 608
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92801SB10",
+     "mrp": 608
+    }
+   ]
+  },
+  {
+   "id": "CB92701SW10",
+   "code": "CB92701SW10",
+   "name": "Switch 10AX 2-way",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92701SW10",
+     "mrp": 461
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92701SM10",
+     "mrp": 574
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92701SB10",
+     "mrp": 574
+    }
+   ]
+  },
+  {
+   "id": "CB92601SW16",
+   "code": "CB92601SW16",
+   "name": "Switch 16AX 1-way",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92601SW16",
+     "mrp": 490
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92601SM16",
+     "mrp": 611
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92601SB16",
+     "mrp": 611
+    }
+   ]
+  },
+  {
+   "id": "CB92801SW16",
+   "code": "CB92801SW16",
+   "name": "Switch 16AX 1-way with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92801SW16",
+     "mrp": 587
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92801SM16",
+     "mrp": 736
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92801SB16",
+     "mrp": 736
+    }
+   ]
+  },
+  {
+   "id": "CB92701SW16",
+   "code": "CB92701SW16",
+   "name": "Switch 16AX 2-way",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92701SW16",
+     "mrp": 587
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92701SM16",
+     "mrp": 736
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92701SB16",
+     "mrp": 736
+    }
+   ]
+  },
+  {
+   "id": "CB92601SW25",
+   "code": "CB92601SW25",
+   "name": "Switch 25A 1-way",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92601SW25",
+     "mrp": 674
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92601SM25",
+     "mrp": 838
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92601SB25",
+     "mrp": 838
+    }
+   ]
+  },
+  {
+   "id": "CB92801SW25",
+   "code": "CB92801SW25",
+   "name": "Switch 25A 1-way with Indicator",
+   "group": "switches",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92801SW25",
+     "mrp": 815
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92801SM25",
+     "mrp": 1020
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92801SB25",
+     "mrp": 1020
+    }
+   ]
+  },
+  {
+   "id": "CB92102MW25",
+   "code": "CB92102MW25",
+   "name": "Motor Starter 25A",
+   "group": "bell-motor",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102MW25",
+     "mrp": 2133
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102MM25",
+     "mrp": 2665
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102MB25",
+     "mrp": 2665
+    }
+   ]
+  },
+  {
+   "id": "CB92601BW10",
+   "code": "CB92601BW10",
+   "name": "Soft Feel Bell Push 10A 1-way",
+   "group": "bell-motor",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92601BW10",
+     "mrp": 489
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92601BM10",
+     "mrp": 612
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92601BB10",
+     "mrp": 612
+    }
+   ]
+  },
+  {
+   "id": "CB92801BW10",
+   "code": "CB92801BW10",
+   "name": "Soft Feel Bell Push 10A 1-way with Indicator",
+   "group": "bell-motor",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92801BW10",
+     "mrp": 565
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92801BM10",
+     "mrp": 705
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92801BB10",
+     "mrp": 705
+    }
+   ]
+  },
+  {
+   "id": "CB92102BW10",
+   "code": "CB92102BW10",
+   "name": "Bell Push 10A",
+   "group": "bell-motor",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102BW10",
+     "mrp": 606
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102BM10",
+     "mrp": 753
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102BB10",
+     "mrp": 753
+    }
+   ]
+  },
+  {
+   "id": "CB92302BW10",
+   "code": "CB92302BW10",
+   "name": "Bell Push 10A with Indicator",
+   "group": "bell-motor",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302BW10",
+     "mrp": 690
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302BM10",
+     "mrp": 867
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92302BB10",
+     "mrp": 867
+    }
+   ]
+  },
+  {
+   "id": "CB92402SW20",
+   "code": "CB92402SW20",
+   "name": "Switch 20A DP with Indicator (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92402SW20",
+     "mrp": 997
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92402SM20",
+     "mrp": 1250
+    }
+   ]
+  },
+  {
+   "id": "CB92402SW32",
+   "code": "CB92402SW32",
+   "name": "Switch 32A DP with Indicator (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92402SW32",
+     "mrp": 1193
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92402SM32",
+     "mrp": 1493
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92402SB32",
+     "mrp": 1493
+    }
+   ]
+  },
+  {
+   "id": "CB92102SW10",
+   "code": "CB92102SW10",
+   "name": "Switch 10AX 1-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102SW10",
+     "mrp": 413
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102SM10",
+     "mrp": 517
+    }
+   ]
+  },
+  {
+   "id": "CB92302SW10",
+   "code": "CB92302SW10",
+   "name": "Switch 10AX 1-way with Indicator (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302SW10",
+     "mrp": 552
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302SM10",
+     "mrp": 696
+    }
+   ]
+  },
+  {
+   "id": "CB92202SW10",
+   "code": "CB92202SW10",
+   "name": "Switch 10AX 2-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202SW10",
+     "mrp": 499
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202SM10",
+     "mrp": 627
+    }
+   ]
+  },
+  {
+   "id": "CB92102SW16",
+   "code": "CB92102SW16",
+   "name": "Switch 16AX 1-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102SW16",
+     "mrp": 616
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102SM16",
+     "mrp": 769
+    }
+   ]
+  },
+  {
+   "id": "CB92302SW16",
+   "code": "CB92302SW16",
+   "name": "Switch 16AX 1-way with Indicator (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302SW16",
+     "mrp": 743
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302SM16",
+     "mrp": 929
+    }
+   ]
+  },
+  {
+   "id": "CB92202SW16",
+   "code": "CB92202SW16",
+   "name": "Switch 16AX 2-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202SW16",
+     "mrp": 707
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202SM16",
+     "mrp": 884
+    }
+   ]
+  },
+  {
+   "id": "CB92102SW20",
+   "code": "CB92102SW20",
+   "name": "Switch 20A 1-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102SW20",
+     "mrp": 768
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102SM20",
+     "mrp": 961
+    }
+   ]
+  },
+  {
+   "id": "CB92302SW20",
+   "code": "CB92302SW20",
+   "name": "Switch 20A 1-way with Indicator (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302SW20",
+     "mrp": 929
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302SM20",
+     "mrp": 1162
+    }
+   ]
+  },
+  {
+   "id": "CB92202SW20",
+   "code": "CB92202SW20",
+   "name": "Switch 20A 2-way (Mega)",
+   "group": "mega-switches",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202SW20",
+     "mrp": 884
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202SM20",
+     "mrp": 1106
+    }
+   ]
+  },
+  {
+   "id": "CB92101DW04",
+   "code": "CB92101DW04",
+   "name": "Dimmer 400W",
+   "group": "fan-dimmers",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101DW04",
+     "mrp": 1618
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101DM04",
+     "mrp": 2021
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101DB04",
+     "mrp": 2021
+    }
+   ]
+  },
+  {
+   "id": "CB92101RW01",
+   "code": "CB92101RW01",
+   "name": "Fan Regulator 4-Step 80W",
+   "group": "fan-dimmers",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101RW01",
+     "mrp": 1378
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101RM01",
+     "mrp": 1724
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101RB01",
+     "mrp": 1724
+    }
+   ]
+  },
+  {
+   "id": "CB92102RW02",
+   "code": "CB92102RW02",
+   "name": "Fan Regulator 5-Step 120W with ISI",
+   "group": "fan-dimmers",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102RW02",
+     "mrp": 1788
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102RM02",
+     "mrp": 2234
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102RB02",
+     "mrp": 2234
+    }
+   ]
+  },
+  {
+   "id": "CB92202RW02",
+   "code": "CB92202RW02",
+   "name": "Fan Regulator 5-Step Flat Type 120W with ISI",
+   "group": "fan-dimmers",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202RW02",
+     "mrp": 1652
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202RM02",
+     "mrp": 2066
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92202RB02",
+     "mrp": 2066
+    }
+   ]
+  },
+  {
+   "id": "CB92602CW06",
+   "code": "CB92602CW06",
+   "name": "Socket 6A 3 Pin with ISI (Heavy Duty)",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92602CW06",
+     "mrp": 482
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92602CM06",
+     "mrp": 574
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92602CB06",
+     "mrp": 574
+    }
+   ]
+  },
+  {
+   "id": "CB92302CW16",
+   "code": "CB92302CW16",
+   "name": "Socket 6A/16A 3 Pin Combi with ISI",
+   "group": "sockets",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302CW16",
+     "mrp": 829
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302CM16",
+     "mrp": 943
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92302CB16",
+     "mrp": 943
+    }
+   ]
+  },
+  {
+   "id": "CB92101TW11",
+   "code": "CB92101TW11",
+   "name": "RJ11 Socket with Shutter",
+   "group": "sockets",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101TW11",
+     "mrp": 489
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101TM11",
+     "mrp": 610
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101TB11",
+     "mrp": 610
+    }
+   ]
+  },
+  {
+   "id": "CB92301TW45",
+   "code": "CB92301TW45",
+   "name": "RJ45 Cat 6A Socket with Shutter",
+   "group": "sockets",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92301TW45",
+     "mrp": 1751
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92301TM45",
+     "mrp": 2183
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92301TB45",
+     "mrp": 2183
+    }
+   ]
+  },
+  {
+   "id": "CB92101TW00",
+   "code": "CB92101TW00",
+   "name": "TV Socket",
+   "group": "sockets",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101TW00",
+     "mrp": 475
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101TM00",
+     "mrp": 594
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101TB00",
+     "mrp": 594
+    }
+   ]
+  },
+  {
+   "id": "CB92102AW00",
+   "code": "CB92102AW00",
+   "name": "Buzzer",
+   "group": "accessories",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102AW00",
+     "mrp": 1120
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102AM00",
+     "mrp": 1362
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102AB00",
+     "mrp": 1362
+    }
+   ]
+  },
+  {
+   "id": "CB92101AW00",
+   "code": "CB92101AW00",
+   "name": "Cable Outlet",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101AW00",
+     "mrp": 379
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101AM00",
+     "mrp": 462
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101AB00",
+     "mrp": 462
+    }
+   ]
+  },
+  {
+   "id": "CB92201AW00",
+   "code": "CB92201AW00",
+   "name": "Blank Off Unit",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92201AW00",
+     "mrp": 92
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92201AM00",
+     "mrp": 112
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92201AB00",
+     "mrp": 112
+    }
+   ]
+  },
+  {
+   "id": "CB92102LW00",
+   "code": "CB92102LW00",
+   "name": "LED Foot Light - White",
+   "group": "accessories",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102LW00",
+     "mrp": 2103
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102LM00",
+     "mrp": 2568
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102LB00",
+     "mrp": 2568
+    }
+   ]
+  },
+  {
+   "id": "CB92202LW00",
+   "code": "CB92202LW00",
+   "name": "LED Foot Light - Warm White",
+   "group": "accessories",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202LW00",
+     "mrp": 2103
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202LM00",
+     "mrp": 2568
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92202LB00",
+     "mrp": 2568
+    }
+   ]
+  },
+  {
+   "id": "CB92101AW02",
+   "code": "CB92101AW02",
+   "name": "USB Charger 2A",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101AW02",
+     "mrp": 2242
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101AM02",
+     "mrp": 3121
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101AB02",
+     "mrp": 3121
+    }
+   ]
+  },
+  {
+   "id": "CB92101AW18",
+   "code": "CB92101AW18",
+   "name": "USB Type A Quick Charger 18W",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101AW18",
+     "mrp": 2882
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101AM18",
+     "mrp": 3221
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101AB18",
+     "mrp": 3221
+    }
+   ]
+  },
+  {
+   "id": "CB92201AW18",
+   "code": "CB92201AW18",
+   "name": "USB Type C PD Charger 18W",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92201AW18",
+     "mrp": 3786
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92201AM18",
+     "mrp": 4125
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92201AB18",
+     "mrp": 4125
+    }
+   ]
+  },
+  {
+   "id": "CB92301AW30",
+   "code": "CB92301AW30",
+   "name": "USB Type C PD Charger 30W",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92301AW30",
+     "mrp": 4354
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92301AM30",
+     "mrp": 4744
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92301AB30",
+     "mrp": 4744
+    }
+   ]
+  },
+  {
+   "id": "CB92402AW00",
+   "code": "CB92402AW00",
+   "name": "Electronic Ding Dong Bell",
+   "group": "accessories",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92402AW00",
+     "mrp": 1755
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92402AM00",
+     "mrp": 2191
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92402AB00",
+     "mrp": 2191
+    }
+   ]
+  },
+  {
+   "id": "CB92401AW00",
+   "code": "CB92401AW00",
+   "name": "LED Phase Indicator - Full Glow",
+   "group": "accessories",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 20,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92401AW00",
+     "mrp": 589
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92401AW00",
+     "mrp": 589
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92401AW00",
+     "mrp": 589
+    }
+   ]
+  },
+  {
+   "id": "CB92202HW20",
+   "code": "CB92202HW20",
+   "name": "Mech Key Tag Switch 20A",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202HW20",
+     "mrp": 1818
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202HM20",
+     "mrp": 2274
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92202HB20",
+     "mrp": 2274
+    }
+   ]
+  },
+  {
+   "id": "CB92302HW32",
+   "code": "CB92302HW32",
+   "name": "Mech Key Tag Switch 32A",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302HW32",
+     "mrp": 2058
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302HM32",
+     "mrp": 2573
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92302HB32",
+     "mrp": 2573
+    }
+   ]
+  },
+  {
+   "id": "CB92302HW00",
+   "code": "CB92302HW00",
+   "name": "Spare Key for Mech Key Tag",
+   "group": "hospitality",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92302HW00",
+     "mrp": 178
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92302HM00",
+     "mrp": 198
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92302HB00",
+     "mrp": 198
+    }
+   ]
+  },
+  {
+   "id": "CB92403HW20",
+   "code": "CB92403HW20",
+   "name": "Electronic Key Tag 20A",
+   "group": "hospitality",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": 2,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92403HW20",
+     "mrp": 8112
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92403HM20",
+     "mrp": 10138
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92403HB20",
+     "mrp": 10138
+    }
+   ]
+  },
+  {
+   "id": "CB92502HW10",
+   "code": "CB92502HW10",
+   "name": "DND-MMR Inside Room Unit",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92502HW10",
+     "mrp": 1876
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92502HM10",
+     "mrp": 2345
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92502HB10",
+     "mrp": 2345
+    }
+   ]
+  },
+  {
+   "id": "CB92602HW10",
+   "code": "CB92602HW10",
+   "name": "DND-MMR Outside Room Unit",
+   "group": "hospitality",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92602HW10",
+     "mrp": 1331
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92602HM10",
+     "mrp": 1664
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92602HB10",
+     "mrp": 1664
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW06",
+   "code": "CB92101KW06",
+   "name": "6A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW06",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM06",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB06",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW10",
+   "code": "CB92101KW10",
+   "name": "10A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW10",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM10",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB10",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW16",
+   "code": "CB92101KW16",
+   "name": "16A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW16",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM16",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB16",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW20",
+   "code": "CB92101KW20",
+   "name": "20A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW20",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM20",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB20",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW25",
+   "code": "CB92101KW25",
+   "name": "25A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW25",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM25",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB25",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92101KW32",
+   "code": "CB92101KW32",
+   "name": "32A SP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101KW32",
+     "mrp": 804
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101KM32",
+     "mrp": 936
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101KB32",
+     "mrp": 936
+    }
+   ]
+  },
+  {
+   "id": "CB92202KW25",
+   "code": "CB92202KW25",
+   "name": "25A DP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202KW25",
+     "mrp": 1616
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202KM25",
+     "mrp": 1869
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92202KB25",
+     "mrp": 1869
+    }
+   ]
+  },
+  {
+   "id": "CB92202KW32",
+   "code": "CB92202KW32",
+   "name": "32A DP Mini MCB 3kA with LED",
+   "group": "mcb",
+   "module": "",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92202KW32",
+     "mrp": 1616
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92202KM32",
+     "mrp": 1869
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92202KB32",
+     "mrp": 1869
+    }
+   ]
+  },
+  {
+   "id": "CB92101FW02",
+   "code": "CB92101FW02",
+   "name": "1 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92101FW02",
+     "mrp": 1575,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92101FC02",
+     "mrp": 1575,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92101FS02",
+     "mrp": 1575,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92101FB02",
+     "mrp": 1575,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92101FG02",
+     "mrp": 1575,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92101FM02",
+     "mrp": 1575,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92101FG03",
+   "code": "CB92101FG03",
+   "name": "1 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92101FG03",
+     "mrp": 3151,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92101FS03",
+     "mrp": 3151,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92101FJ03",
+     "mrp": 3151,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92101FM04",
+   "code": "CB92101FM04",
+   "name": "1 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92101FM04",
+     "mrp": 2798,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92101FB04",
+     "mrp": 2798,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92101FW04",
+     "mrp": 2798,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92102FW02",
+   "code": "CB92102FW02",
+   "name": "2 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92102FW02",
+     "mrp": 1784,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92102FC02",
+     "mrp": 1784,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92102FS02",
+     "mrp": 1784,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92102FB02",
+     "mrp": 1784,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92102FG02",
+     "mrp": 1784,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92102FM02",
+     "mrp": 1784,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92102FG03",
+   "code": "CB92102FG03",
+   "name": "2 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92102FG03",
+     "mrp": 3448,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92102FS03",
+     "mrp": 3448,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92102FJ03",
+     "mrp": 3448,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92102FM04",
+   "code": "CB92102FM04",
+   "name": "2 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92102FM04",
+     "mrp": 3099,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92102FB04",
+     "mrp": 3099,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92102FW04",
+     "mrp": 3099,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92102GB00"
+  },
+  {
+   "id": "CB92103FW02",
+   "code": "CB92103FW02",
+   "name": "3 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92103FW02",
+     "mrp": 1919,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92103FC02",
+     "mrp": 1919,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92103FS02",
+     "mrp": 1919,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92103FB02",
+     "mrp": 1919,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92103FG02",
+     "mrp": 1919,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92103FM02",
+     "mrp": 1919,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92103GB00"
+  },
+  {
+   "id": "CB92103FG03",
+   "code": "CB92103FG03",
+   "name": "3 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92103FG03",
+     "mrp": 4056,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92103FS03",
+     "mrp": 4056,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92103FJ03",
+     "mrp": 4056,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92103GB00"
+  },
+  {
+   "id": "CB92103FM04",
+   "code": "CB92103FM04",
+   "name": "3 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92103FM04",
+     "mrp": 3680,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92103FB04",
+     "mrp": 3680,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92103FW04",
+     "mrp": 3680,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92103GB00"
+  },
+  {
+   "id": "CB92104FW02",
+   "code": "CB92104FW02",
+   "name": "4 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92104FW02",
+     "mrp": 2486,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92104FC02",
+     "mrp": 2486,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92104FS02",
+     "mrp": 2486,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92104FB02",
+     "mrp": 2486,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92104FG02",
+     "mrp": 2486,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92104FM02",
+     "mrp": 2486,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92104GB00"
+  },
+  {
+   "id": "CB92104FG03",
+   "code": "CB92104FG03",
+   "name": "4 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92104FG03",
+     "mrp": 4522,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92104FS03",
+     "mrp": 4522,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92104FJ03",
+     "mrp": 4522,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92104GB00"
+  },
+  {
+   "id": "CB92104FM04",
+   "code": "CB92104FM04",
+   "name": "4 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92104FM04",
+     "mrp": 3954,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92104FB04",
+     "mrp": 3954,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92104FW04",
+     "mrp": 3954,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92104GB00"
+  },
+  {
+   "id": "CB92106FW02",
+   "code": "CB92106FW02",
+   "name": "6 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92106FW02",
+     "mrp": 2920,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92106FC02",
+     "mrp": 2920,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92106FS02",
+     "mrp": 2920,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92106FB02",
+     "mrp": 2920,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92106FG02",
+     "mrp": 2920,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92106FM02",
+     "mrp": 2920,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92106GB00"
+  },
+  {
+   "id": "CB92106FG03",
+   "code": "CB92106FG03",
+   "name": "6 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92106FG03",
+     "mrp": 5570,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92106FS03",
+     "mrp": 5570,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92106FJ03",
+     "mrp": 5570,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92106GB00"
+  },
+  {
+   "id": "CB92106FM04",
+   "code": "CB92106FM04",
+   "name": "6 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92106FM04",
+     "mrp": 4209,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92106FB04",
+     "mrp": 4209,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92106FW04",
+     "mrp": 4209,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92106GB00"
+  },
+  {
+   "id": "CB92108FW02",
+   "code": "CB92108FW02",
+   "name": "8 Module Horizontal Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92108FW02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92108FC02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92108FS02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92108FB02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92108FG02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92108FM02",
+     "mrp": 3310,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92108GB00"
+  },
+  {
+   "id": "CB92108FG03",
+   "code": "CB92108FG03",
+   "name": "8 Module Horizontal Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92108FG03",
+     "mrp": 6631,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92108FS03",
+     "mrp": 6631,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92108FJ03",
+     "mrp": 6631,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92108GB00"
+  },
+  {
+   "id": "CB92108FM04",
+   "code": "CB92108FM04",
+   "name": "8 Module Horizontal Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92108FM04",
+     "mrp": 4595,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92108FB04",
+     "mrp": 4595,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92108FW04",
+     "mrp": 4595,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92108GB00"
+  },
+  {
+   "id": "CB92208FW02",
+   "code": "CB92208FW02",
+   "name": "8 Module Square Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92208FW02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92208FC02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92208FS02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92208FB02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92208FG02",
+     "mrp": 3310,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92208FM02",
+     "mrp": 3310,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92208GB00"
+  },
+  {
+   "id": "CB92208FG03",
+   "code": "CB92208FG03",
+   "name": "8 Module Square Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92208FG03",
+     "mrp": 7514,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92208FS03",
+     "mrp": 7514,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92208FJ03",
+     "mrp": 7514,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92208GB00"
+  },
+  {
+   "id": "CB92208FM04",
+   "code": "CB92208FM04",
+   "name": "8 Module Square Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": "1/10",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92208FM04",
+     "mrp": 5197,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92208FB04",
+     "mrp": 5197,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92208FW04",
+     "mrp": 5197,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92208GB00"
+  },
+  {
+   "id": "CB92112FW02",
+   "code": "CB92112FW02",
+   "name": "12 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92112FW02",
+     "mrp": 5148,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92112FC02",
+     "mrp": 5148,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92112FS02",
+     "mrp": 5148,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92112FB02",
+     "mrp": 5148,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92112FG02",
+     "mrp": 5148,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92112FM02",
+     "mrp": 5148,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92112GB00"
+  },
+  {
+   "id": "CB92112FG03",
+   "code": "CB92112FG03",
+   "name": "12 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92112FG03",
+     "mrp": 11286,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92112FS03",
+     "mrp": 11286,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92112FJ03",
+     "mrp": 11286,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92112GB00"
+  },
+  {
+   "id": "CB92112FM04",
+   "code": "CB92112FM04",
+   "name": "12 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92112FM04",
+     "mrp": 7770,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92112FB04",
+     "mrp": 7770,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92112FW04",
+     "mrp": 7770,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92112GB00"
+  },
+  {
+   "id": "CB92116FW02",
+   "code": "CB92116FW02",
+   "name": "16 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": "1/4",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92116FW02",
+     "mrp": 5298,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92116FC02",
+     "mrp": 5298,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92116FS02",
+     "mrp": 5298,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92116FB02",
+     "mrp": 5298,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92116FG02",
+     "mrp": 5298,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92116FM02",
+     "mrp": 5298,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92116GB00"
+  },
+  {
+   "id": "CB92116FG03",
+   "code": "CB92116FG03",
+   "name": "16 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": "1/4",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92116FG03",
+     "mrp": 14427,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92116FS03",
+     "mrp": 14427,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92116FJ03",
+     "mrp": 14427,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92116GB00"
+  },
+  {
+   "id": "CB92116FM04",
+   "code": "CB92116FM04",
+   "name": "16 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": "1/4",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92116FM04",
+     "mrp": 8783,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92116FB04",
+     "mrp": 8783,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92116FW04",
+     "mrp": 8783,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92116GB00"
+  },
+  {
+   "id": "CB92118FW02",
+   "code": "CB92118FW02",
+   "name": "18 Module Glass Cover Plate",
+   "group": "designer-plates",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Icy White",
+     "code": "CB92118FW02",
+     "mrp": 5745,
+     "material": "Glass"
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92118FC02",
+     "mrp": 5745,
+     "material": "Glass"
+    },
+    {
+     "color": "Silky Silver",
+     "code": "CB92118FS02",
+     "mrp": 5745,
+     "material": "Glass"
+    },
+    {
+     "color": "Midnight Black",
+     "code": "CB92118FB02",
+     "mrp": 5745,
+     "material": "Glass"
+    },
+    {
+     "color": "Oceanic Green",
+     "code": "CB92118FG02",
+     "mrp": 5745,
+     "material": "Glass"
+    },
+    {
+     "color": "Matte Mirror",
+     "code": "CB92118FM02",
+     "mrp": 5745,
+     "material": "Glass"
+    }
+   ],
+   "frameCode": "CB92118GB00"
+  },
+  {
+   "id": "CB92118FG03",
+   "code": "CB92118FG03",
+   "name": "18 Module Metal Cover Plate",
+   "group": "designer-plates",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Metallic Gold",
+     "code": "CB92118FG03",
+     "mrp": 18495,
+     "material": "Metal"
+    },
+    {
+     "color": "Brush Silver",
+     "code": "CB92118FS03",
+     "mrp": 18495,
+     "material": "Metal"
+    },
+    {
+     "color": "Jet Black",
+     "code": "CB92118FJ03",
+     "mrp": 18495,
+     "material": "Metal"
+    }
+   ],
+   "frameCode": "CB92118GB00"
+  },
+  {
+   "id": "CB92118FM04",
+   "code": "CB92118FM04",
+   "name": "18 Module Wood Cover Plate",
+   "group": "designer-plates",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": "1/5",
+   "colors": [
+    {
+     "color": "Mocha Wood",
+     "code": "CB92118FM04",
+     "mrp": 9570,
+     "material": "Wood"
+    },
+    {
+     "color": "Beige Wood",
+     "code": "CB92118FB04",
+     "mrp": 9570,
+     "material": "Wood"
+    },
+    {
+     "color": "Oak Wood",
+     "code": "CB92118FW04",
+     "mrp": 9570,
+     "material": "Wood"
+    }
+   ],
+   "frameCode": "CB92118GB00"
+  },
+  {
+   "id": "CB92101FW00",
+   "code": "CB92101FW00",
+   "name": "1 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "1M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92101FW00",
+     "mrp": 307
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92101FM01",
+     "mrp": 440
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92101FB01",
+     "mrp": 440
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92101FG01",
+     "mrp": 440
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92101FT01",
+     "mrp": 440
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92101FC01",
+     "mrp": 440,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92101FS01",
+     "mrp": 440,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92102FW00",
+   "code": "CB92102FW00",
+   "name": "2 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92102FW00",
+     "mrp": 307
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92102FM01",
+     "mrp": 440
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92102FB01",
+     "mrp": 440
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92102FG01",
+     "mrp": 440
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92102FT01",
+     "mrp": 440
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92102FC01",
+     "mrp": 440,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92102FS01",
+     "mrp": 440,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92103FW00",
+   "code": "CB92103FW00",
+   "name": "3 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92103FW00",
+     "mrp": 357
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92103FM01",
+     "mrp": 512
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92103FB01",
+     "mrp": 512
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92103FG01",
+     "mrp": 512
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92103FT01",
+     "mrp": 512
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92103FC01",
+     "mrp": 512,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92103FS01",
+     "mrp": 512,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92104FW00",
+   "code": "CB92104FW00",
+   "name": "4 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92104FW00",
+     "mrp": 409
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92104FM01",
+     "mrp": 588
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92104FB01",
+     "mrp": 588
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92104FG01",
+     "mrp": 588
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92104FT01",
+     "mrp": 588
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92104FC01",
+     "mrp": 588,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92104FS01",
+     "mrp": 588,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92106FW00",
+   "code": "CB92106FW00",
+   "name": "6 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92106FW00",
+     "mrp": 636
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92106FM01",
+     "mrp": 909
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92106FB01",
+     "mrp": 909
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92106FG01",
+     "mrp": 909
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92106FT01",
+     "mrp": 909
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92106FC01",
+     "mrp": 909,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92106FS01",
+     "mrp": 909,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92108FW00",
+   "code": "CB92108FW00",
+   "name": "8 Module Horizontal Plastic Cover Plate",
+   "group": "plates",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": 4,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92108FW00",
+     "mrp": 753
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92108FM01",
+     "mrp": 1078
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92108FB01",
+     "mrp": 1078
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92108FG01",
+     "mrp": 1078
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92108FT01",
+     "mrp": 1078
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92108FC01",
+     "mrp": 1078,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92108FS01",
+     "mrp": 1078,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92208FW00",
+   "code": "CB92208FW00",
+   "name": "8 Module Square Plastic Cover Plate",
+   "group": "plates",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92208FW00",
+     "mrp": 753
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92208FM01",
+     "mrp": 1078
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92208FB01",
+     "mrp": 1078
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92208FG01",
+     "mrp": 1078
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92208FT01",
+     "mrp": 1078
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92208FC01",
+     "mrp": 1078,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92208FS01",
+     "mrp": 1078,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92112FW00",
+   "code": "CB92112FW00",
+   "name": "12 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92112FW00",
+     "mrp": 1017
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92112FM01",
+     "mrp": 1451
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92112FB01",
+     "mrp": 1451
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92112FG01",
+     "mrp": 1451
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92112FT01",
+     "mrp": 1451
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92112FC01",
+     "mrp": 1451,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92112FS01",
+     "mrp": 1451,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92116FW00",
+   "code": "CB92116FW00",
+   "name": "16 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": 4,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92116FW00",
+     "mrp": 1260
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92116FM01",
+     "mrp": 1725
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92116FB01",
+     "mrp": 1725
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92116FG01",
+     "mrp": 1725
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92116FT01",
+     "mrp": 1725
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92116FC01",
+     "mrp": 1725,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92116FS01",
+     "mrp": 1725,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92118FW00",
+   "code": "CB92118FW00",
+   "name": "18 Module Plastic Cover Plate",
+   "group": "plates",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Snow White",
+     "code": "CB92118FW00",
+     "mrp": 1424
+    },
+    {
+     "color": "Mountain Grey",
+     "code": "CB92118FM01",
+     "mrp": 1942
+    },
+    {
+     "color": "Sparkle Black",
+     "code": "CB92118FB01",
+     "mrp": 1942
+    },
+    {
+     "color": "Gold Blush",
+     "code": "CB92118FG01",
+     "mrp": 1942
+    },
+    {
+     "color": "Satin Chrome",
+     "code": "CB92118FT01",
+     "mrp": 1942
+    },
+    {
+     "color": "Champagne Gold",
+     "code": "CB92118FC01",
+     "mrp": 1942,
+     "material": "Discontinued"
+    },
+    {
+     "color": "Moonlight Silver",
+     "code": "CB92118FS01",
+     "mrp": 1942,
+     "material": "Discontinued"
+    }
+   ]
+  },
+  {
+   "id": "CB92102GB00",
+   "code": "CB92102GB00",
+   "name": "1/2 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "1M/2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92102GB00",
+     "mrp": 130
+    }
+   ]
+  },
+  {
+   "id": "CB92102GB01",
+   "code": "CB92102GB01",
+   "name": "1/2 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "1M/2M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92102GB01",
+     "mrp": 156
+    }
+   ]
+  },
+  {
+   "id": "CB92103GB00",
+   "code": "CB92103GB00",
+   "name": "3 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92103GB00",
+     "mrp": 166
+    }
+   ]
+  },
+  {
+   "id": "CB92103GB01",
+   "code": "CB92103GB01",
+   "name": "3 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "3M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92103GB01",
+     "mrp": 200
+    }
+   ]
+  },
+  {
+   "id": "CB92104GB00",
+   "code": "CB92104GB00",
+   "name": "4 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92104GB00",
+     "mrp": 197
+    }
+   ]
+  },
+  {
+   "id": "CB92104GB01",
+   "code": "CB92104GB01",
+   "name": "4 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "4M",
+   "unit": "Pcs",
+   "stdPack": 10,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92104GB01",
+     "mrp": 237
+    }
+   ]
+  },
+  {
+   "id": "CB92106GB00",
+   "code": "CB92106GB00",
+   "name": "6 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92106GB00",
+     "mrp": 306
+    }
+   ]
+  },
+  {
+   "id": "CB92106GB01",
+   "code": "CB92106GB01",
+   "name": "6 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "6M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92106GB01",
+     "mrp": 368
+    }
+   ]
+  },
+  {
+   "id": "CB92108GB00",
+   "code": "CB92108GB00",
+   "name": "8 Module Horizontal Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": 4,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92108GB00",
+     "mrp": 363
+    }
+   ]
+  },
+  {
+   "id": "CB92108GB01",
+   "code": "CB92108GB01",
+   "name": "8 Module Horizontal Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "8MH",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92108GB01",
+     "mrp": 436
+    }
+   ]
+  },
+  {
+   "id": "CB92208GB00",
+   "code": "CB92208GB00",
+   "name": "8 Module Square Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92208GB00",
+     "mrp": 363
+    }
+   ]
+  },
+  {
+   "id": "CB92208GB01",
+   "code": "CB92208GB01",
+   "name": "8 Module Square Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "8MS",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92208GB01",
+     "mrp": 436
+    }
+   ]
+  },
+  {
+   "id": "CB92112GB00",
+   "code": "CB92112GB00",
+   "name": "12 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92112GB00",
+     "mrp": 496
+    }
+   ]
+  },
+  {
+   "id": "CB92112GB01",
+   "code": "CB92112GB01",
+   "name": "12 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "12M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92112GB01",
+     "mrp": 596
+    }
+   ]
+  },
+  {
+   "id": "CB92116GB00",
+   "code": "CB92116GB00",
+   "name": "16 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": 4,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92116GB00",
+     "mrp": 642
+    }
+   ]
+  },
+  {
+   "id": "CB92116GB01",
+   "code": "CB92116GB01",
+   "name": "16 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "16M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92116GB01",
+     "mrp": 771
+    }
+   ]
+  },
+  {
+   "id": "CB92118GB00",
+   "code": "CB92118GB00",
+   "name": "18 Module Plastic Grid Frame",
+   "group": "grid-frames",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Plastic Grid",
+     "code": "CB92118GB00",
+     "mrp": 716
+    }
+   ]
+  },
+  {
+   "id": "CB92118GB01",
+   "code": "CB92118GB01",
+   "name": "18 Module Bi-Material Grid Frame",
+   "group": "grid-frames",
+   "module": "18M",
+   "unit": "Pcs",
+   "stdPack": 5,
+   "colors": [
+    {
+     "color": "Bi-Material Grid",
+     "code": "CB92118GB01",
+     "mrp": 860
+    }
+   ]
+  }
+ ]
+}

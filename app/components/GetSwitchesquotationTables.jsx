@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
 
-/* Wipro switch quotation items (Artisa, Nowa, Venia + custom items) — "Find product" modal.
+/* Switch quotation items (Wipro Artisa, Nowa, Venia, L&K Englaze + custom items) — "Find product" modal.
    Same props as the old wizard: onRowsChange(rows), onTotalChange(total).
-   Data: /public/wipro-artisa.json, /public/wipro-nowa.json, /public/wipro-venia.json   */
+   Data: /public/wipro-artisa.json, /public/wipro-nowa.json, /public/wipro-venia.json, /public/lk-englaze.json   */
 
 const MAX_RESULTS = 60;
 
@@ -49,7 +49,15 @@ const BRANDS = {
     ],
     defaultDiscount: 60,                                       // all accessories
   },
+  englaze: {
+    label: "Englaze",
+    maker: "L&K",                                              // brand shown in the table (others are Wipro)
+    url: "/lk-englaze.json?v=1",
+    rules: [],
+    defaultDiscount: 48,                                       // 48% on every Englaze item
+  },
 };
+const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
 const BRAND_KEYS = Object.keys(BRANDS);
 
 const discountFor = (brand, groupName, itemName = "") => {
@@ -315,7 +323,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
   const add = () => {
     if (!canAdd) return;
     onAdd({ brand, item, color, qty: q1 });
-    setAdded(`Added ${BRANDS[brand].label} ${item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ back grid frame)" : ""}`);
+    setAdded(`Added ${BRANDS[brand].label} ${color.code || item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ grid frame)" : ""}`);
     backToList();
   };
 
@@ -347,7 +355,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
               </button>
             </div>
           )}
-          {item && <b style={{ fontSize: 12, color: MUTED }}>Wipro {BRANDS[brand]?.label}</b>}
+          {item && <b style={{ fontSize: 12, color: MUTED }}>{makerOf(brand)} {BRANDS[brand]?.label}</b>}
           <button type="button" style={S.close} onClick={onClose} aria-label="Close">&times;</button>
         </header>
 
@@ -364,7 +372,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
           <>
             <input ref={searchRef} type="search" style={S.input} value={query} onChange={(e) => setQuery(e.target.value)}
               onFocus={(e) => (e.currentTarget.style.borderColor = GOLD)} onBlur={(e) => (e.currentTarget.style.borderColor = LINE)}
-              placeholder={brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate"}
+              placeholder={brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : brand === "englaze" ? "Search code or name… e.g. CB92601, 16AX switch, 4M glass plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate"}
               aria-label="Search product" />
 
             <div style={S.chips}>
@@ -425,7 +433,7 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
                 </button>
               ))}
             </div>
-            {item.frameCode && <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>A matching Back Grid Frame ({item.frameCode}) is added with it.</div>}
+            {item.frameCode && <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>A matching grid frame ({item.frameCode}) is added with it.</div>}
             {color && (
               <div style={{ fontSize: 12, color: MUTED, marginTop: 6, flexShrink: 0 }}>
                 MRP {rs(color.mrp)} · <b style={{ color: "#256b34" }}>{itemDisc}% off</b> → {rs(round2(color.mrp * (1 - itemDisc / 100)))} each
@@ -566,7 +574,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
     const model = BRANDS[b].label;
     const lineId = `${b}:${item.id}`;   // brand prefix keeps Artisa and Nowa lines apart
     const group = catalog.groups.find((g) => g.id === item.group)?.name || item.group;
-    const row = (c, code, price, isFrame, cat = group, discName = item.name) => ({ key: uid(), itemId: lineId, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: "Wipro", model, mrp: price, qty, discount: discountFor(b, cat, discName) });
+    const row = (c, code, price, isFrame, cat = group, discName = item.name) => ({ key: uid(), itemId: lineId, isFrame, code: code || "-", name: item.name, module: item.module, color: c, category: cat, brand: makerOf(b), model, mrp: price, qty, discount: discountFor(b, cat, discName) });
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
@@ -576,7 +584,7 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
         else {
           // the frame gets the discount of its own catalogue group (not the plate it came with)
           const frameGroup = frame ? catalog.groups.find((g) => g.id === frame.group)?.name || frame.group : group;
-          next.push(row("Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || ""));
+          next.push(row(frame?.colors[0]?.color || "Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || ""));
         }
       }
       const ei = next.findIndex((l) => l.itemId === lineId && !l.isFrame && l.color === color.color);
