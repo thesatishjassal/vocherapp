@@ -51,8 +51,16 @@
    "name": "Back Grid Frames"
   },
   {
-   "id": "designer-plates",
-   "name": "Designer Plates (Glass / Metal / Wood)"
+   "id": "designer-glass",
+   "name": "Designer Glass Plates"
+  },
+  {
+   "id": "designer-wood",
+   "name": "Designer Wood Plates"
+  },
+  {
+   "id": "designer-metal",
+   "name": "Designer Metal Plates"
   }
  ],
  "items": [
@@ -2019,10 +2027,10 @@
    ]
   },
   {
-   "id": "DESIGNER-1M",
+   "id": "DESIGNER-GLASS-1M",
    "code": "",
-   "name": "1 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "1 M Glass Plate",
+   "group": "designer-glass",
    "module": "1M",
    "unit": "Pcs",
    "caseLot": "",
@@ -2045,38 +2053,14 @@
      "material": "Glass",
      "code": "RD911GLADB",
      "mrp": 1255
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD911METAS",
-     "mrp": 2410
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD911METRB",
-     "mrp": 2410
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD911WOONT",
-     "mrp": 1800
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD911WOOCM",
-     "mrp": 1800
     }
    ]
   },
   {
-   "id": "DESIGNER-2M",
+   "id": "DESIGNER-GLASS-2M",
    "code": "",
-   "name": "2 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "2 M Glass Plate",
+   "group": "designer-glass",
    "module": "2M",
    "unit": "Pcs",
    "caseLot": "",
@@ -2099,38 +2083,14 @@
      "material": "Glass",
      "code": "RD922GLADB",
      "mrp": 1265
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD922METAS",
-     "mrp": 2465
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD922METRB",
-     "mrp": 2465
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD922WOONT",
-     "mrp": 1905
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD922WOOCM",
-     "mrp": 1905
     }
    ]
   },
   {
-   "id": "DESIGNER-3M",
+   "id": "DESIGNER-GLASS-3M",
    "code": "",
-   "name": "3 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "3 M Glass Plate",
+   "group": "designer-glass",
    "module": "3M",
    "unit": "Pcs",
    "caseLot": "",
@@ -2153,38 +2113,14 @@
      "material": "Glass",
      "code": "RD933GLADB",
      "mrp": 1330
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD933METAS",
-     "mrp": 2625
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD933METRB",
-     "mrp": 2625
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD933WOONT",
-     "mrp": 2380
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD933WOOCM",
-     "mrp": 2380
     }
    ]
   },
   {
-   "id": "DESIGNER-4M",
+   "id": "DESIGNER-GLASS-4M",
    "code": "",
-   "name": "4 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "4 M Glass Plate",
+   "group": "designer-glass",
    "module": "4M",
    "unit": "Pcs",
    "caseLot": "",
@@ -2207,42 +2143,18 @@
      "material": "Glass",
      "code": "RD944GLADB",
      "mrp": 1535
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD944METAS",
-     "mrp": 2945
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD944METRB",
-     "mrp": 2945
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD944WOONT",
-     "mrp": 2655
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD944WOOCM",
-     "mrp": 2655
     }
    ]
   },
   {
-   "id": "DESIGNER-6M",
+   "id": "DESIGNER-GLASS-6M",
    "code": "",
-   "name": "6 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "6 M Glass Plate",
+   "group": "designer-glass",
    "module": "6M",
    "unit": "Pcs",
    "caseLot": "",
-   "frameCode": "RB956BACKF",
+   "frameCode": "RB966BACKF",
    "colors": [
     {
      "color": "Aqua Green",
@@ -2261,38 +2173,14 @@
      "material": "Glass",
      "code": "RD966GLADB",
      "mrp": 1605
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD966METAS",
-     "mrp": 3575
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD966METRB",
-     "mrp": 3575
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD956WOONT",
-     "mrp": 3885
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD956WOOCM",
-     "mrp": 3885
     }
    ]
   },
   {
-   "id": "DESIGNER-8MH",
+   "id": "DESIGNER-GLASS-8MH",
    "code": "",
-   "name": "8 M Horizontal Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "8 M Horizontal Glass Plate",
+   "group": "designer-glass",
    "module": "8MH",
    "unit": "Pcs",
    "caseLot": "",
@@ -2315,38 +2203,14 @@
      "material": "Glass",
      "code": "RD968HGLADB",
      "mrp": 1680
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD968HMETAS",
-     "mrp": 3900
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD968HMETRB",
-     "mrp": 3900
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD968HWOONT",
-     "mrp": 4560
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD968HWOOCM",
-     "mrp": 4560
     }
    ]
   },
   {
-   "id": "DESIGNER-8MS",
+   "id": "DESIGNER-GLASS-8MS",
    "code": "",
-   "name": "8 M Square Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "8 M Square Glass Plate",
+   "group": "designer-glass",
    "module": "8MS",
    "unit": "Pcs",
    "caseLot": "",
@@ -2369,38 +2233,14 @@
      "material": "Glass",
      "code": "RD968SGLADB",
      "mrp": 2055
-    },
-    {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD968SMETAS",
-     "mrp": 6420
-    },
-    {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD968SMETRB",
-     "mrp": 6420
-    },
-    {
-     "color": "Natural Teak",
-     "material": "Wood",
-     "code": "RD968SWOONT",
-     "mrp": 5505
-    },
-    {
-     "color": "Cherry Mahogany",
-     "material": "Wood",
-     "code": "RD968SWOOCM",
-     "mrp": 5505
     }
    ]
   },
   {
-   "id": "DESIGNER-12M",
+   "id": "DESIGNER-GLASS-12M",
    "code": "",
-   "name": "12 M Plate With Back Grid Frame",
-   "group": "designer-plates",
+   "name": "12 M Glass Plate",
+   "group": "designer-glass",
    "module": "12M",
    "unit": "Pcs",
    "caseLot": "",
@@ -2423,19 +2263,187 @@
      "material": "Glass",
      "code": "RD9712GLADB",
      "mrp": 2665
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-1M",
+   "code": "",
+   "name": "1 M Wood Plate",
+   "group": "designer-wood",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB911BACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD911WOONT",
+     "mrp": 1800
     },
     {
-     "color": "Abstract Silver",
-     "material": "Metal",
-     "code": "RD9712METAS",
-     "mrp": 8025
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD911WOOCM",
+     "mrp": 1800
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-2M",
+   "code": "",
+   "name": "2 M Wood Plate",
+   "group": "designer-wood",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB922BACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD922WOONT",
+     "mrp": 1905
     },
     {
-     "color": "Retro Bronze",
-     "material": "Metal",
-     "code": "RD9712METRB",
-     "mrp": 8025
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD922WOOCM",
+     "mrp": 1905
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-3M",
+   "code": "",
+   "name": "3 M Wood Plate",
+   "group": "designer-wood",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB933BACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD933WOONT",
+     "mrp": 2380
     },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD933WOOCM",
+     "mrp": 2380
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-4M",
+   "code": "",
+   "name": "4 M Wood Plate",
+   "group": "designer-wood",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB944BACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD944WOONT",
+     "mrp": 2655
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD944WOOCM",
+     "mrp": 2655
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-6M",
+   "code": "",
+   "name": "6 M Wood Plate",
+   "group": "designer-wood",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB956BACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD956WOONT",
+     "mrp": 3885
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD956WOOCM",
+     "mrp": 3885
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-8MH",
+   "code": "",
+   "name": "8 M Horizontal Wood Plate",
+   "group": "designer-wood",
+   "module": "8MH",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968HBACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD968HWOONT",
+     "mrp": 4560
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD968HWOOCM",
+     "mrp": 4560
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-8MS",
+   "code": "",
+   "name": "8 M Square Wood Plate",
+   "group": "designer-wood",
+   "module": "8MS",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968SBACKF",
+   "colors": [
+    {
+     "color": "Natural Teak",
+     "material": "Wood",
+     "code": "RD968SWOONT",
+     "mrp": 5505
+    },
+    {
+     "color": "Cherry Mahogany",
+     "material": "Wood",
+     "code": "RD968SWOOCM",
+     "mrp": 5505
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-WOOD-12M",
+   "code": "",
+   "name": "12 M Wood Plate",
+   "group": "designer-wood",
+   "module": "12M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB9712BACKF",
+   "colors": [
     {
      "color": "Natural Teak",
      "material": "Wood",
@@ -2447,6 +2455,198 @@
      "material": "Wood",
      "code": "RD9712WOOCM",
      "mrp": 7460
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-1M",
+   "code": "",
+   "name": "1 M Metal Plate",
+   "group": "designer-metal",
+   "module": "1M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB911BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD911METAS",
+     "mrp": 2410
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD911METRB",
+     "mrp": 2410
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-2M",
+   "code": "",
+   "name": "2 M Metal Plate",
+   "group": "designer-metal",
+   "module": "2M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB922BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD922METAS",
+     "mrp": 2465
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD922METRB",
+     "mrp": 2465
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-3M",
+   "code": "",
+   "name": "3 M Metal Plate",
+   "group": "designer-metal",
+   "module": "3M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB933BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD933METAS",
+     "mrp": 2625
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD933METRB",
+     "mrp": 2625
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-4M",
+   "code": "",
+   "name": "4 M Metal Plate",
+   "group": "designer-metal",
+   "module": "4M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB944BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD944METAS",
+     "mrp": 2945
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD944METRB",
+     "mrp": 2945
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-6M",
+   "code": "",
+   "name": "6 M Metal Plate",
+   "group": "designer-metal",
+   "module": "6M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB966BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD966METAS",
+     "mrp": 3575
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD966METRB",
+     "mrp": 3575
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-8MH",
+   "code": "",
+   "name": "8 M Horizontal Metal Plate",
+   "group": "designer-metal",
+   "module": "8MH",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968HBACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD968HMETAS",
+     "mrp": 3900
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD968HMETRB",
+     "mrp": 3900
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-8MS",
+   "code": "",
+   "name": "8 M Square Metal Plate",
+   "group": "designer-metal",
+   "module": "8MS",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB968SBACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD968SMETAS",
+     "mrp": 6420
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD968SMETRB",
+     "mrp": 6420
+    }
+   ]
+  },
+  {
+   "id": "DESIGNER-METAL-12M",
+   "code": "",
+   "name": "12 M Metal Plate",
+   "group": "designer-metal",
+   "module": "12M",
+   "unit": "Pcs",
+   "caseLot": "",
+   "frameCode": "RB9712BACKF",
+   "colors": [
+    {
+     "color": "Abstract Silver",
+     "material": "Metal",
+     "code": "RD9712METAS",
+     "mrp": 8025
+    },
+    {
+     "color": "Retro Bronze",
+     "material": "Metal",
+     "code": "RD9712METRB",
+     "mrp": 8025
     }
    ]
   }

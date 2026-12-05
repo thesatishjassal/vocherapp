@@ -433,7 +433,16 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
                 </button>
               ))}
             </div>
-            {item.frameCode && <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>A matching grid frame ({item.frameCode}) is added with it.</div>}
+            {item.frameCode && (() => {
+              const fr = catalog.items.find((x) => x.code === item.frameCode);
+              const fd = fr ? discountFor(brand, groupName(fr.group), fr.name) : 0;
+              const fp = fr?.colors[0]?.mrp;
+              return (
+                <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>
+                  + {fr?.name || "Grid frame"} ({item.frameCode}){fp != null ? ` · ${rs(fp)} − ${fd}% = ${rs(round2(fp * (1 - fd / 100)))} each` : ""} is added with it.
+                </div>
+              );
+            })()}
             {color && (
               <div style={{ fontSize: 12, color: MUTED, marginTop: 6, flexShrink: 0 }}>
                 MRP {rs(color.mrp)} · <b style={{ color: "#256b34" }}>{itemDisc}% off</b> → {rs(round2(color.mrp * (1 - itemDisc / 100)))} each
@@ -578,13 +587,17 @@ export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange
     setLines((prev) => {
       const next = [...prev];
       if (item.frameCode) {
-        const fi = next.findIndex((l) => l.itemId === lineId && l.isFrame);
+        // one grid-frame row per frame code: a 2M glass + a 2M wood plate -> one 2M frame row, qty 2
+        const fi = next.findIndex((l) => l.isFrame && l.code === item.frameCode && l.model === model);
         const frame = catalog.items.find((x) => x.code === item.frameCode);
         if (fi >= 0) next[fi] = { ...next[fi], qty: Number(next[fi].qty) + qty };
         else {
           // the frame gets the discount of its own catalogue group (not the plate it came with)
           const frameGroup = frame ? catalog.groups.find((g) => g.id === frame.group)?.name || frame.group : group;
-          next.push(row(frame?.colors[0]?.color || "Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || ""));
+          const fr = row(frame?.colors[0]?.color || "Back Grid", item.frameCode, frame?.colors[0]?.mrp || 0, true, frameGroup, frame?.name || "");
+          if (frame) { fr.name = frame.name; fr.module = frame.module; }   // e.g. "2 Module Back Grid Frame"
+          fr.itemId = `${b}:frame:${item.frameCode}`;
+          next.push(fr);
         }
       }
       const ei = next.findIndex((l) => l.itemId === lineId && !l.isFrame && l.color === color.color);
