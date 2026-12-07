@@ -53,8 +53,11 @@ const BRANDS = {
     label: "Englaze",
     maker: "L&K",                                              // brand shown in the table (others are Wipro)
     url: "/lk-englaze.json?v=1",
-    rules: [],
-    defaultDiscount: 48,                                       // 48% on every Englaze item
+    rules: [
+      // Switch 10AX 1-way, 1M soft feel (CB92601SW10 / SM10 / SB10) — not the Mega 2M one
+      { test: (g, n) => /soft feel/i.test(g) && /^switch 10ax 1-way$/i.test(n.trim()), discount: 58.66 },
+    ],
+    defaultDiscount: 47,                                       // every other Englaze item
   },
 };
 const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
