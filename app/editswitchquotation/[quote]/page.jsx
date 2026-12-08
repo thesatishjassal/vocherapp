@@ -1,5 +1,6 @@
 "use client";
 import CustomerModal from "../../components/customerModal";
+import QuotationInfo from "../../components/QuotaionInfo";
 import SwitchQuotatTable from "../../components/EditSwitchQuotatTable";
 import GSTCalculator from "../../components/GSTCalculator";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
@@ -137,9 +138,24 @@ const EditSwitchQuotation = () => {
     setRowsData(rows);
   }, []);
 
+  // Customer picked in the modal replaces the one loaded from the quotation
   const handleClientConfirm = useCallback((selectedClient) => {
     setSelectedCustomer(selectedClient);
+    setShowModalClientDetails(false);
   }, []);
+
+  // What the page shows: newly picked customer first, otherwise the saved one
+  const activeClient = selectedCustomer || client;
+
+  // Subject / salesperson edited in the QuotationInfo modal
+  const handleQuotationConfirm = useCallback((data) => {
+    setQuotationInfo(data);
+  }, []);
+
+  // Edited value first, then what was saved on the quotation, then the logged-in user
+  const subject = quotationInfo?.Subject || quotation?.subject || "";
+  const salesperson =
+    quotationInfo?.Salesperson || quotation?.salesperson || userDetails?.name || "";
 
   const handleGSTChange = useCallback((details) => {
     setGstDetails(details);
@@ -158,13 +174,17 @@ const EditSwitchQuotation = () => {
         without_gst: Math.round(gstDetails.withoutGST) || 0,
         gst_amount: Math.round(gstDetails.gstAmount) || 0,
         amount_with_gst: Math.round(gstDetails.totalWithGST) || 0,
-        salesperson: quotation?.salesperson,
-        subject: quotation?.subject,
+        salesperson: salesperson || "System",
+        subject: subject || "Quotation for Products/Services",
         gst_exclude_percentage: 0,
         warranty_guarantee: warrantyGuarantee,
         remarks,
         status: "active",
-        client_id: selectedCustomer?.client_id || quotation?.client_id,
+        // CustomerModal returns the client with `id` (same as the Create page)
+        client_id:
+          selectedCustomer?.id ??
+          selectedCustomer?.client_id ??
+          quotation?.client_id,
         created_by: userDetails?.name || "System",
         items: rowsData.map((item, index) => {
           const quantity = Number(item.quantity) || 0;
@@ -254,19 +274,48 @@ const EditSwitchQuotation = () => {
               </div>
             </div>
             <div className="tm_invoice_head tm_mb10">
-              {client && (
-                <div
-                  className="tm_invoice_left mt-0"
-                  style={{ flex: 1, textAlign: "left" }}
-                >
-                  <p className="tm_mb2">
-                    <b className="tm_primary_color">Client Details:</b>
-                  </p>
+              <div
+                className="tm_invoice_left mt-0"
+                style={{ flex: 1, textAlign: "left" }}
+              >
+                <p className="tm_mb2 d-flex align-items-center gap-2">
+                  <b className="tm_primary_color">Client Details:</b>
+                  {activeClient && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-secondary py-0 no-print"
+                      onClick={() => setShowModalClientDetails(true)}
+                    >
+                      <i className="fa-solid fa-pen" /> Change
+                    </button>
+                  )}
+                </p>
+                {activeClient ? (
                   <p style={{ textAlign: "justify" }}>
-                    Name: <b>{client.client_name}</b> <br />
-                    City: <b>{client.city}</b>
+                    Name: <b>{activeClient.client_name}</b> <br />
+                    City: <b>{activeClient.city}</b>
+                    {selectedCustomer && (
+                      <span className="badge bg-warning text-dark ms-2 no-print">
+                        changed – publish to save
+                      </span>
+                    )}
                   </p>
-                </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-warning no-print"
+                    onClick={() => setShowModalClientDetails(true)}
+                  >
+                    <i className="fa-solid fa-user" /> Select customer
+                  </button>
+                )}
+              </div>
+              {showModalClientDetails && (
+                <CustomerModal
+                  onClose={closeModal}
+                  client={showModalClientDetails}
+                  onConfirm={handleClientConfirm}
+                />
               )}
               <div
                 className="tm_invoice_right tm_text_right"
@@ -284,9 +333,17 @@ const EditSwitchQuotation = () => {
                 GST: <b>03ADWPG0246P1Z8</b> <br />
                 Contact no: <b>94172-81252, 98150-37755</b> <br />
                 Email id: <b>panviklighting@gmail.com</b> <br />
-                Salesperson: {userDetails && <b>{userDetails.name}</b>} |
+                Salesperson: <b>{salesperson || "—"}</b> |
                 Mobile Number:{" "}
                 <b>{userDetails && userDetails.phone}</b>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-secondary py-0 ms-2 no-print"
+                  onClick={() => setInfoModal(true)}
+                  aria-label="Edit salesperson and subject"
+                >
+                  <i className="fa-solid fa-pen" /> Edit
+                </button>
                 <br />
               </div>
             </div>
@@ -300,11 +357,30 @@ const EditSwitchQuotation = () => {
             >
               <p className="tm_mb2">
                 Subject:{" "}
-                {quotation && (
-                  <b className="tm_primary_color">{quotation.subject}</b>
+                <b className="tm_primary_color">
+                  {subject || "Quotation for Products/Services"}
+                </b>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-secondary py-0 ms-2 no-print"
+                  onClick={() => setInfoModal(true)}
+                >
+                  <i className="fa-solid fa-pen" /> Edit
+                </button>
+                {quotationInfo && (
+                  <span className="badge bg-warning text-dark ms-2 no-print">
+                    changed – publish to save
+                  </span>
                 )}
               </p>
             </div>
+            {InfoModal && (
+              <QuotationInfo
+                setInfoModal={setInfoModal}
+                onConfirm={handleQuotationConfirm}
+                initialData={{ Subject: subject, Salesperson: salesperson }}
+              />
+            )}
             <div className="tm_table tm_style1 tm_mb30">
               <div className="tm_round_border">
                 <div className="tm_table_responsive">
@@ -319,13 +395,6 @@ const EditSwitchQuotation = () => {
                     onTotalAmountChange={handleTotalAmountChange}
                     qouteId={quote}
                   />
-                  {showModalClientDetails && (
-                    <CustomerModal
-                      onClose={closeModal}
-                      client={showModalClientDetails}
-                      onConfirm={handleClientConfirm}
-                    />
-                  )}
                 </div>
               </div>
               <div className="tm_invoice_footer my-2">

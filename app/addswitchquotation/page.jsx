@@ -3,7 +3,7 @@ import QuotationInfo from "../components/QuotaionInfo";
 import CustomerModal from "../components/customerModal";
 import GetSwitchQuotationTables from "../components/GetSwitchesquotationTables";
 import GSTCalculator from "../components/GSTCalculator";
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import Cookies from "js-cookie";
@@ -62,7 +62,43 @@ const QP_CSS = `
   .qp .term_box p { margin:0 0 2px !important; font-size:10.5px !important; line-height:1.35 !important; }
   .qp .modalaction_btn, .qp .tm_invoice_btns { display:none !important; }
 }
+
+/* ---------- draft banner + "saved" tag ---------- */
+.qp .qp-draft { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  margin:12px 12px 0; padding:10px 14px; border-radius:10px; background:#fbf5e9; border:1px solid #ecd9a6; color:#5c4a14; font-size:13px; }
+.qp .qp-draft button { height:28px; padding:0 12px; border:1px solid #e0c98a; border-radius:7px; background:#fff; color:#5c4a14; font-size:12px; font-weight:600; cursor:pointer; }
+.qp .qp-draft button.qp-discard { color:#b42318; }
+.qp .qp-saved { display:inline-flex; align-items:center; gap:5px; margin-right:auto; padding:0 8px; color:#1f8a4c; font-size:12px; font-weight:600; }
+@media print { .qp .qp-draft, .qp .qp-saved { display:none !important; } }
 `;
+
+/* ---------- Draft autosave ----------
+   Everything on this page (items, customer, subject/salesperson, remarks, warranty) is saved
+   in the browser as you work, so a refresh, a closed tab or a crash doesn't lose it.
+   Cleared only after a successful Submit or when you press "Discard".
+   Separate key from the normal Quotation page, so the two drafts never mix. */
+const DRAFT_KEY = "panvik_switch_quotation_draft_v1";
+const readDraft = () => {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    return d && Array.isArray(d.rows) ? d : null;
+  } catch (_) {
+    return null;
+  }
+};
+const writeDraft = (d) => {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); return true; } catch (_) { return false; }
+};
+const clearDraft = () => {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+};
+const timeAgo = (iso) => {
+  const sec = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  if (sec < 60) return "just now";
+  if (sec < 3600) return `${Math.round(sec / 60)} min ago`;
+  if (sec < 86400) return `${Math.round(sec / 3600)} h ago`;
+  return new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+};
 
 const Quotation = () => {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -98,6 +134,69 @@ const Quotation = () => {
         console.error("Invalid cookie JSON:", err);
       }
     }
+  }, []);
+
+  // ---- Draft autosave ----
+  const [draftLoaded, setDraftLoaded] = useState(false); // table renders only after this, so it starts with the draft rows
+  const [initialItems, setInitialItems] = useState([]);
+  const [restoredDraft, setRestoredDraft] = useState(null); // { count, savedAt }
+  const [savedAt, setSavedAt] = useState(null);
+  const draftReady = useRef(false);
+  const publishing = useRef(false);
+
+  // 1. On page load: bring back the last unsaved switch quotation
+  useEffect(() => {
+    const d = readDraft();
+    if (d && (d.rows.length || d.remarks || d.warrantyGuarantee || d.selectedCustomer || d.quotationInfo)) {
+      setInitialItems(d.rows);
+      setRowsData(d.rows);
+      setRemarks(d.remarks || "");
+      setWarrantyGuarantee(d.warrantyGuarantee || "");
+      setSelectedCustomer(d.selectedCustomer || null);
+      setQuotationInfo(d.quotationInfo || null);
+      setRestoredDraft({ count: d.rows.length, savedAt: d.savedAt });
+      setSavedAt(d.savedAt);
+    }
+    setDraftLoaded(true);
+    // start saving on the next tick, so the first empty render can't overwrite the draft
+    const t = setTimeout(() => { draftReady.current = true; }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  // 2. Save as you work (small delay so typing stays smooth)
+  useEffect(() => {
+    if (!draftReady.current || publishing.current) return;
+    const t = setTimeout(() => {
+      const empty = !rowsData.length && !remarks && !warrantyGuarantee && !selectedCustomer && !quotationInfo;
+      if (empty) {
+        clearDraft();
+        setSavedAt(null);
+        return;
+      }
+      const at = new Date().toISOString();
+      if (writeDraft({ rows: rowsData, remarks, warrantyGuarantee, selectedCustomer, quotationInfo, savedAt: at })) {
+        setSavedAt(at);
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [rowsData, remarks, warrantyGuarantee, selectedCustomer, quotationInfo]);
+
+  // 3. Ask before leaving the page with unsubmitted items
+  useEffect(() => {
+    const warn = (e) => {
+      if (publishing.current || !rowsData.length) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [rowsData.length]);
+
+  const discardDraft = useCallback(() => {
+    if (!confirm("Discard this draft and start a new switch quotation?")) return;
+    clearDraft();
+    publishing.current = true; // skip the leave-page prompt
+    window.location.reload();
   }, []);
   const generateItemData = useCallback(
     (item, index) => ({
@@ -261,6 +360,8 @@ const Quotation = () => {
       setQuotationSequence((prev) => prev + 1);
       setQuotationId((prev) => prev + 1);
       toast.success("Quotation saved successfully!");
+      publishing.current = true; // stop autosave + skip the leave-page prompt
+      clearDraft();
       window.location.href = "/switchquotation";
     } catch (error) {
       console.error("Error saving quotation:", error);
@@ -300,6 +401,19 @@ const Quotation = () => {
   return (
     <div className="card tm_container my-4 qp">
       <style>{QP_CSS}</style>
+      {restoredDraft && (
+        <div className="qp-draft no-print" role="status">
+          <span>
+            <i className="fa-solid fa-clock-rotate-left" /> <b>Draft restored</b> — {restoredDraft.count}{" "}
+            {restoredDraft.count === 1 ? "item" : "items"} from{" "}
+            {restoredDraft.savedAt ? timeAgo(restoredDraft.savedAt) : "your last visit"}. Nothing was lost.
+          </span>
+          <span style={{ display: "flex", gap: 6 }}>
+            <button type="button" onClick={() => setRestoredDraft(null)}>OK</button>
+            <button type="button" className="qp-discard" onClick={discardDraft}>Discard &amp; start new</button>
+          </span>
+        </div>
+      )}
       <div className="tm_invoice_wrap">
         <div className="tm_invoice tm_style1" id="tm_download_section">
           <div className="tm_invoice_in">
@@ -414,11 +528,14 @@ const Quotation = () => {
             <div className="tm_table tm_style1 tm_mb30">
               <div className="tm_round_border">
                 <div className="tm_table_responsive">
-                  <GetSwitchQuotationTables
-                    onTotalChange={setSubTotal}
-                    onRowsChange={handleRowsChange}
-                    onTotalUpdate={handleTotalAmountChange}
-                  />
+                  {draftLoaded && (
+                    <GetSwitchQuotationTables
+                      initialItems={initialItems}
+                      onTotalChange={setSubTotal}
+                      onRowsChange={handleRowsChange}
+                      onTotalUpdate={handleTotalAmountChange}
+                    />
+                  )}
                   {showModalClientDetails && (
                     <CustomerModal
                       onClose={closeModal}
@@ -533,6 +650,11 @@ const Quotation = () => {
           </div>
         </div>
         <div className="tm_invoice_btns tm_hide_print">
+          {savedAt && (
+            <span className="qp-saved" title={`Saved in this browser ${timeAgo(savedAt)}`}>
+              <i className="fa-solid fa-circle-check" /> Draft saved
+            </span>
+          )}
           <button
             type="button"
             onClick={() => window.print()}

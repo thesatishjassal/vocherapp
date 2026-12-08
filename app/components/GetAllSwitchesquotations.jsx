@@ -100,27 +100,51 @@ const CSS = `
 .sl-sum { margin-left:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
 .sl-sum b { color:var(--ink); }
 
-.sl-wrap { overflow-x:auto; border-top:1px solid var(--line); }
-.sl .sl-table { width:100%; min-width:900px; margin:0; border-collapse:collapse; }
+/* ---- compact table: 6 columns, fixed layout, no sideways scroll ---- */
+.sl-wrap { border-top:1px solid var(--line); }
+.sl .sl-table { width:100%; margin:0; border-collapse:collapse; table-layout:fixed; }
 .sl .sl-table th, .sl .sl-table td { border:0 !important; text-align:left !important; vertical-align:middle !important; }
-.sl .sl-table th { padding:10px 14px !important; background:#fafafa !important; border-bottom:1px solid var(--line) !important; color:var(--muted); font-size:11.5px !important;
-  font-weight:700; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
-.sl .sl-table td { padding:12px 14px !important; border-bottom:1px solid #f1f2f4 !important; font-size:14px !important; color:var(--text); }
+.sl .sl-table th { padding:7px 10px !important; background:#fafafa !important; border-bottom:1px solid var(--line) !important; color:var(--muted); font-size:10.5px !important;
+  font-weight:700; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+.sl .sl-table td { padding:7px 10px !important; border-bottom:1px solid #f1f2f4 !important; font-size:13px !important; line-height:1.35; color:var(--text); overflow:hidden; }
 .sl .sl-table .end { text-align:right !important; }
 .sl .sl-table tbody tr:hover { background:#fcfbf7; }
+.sl-num { color:#b0b5bc; font-size:12px; font-variant-numeric:tabular-nums; }
 .sl-no { color:var(--ink); font-weight:700; white-space:nowrap; }
-.sl-sub { max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.sl-small { display:block; margin-top:2px; color:var(--muted); font-size:12px; white-space:nowrap; }
+.sl-trunc { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sl-client { color:var(--ink); font-weight:600; }
+.sl-small { display:block; margin-top:1px; color:var(--muted); font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sl-small i { width:12px; margin-right:3px; font-size:10px; color:#b0b5bc; text-align:center; }
+.sl-dotsep { margin:0 5px; color:#ccd0d5; }
 .sl-amt { color:var(--ink); font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.sl .sl-status { height:28px !important; padding:0 26px 0 10px !important; margin:0 !important; border:0 !important; border-radius:999px !important; font-size:12px !important; font-weight:700;
+.sl .sl-status { width:auto; max-width:100%; height:24px !important; padding:0 22px 0 9px !important; margin:0 !important; border:0 !important; border-radius:999px !important; font-size:11.5px !important; font-weight:700;
   -webkit-appearance:none !important; appearance:none !important; cursor:pointer; box-shadow:none !important;
-  background-repeat:no-repeat !important; background-position:right 9px center !important; }
+  background-repeat:no-repeat !important; background-position:right 8px center !important; }
 .sl-acts { display:flex; justify-content:flex-end; gap:4px; }
-.sl .sl-ib { display:inline-grid !important; place-items:center; width:34px; height:34px; padding:0 !important; margin:0 !important; border:1px solid var(--line) !important; border-radius:9px !important;
-  background:#fff !important; color:var(--text) !important; font-size:13px; cursor:pointer; box-shadow:none !important; }
-.sl .sl-ib:hover { border-color:var(--ink) !important; background:var(--ink) !important; color:#fff !important; }
-.sl .sl-ib.danger { color:#c0392b !important; }
-.sl .sl-ib.danger:hover { border-color:#c0392b !important; background:#c0392b !important; color:#fff !important; }
+/* action icons: each has its own colour, so they're easy to tell apart */
+.sl .sl-ib { display:inline-grid !important; place-items:center; width:28px; height:28px; padding:0 !important; margin:0 !important; border:0 !important; border-radius:7px !important;
+  font-size:12px; cursor:pointer; box-shadow:none !important; transition:background .12s, color .12s; }
+.sl .sl-ib.view { background:#eef3fd !important; color:#2457c5 !important; }
+.sl .sl-ib.view:hover { background:#2457c5 !important; color:#fff !important; }
+.sl .sl-ib.edit { background:var(--gold-soft) !important; color:#a07810 !important; }
+.sl .sl-ib.edit:hover { background:var(--gold) !important; color:#fff !important; }
+.sl .sl-ib.danger { background:#fdecea !important; color:#c0392b !important; }
+.sl .sl-ib.danger:hover { background:#c0392b !important; color:#fff !important; }
+
+/* phones: each row becomes a small card */
+@media (max-width:760px) {
+  .sl .sl-table thead { display:none; }
+  .sl .sl-table, .sl .sl-table tbody { display:block; }
+  .sl .sl-table tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; padding:10px 14px; border-bottom:1px solid #f1f2f4; }
+  .sl .sl-table td { display:block; padding:0 !important; border:0 !important; }
+  .sl .sl-table td.c-num { display:none; }
+  .sl .sl-table td.c-qt { grid-column:1; grid-row:1; }
+  .sl .sl-table td.c-total { grid-column:2; grid-row:1; }
+  .sl .sl-table td.c-client { grid-column:1 / -1; grid-row:2; }
+  .sl .sl-table td.c-status { grid-column:1; grid-row:3; }
+  .sl .sl-table td.c-acts { grid-column:2; grid-row:3; }
+  .sl .sl-ib { width:32px; height:32px; }
+}
 
 .sl-empty { padding:48px 18px; text-align:center; }
 .sl-empty i.big { display:block; margin-bottom:10px; font-size:28px; color:#d6d9df; }
@@ -343,15 +367,20 @@ const GetAllSwitchesquotations = () => {
       {/* ---------- table ---------- */}
       <div className="sl-wrap">
         <table className="sl-table">
+          {/* fixed widths keep the table inside the card — the client column takes the rest */}
+          <colgroup>
+            <col style={{ width: 40 }} />
+            <col style={{ width: 150 }} />
+            <col />
+            <col style={{ width: 120 }} />
+            <col style={{ width: 100 }} />
+            <col style={{ width: 108 }} />
+          </colgroup>
           <thead>
             <tr>
               <th>#</th>
               <th>Quotation</th>
-              <th>Client</th>
-              <th>Subject</th>
-              <th className="d-none d-lg-table-cell">Salesperson</th>
-              <th className="end d-none d-lg-table-cell">Without GST</th>
-              <th className="end d-none d-lg-table-cell">GST</th>
+              <th>Client &amp; subject</th>
               <th className="end">Total</th>
               <th>Status</th>
               <th className="end">Actions</th>
@@ -361,7 +390,7 @@ const GetAllSwitchesquotations = () => {
             {loading &&
               [0, 1, 2, 3, 4].map((i) => (
                 <tr key={`sk${i}`}>
-                  {Array.from({ length: 10 }).map((_, j) => <td key={j}><div className="sl-skel" style={{ width: j === 3 ? "80%" : "60%" }} /></td>)}
+                  {Array.from({ length: 6 }).map((_, j) => <td key={j}><div className="sl-skel" style={{ width: j === 2 ? "80%" : "60%" }} /></td>)}
                 </tr>
               ))}
             {!loading &&
@@ -370,32 +399,41 @@ const GetAllSwitchesquotations = () => {
                 const st = statusInfo(qt.status);
                 return (
                   <tr key={qt.quotation_id}>
-                    <td style={{ color: "var(--muted)" }}>{(safePage - 1) * PER_PAGE + i + 1}</td>
-                    <td>
+                    <td className="c-num"><span className="sl-num">{(safePage - 1) * PER_PAGE + i + 1}</span></td>
+
+                    <td className="c-qt">
                       <span className="sl-no">{formatQuotationNo(qt.quotation_no)}</span>
-                      <span className="sl-small">{dt.d}{dt.t ? ` · ${dt.t}` : ""}</span>
+                      <span className="sl-small"><i className="fa-regular fa-calendar" />{dt.d}{dt.t ? ` · ${dt.t}` : ""}</span>
                     </td>
-                    <td>
-                      {qt.client_name || <span style={{ color: "var(--muted)" }}>N/A</span>}
-                      {qt.created_by && <span className="sl-small">by {qt.created_by}</span>}
+
+                    <td className="c-client">
+                      <span className="sl-trunc sl-client" title={qt.client_name || ""}>
+                        {qt.client_name || <span style={{ color: "var(--muted)", fontWeight: 400 }}>No client</span>}
+                      </span>
+                      <span className="sl-small" title={[qt.subject, qt.salesperson && `Salesperson: ${qt.salesperson}`, qt.created_by && `Created by: ${qt.created_by}`].filter(Boolean).join("\n")}>
+                        <i className="fa-regular fa-file-lines" />{qt.subject || "—"}
+                        {qt.salesperson && (<><span className="sl-dotsep">•</span><i className="fa-regular fa-user" />{qt.salesperson}</>)}
+                      </span>
                     </td>
-                    <td><div className="sl-sub" title={qt.subject || ""}>{qt.subject || "—"}</div></td>
-                    <td className="d-none d-lg-table-cell">{qt.salesperson || "—"}</td>
-                    <td className="end d-none d-lg-table-cell">{inr(qt.without_gst)}</td>
-                    <td className="end d-none d-lg-table-cell">{inr(qt.gst_amount)}</td>
-                    <td className="end"><span className="sl-amt">{inr(qt.amount_with_gst)}</span></td>
-                    <td>
+
+                    <td className="c-total end">
+                      <span className="sl-amt">{inr(qt.amount_with_gst)}</span>
+                      <span className="sl-small" title={`Without GST ${inr(qt.without_gst)} + GST ${inr(qt.gst_amount)}`}>excl. {inr(qt.without_gst)}</span>
+                    </td>
+
+                    <td className="c-status">
                       <select className="sl-status" value={st.key} aria-label="Status"
                         onChange={(e) => handleStatusChange(qt.quotation_id, e.target.value)}
                         style={{ background: st.bg, color: st.color, backgroundImage: arrow(st.color) }}>
                         {STATUSES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
                       </select>
                     </td>
-                    <td className="end">
+
+                    <td className="c-acts end">
                       <div className="sl-acts">
-                        <Link href={`/viewswitchquotation/${qt.quotation_id}`} className="sl-ib" title="View"><i className="fa-solid fa-eye" /></Link>
-                        <Link href={`/editswitchquotation/${qt.quotation_id}`} className="sl-ib" title="Edit"><i className="fa-solid fa-pen" /></Link>
-                        <button type="button" className="sl-ib danger" title="Delete" onClick={() => setConfirmId(qt.quotation_id)}><i className="fa-solid fa-trash" /></button>
+                        <Link href={`/viewswitchquotation/${qt.quotation_id}`} className="sl-ib view" title="View" aria-label="View"><i className="fa-solid fa-eye" /></Link>
+                        <Link href={`/editswitchquotation/${qt.quotation_id}`} className="sl-ib edit" title="Edit" aria-label="Edit"><i className="fa-solid fa-pen" /></Link>
+                        <button type="button" className="sl-ib danger" title="Delete" aria-label="Delete" onClick={() => setConfirmId(qt.quotation_id)}><i className="fa-solid fa-trash" /></button>
                       </div>
                     </td>
                   </tr>

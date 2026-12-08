@@ -2,18 +2,34 @@
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 
-const QuotationInfo = ({ setInfoModal, onConfirm }) => {
+// initialData (optional): { Subject, Salesperson } — used by the Edit pages to
+// pre-fill the saved values. The Create page doesn't pass it, so nothing changes there.
+const QuotationInfo = ({ setInfoModal, onConfirm, initialData = null }) => {
   const [mode, setMode] = useState("default"); // "default" | "custom"
-  const [formData, setFormData] = useState({ Subject: "", Salesperson: "" });
+  const [formData, setFormData] = useState({
+    Subject: initialData?.Subject || "",
+    Salesperson: initialData?.Salesperson || "",
+  });
   const [userDetails, setUserDetails] = useState(null);
 
   useEffect(() => {
-    const userDetailsCookie = Cookies.get("user_details");
-    if (userDetailsCookie) {
-      const parsed = JSON.parse(userDetailsCookie);
-      setUserDetails(parsed);
-      setFormData((prev) => ({ ...prev, Salesperson: parsed.name }));
+    let parsed = null;
+    try {
+      const userDetailsCookie = Cookies.get("user_details");
+      if (userDetailsCookie) parsed = JSON.parse(userDetailsCookie);
+    } catch (_) {}
+    setUserDetails(parsed);
+
+    const accountName = parsed?.name || "";
+    const saved = initialData?.Salesperson?.trim();
+    // A saved salesperson that isn't the logged-in user opens in "custom" mode
+    if (saved && saved !== accountName) {
+      setMode("custom");
+      setFormData((prev) => ({ ...prev, Salesperson: saved }));
+    } else {
+      setFormData((prev) => ({ ...prev, Salesperson: accountName }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const defaultName = userDetails?.name ?? "";
