@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AddProductForm from "../components/AddProductForm";
 import CategoryTable from "../components/CategoryTable";
 import SubcategoryTable from "../components/SubcategoryTable";
@@ -18,18 +18,6 @@ const Products = () => {
     setTableKey((k) => k + 1); // ProductsTable re-mounts and fetches again
   };
 
-  // Esc closes the popup; page behind does not scroll while it is open
-  useEffect(() => {
-    if (!showModal) return;
-    const onKey = (e) => e.key === "Escape" && closeModal();
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [showModal]);
 
   return (
     <>
@@ -90,36 +78,13 @@ const Products = () => {
         </div>
       </div>
 
-      {/* Add Product popup */}
-      {showModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Add product"
-          onMouseDown={(e) => e.target === e.currentTarget && closeModal()}
-          style={{
-            position: "fixed", inset: 0, zIndex: 1060, display: "flex", alignItems: "flex-start",
-            justifyContent: "center", padding: "40px 12px", background: "rgba(0,0,0,.45)", overflowY: "auto",
-          }}
-        >
-          <div style={{ width: "100%", maxWidth: 820, background: "#fff", borderRadius: 12, boxShadow: "0 10px 30px rgba(0,0,0,.18)" }}>
-            <div className="d-flex justify-content-between align-items-center" style={{ padding: "14px 18px", borderBottom: "1px solid #eee" }}>
-              <h5 className="m-0 fw-bold">Add Product</h5>
-              <button type="button" onClick={closeModal} aria-label="Close"
-                style={{ border: 0, background: "transparent", fontSize: 24, lineHeight: 1, color: "#8a8a8a", cursor: "pointer" }}>
-                &times;
-              </button>
-            </div>
-            <div style={{ padding: 18 }}>
-              <AddProductForm
-                onClose={closeModal}
-                setShowModal={setShowModal}
-                onSuccess={onProductSaved}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Add Product popup (AddProductForm has its own modal) */}
+      <AddProductForm
+        showModal={showModal}
+        setShowModal={setShowModal}
+        onClose={closeModal}
+        onSuccess={onProductSaved}
+      />
     </>
   );
 };
