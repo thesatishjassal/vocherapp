@@ -98,6 +98,9 @@ const EditSwitchQuotation = () => {
             amount: item.amount ?? "",
             image: item.image || null,
             color: item.color || "",
+            category: item.category || "",
+            description: item.description || "",
+            remarks: item.remarks || "",
           }));
 
           setRowsData(mappedItems);
@@ -190,11 +193,14 @@ const EditSwitchQuotation = () => {
           const quantity = Number(item.quantity) || 0;
           const mrp = Number(item.mrp) || 0;
           const discount = Number(item.discount_percent) || 0;
-          const net_price = mrp * (1 - discount / 100);
+          // items without an MRP (custom / manual) keep the net price that was entered
+          const net_price =
+            mrp > 0 ? mrp * (1 - discount / 100) : Number(item.net_price) || 0;
           const amount = quantity * net_price;
+          const r2 = (n) => Math.round(n * 100) / 100;
 
           return {
-            sr_no: item.sr_no || index + 1,
+            sr_no: index + 1,
             itemcode: item.itemcode,
             item_name: item.item_name,
             brand: item.brand || "N/A",
@@ -202,10 +208,13 @@ const EditSwitchQuotation = () => {
             mrp,
             discount_percent: discount,
             unit: item.unit || "pcs",
-            net_price: Math.round(net_price),
-            amount: Math.round(amount),
+            net_price: r2(net_price),
+            amount: r2(amount),
             image: item.image || "",
             color: item.color || "",
+            category: item.category || null,
+            description: item.description || item.item_name || "N/A",
+            remarks: item.remarks || "N/A",
           };
         }),
       };

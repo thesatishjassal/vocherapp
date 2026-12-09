@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import PropTypes from "prop-types";
+import { FindSwitchModal, BRAND_KEYS, useSwitchCatalogs, pickToLines } from "./GetSwitchesquotationTables";
 
 /* ---------- Theme (same tokens as AddProductModal) ---------- */
 
@@ -63,6 +64,27 @@ const S = {
     width: 28, height: 28, border: 0, background: "transparent",
     color: MUTED, fontSize: 22, cursor: "pointer", lineHeight: 1,
   },
+  search: {
+    display: "flex", alignItems: "center", height: 34, marginBottom: 10,
+    padding: "0 4px 0 10px", border: `1px solid ${LINE}`, borderRadius: 7, cursor: "pointer",
+    transition: "border-color .15s",
+  },
+  searchIcon: { flex: "0 0 auto", marginRight: 6, color: MUTED },
+  searchInput: {
+    flex: 1, minWidth: 0, border: 0, outline: 0, background: "transparent",
+    fontSize: 13, cursor: "pointer",
+  },
+  browse: {
+    padding: "0 8px", height: 26, border: 0, background: "transparent",
+    color: GOLD_DARK, fontSize: 12, fontWeight: 700, cursor: "pointer",
+  },
+  picked: {
+    display: "flex", alignItems: "center", gap: 8, marginBottom: 10,
+    padding: "6px 8px", background: "#f8f8f8", borderRadius: 7,
+  },
+  pickedImg: { width: 34, height: 34, flex: "0 0 34px", objectFit: "contain", borderRadius: 5, background: "#fff" },
+  pickedName: { fontSize: 12.5, fontWeight: 700, overflowWrap: "anywhere" },
+  pickedMeta: { marginTop: 1, color: MUTED, fontSize: 11 },
   section: { margin: "2px 0 6px", color: MUTED, fontSize: 10, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" },
   grid2: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 10 },
   grid3: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 10 },
@@ -199,9 +221,12 @@ StepperField.displayName = "StepperField";
 
 const AddSwitchQuotProductModal = ({
   showAddModal, setShowAddModal, newRow, setNewRow, handleFieldChange,
-  inputRefs, editRowIndex, handleAddRow,
+  inputRefs, editRowIndex, handleAddRow, onExtraLine,
 }) => {
   const [errors, setErrors] = useState({});
+  const [showFind, setShowFind] = useState(false);
+  const [findBrand, setFindBrand] = useState(BRAND_KEYS[0]);
+  const { catalogs, errors: catalogErrors, anyLoaded } = useSwitchCatalogs();
 
   // Parent refs where provided, local refs for the rest (category, color, remarks…)
   const localRefs = useRef({});
@@ -221,19 +246,59 @@ const AddSwitchQuotProductModal = ({
 
   const handleClose = useCallback(() => {
     setShowAddModal(false);
+    setShowFind(false);
     setErrors({});
     setNewRow(EMPTY_ROW);
   }, [setShowAddModal, setNewRow]);
 
-  // On open: clear old errors and focus the first field. Esc closes.
+  // On open: clear old errors and focus the first field.
   useEffect(() => {
     if (!showAddModal) return undefined;
     setErrors({});
+    setShowFind(false);
     const t = setTimeout(() => focusField("itemcode"), 50);
+    return () => clearTimeout(t);
+  }, [showAddModal, focusField]);
+
+  // Esc closes this modal — but only when the product finder isn't open on top of it
+  useEffect(() => {
+    if (!showAddModal || showFind) return undefined;
     const onEsc = (e) => e.key === "Escape" && handleClose();
     window.addEventListener("keydown", onEsc);
-    return () => { clearTimeout(t); window.removeEventListener("keydown", onEsc); };
-  }, [showAddModal, focusField, handleClose]);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, [showAddModal, showFind, handleClose]);
+
+  /* ----- Product finder ----- */
+
+  const openFind = useCallback(() => anyLoaded && setShowFind(true), [anyLoaded]);
+
+  // Pick from the switch catalogue (same picker as the Add Switch Quotation page)
+  // -> fills this form. Brand rule discount is applied; qty typed here is kept.
+  const onProductSelect = useCallback((pick) => {
+    if (!pick) return;
+    const { main, frame } = pickToLines(catalogs, pick);
+    const mrp = toNum(main.mrp);
+    setNewRow((p) => ({
+      ...p,
+      itemcode: main.code,
+      item_name: main.name,
+      description: main.module ? `${main.name} (${main.module})` : main.name,
+      brand: main.model ? `${main.brand} (${main.model})` : main.brand,   // "Wipro (Nowa)"
+      category: main.category,
+      color: main.color,
+      unit: String(main.unit || "pcs").toLowerCase(),
+      image: null,
+      mrp: mrp > 0 ? String(mrp) : "",
+      discount_percent: mrp > 0 ? String(main.discount || 0) : "",
+      net_price: mrp > 0 ? calcNetPrice(mrp, main.discount) : p.net_price,
+      quantity: toNum(p.quantity) > 0 ? p.quantity : String(main.qty || 1),
+    }));
+    // designer plates come with a grid frame -> add it as its own row in the table
+    if (frame) onExtraLine?.(frame);
+    setErrors((e) => ({ ...e, itemcode: undefined, item_name: undefined, net_price: undefined }));
+    setShowFind(false);
+    setTimeout(() => focusField("quantity"), 100);
+  }, [catalogs, setNewRow, focusField, onExtraLine]);
 
   /* ----- Field handlers (functional updates, so linked fields never use stale values) ----- */
 
@@ -341,7 +406,36 @@ const AddSwitchQuotProductModal = ({
           <button type="button" style={S.close} onClick={handleClose} aria-label="Close">&times;</button>
         </header>
 
-        {/* Item */}
+        {/* Product search -> opens the switch catalogue picker */}
+        <div style={S.search} onClick={openFind} role="search"
+          onMouseOver={(e) => (e.currentTarget.style.borderColor = GOLD)}
+          onMouseOut={(e) => (e.currentTarget.style.borderColor = LINE)}>
+          <svg style={S.searchIcon} viewBox="0 0 24 24" width="14" height="14" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <input style={S.searchInput} type="text" readOnly value="" tabIndex={-1}
+            placeholder={!anyLoaded ? "Loading products…" : newRow.itemcode ? "Change item…" : "Search Artisa, Nowa, Venia, Englaze…"}
+            aria-label="Search item" />
+          <button type="button" style={{ ...S.browse, opacity: anyLoaded ? 1 : 0.5 }} disabled={!anyLoaded}
+            onClick={(e) => { e.stopPropagation(); openFind(); }}>Browse</button>
+        </div>
+
+        {newRow.itemcode && newRow.item_name && (
+          <section style={S.picked} aria-label="Selected item">
+            {newRow.image && <img src={newRow.image} alt="" style={S.pickedImg} />}
+            <div style={{ minWidth: 0 }}>
+              <div style={S.pickedName}>{newRow.item_name}</div>
+              <div style={S.pickedMeta}>
+                {[newRow.itemcode, newRow.brand, newRow.color,
+                  toNum(newRow.mrp) > 0 && `MRP ${formatINR(toNum(newRow.mrp))}`]
+                  .filter(Boolean).join(" · ")}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Item (auto-filled from search, still editable by hand) */}
         <div style={S.section}>Item</div>
         <div style={S.gridCode}>
           <TextField id="itemcode" label="Item code" required autoComplete="off" onChange={onText} {...f("itemcode")} />
@@ -389,6 +483,11 @@ const AddSwitchQuotProductModal = ({
         </div>
         <div style={S.hint}>Enter → next field · Ctrl + Enter → save · Esc → close</div>
       </div>
+
+      {showFind && anyLoaded && (
+        <FindSwitchModal catalogs={catalogs} errors={catalogErrors} brand={findBrand} setBrand={setFindBrand}
+          onAdd={onProductSelect} onClose={() => setShowFind(false)} />
+      )}
     </div>
   );
 };
@@ -415,6 +514,7 @@ AddSwitchQuotProductModal.propTypes = {
   setNewRow: PropTypes.func.isRequired,
   handleFieldChange: PropTypes.func.isRequired,
   handleKeyDown: PropTypes.func, // kept for compatibility; Enter navigation is handled inside now
+  onExtraLine: PropTypes.func,   // receives the grid-frame line when a designer plate is picked
   inputRefs: PropTypes.objectOf(PropTypes.shape({ current: PropTypes.any })).isRequired,
   editRowIndex: PropTypes.number,
   handleAddRow: PropTypes.func.isRequired,

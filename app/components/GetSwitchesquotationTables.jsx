@@ -19,7 +19,7 @@ const isPlain6A1Way = (groupName, itemName) =>
    Rules are checked in order; the first match wins.
    match:    tested against the catalogue group name (alsoName: true -> also the product name)
    test:     a custom check (groupName, itemName) => true/false                               */
-const BRANDS = {
+export const BRANDS = {
   artisa: {
     label: "Artisa",
     url: "/wipro-artisa.json?v=1",
@@ -60,10 +60,10 @@ const BRANDS = {
     defaultDiscount: 47,                                       // every other Englaze item
   },
 };
-const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
-const BRAND_KEYS = Object.keys(BRANDS);
+export const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
+export const BRAND_KEYS = Object.keys(BRANDS);
 
-const discountFor = (brand, groupName, itemName = "") => {
+export const discountFor = (brand, groupName, itemName = "") => {
   const cfg = BRANDS[brand];
   if (!cfg) return 0;
   const g = String(groupName || ""), n = String(itemName || "");
@@ -73,7 +73,7 @@ const discountFor = (brand, groupName, itemName = "") => {
   return rule ? rule.discount : cfg.defaultDiscount;
 };
 
-const HEX = {
+export const HEX = {
   White: "#F7F7F4", "Silver Grey": "#A9ABAE", "Galaxy Black": "#2B2B2F", "Champagne Gold": "#D6BD8A",
   "Back Grid": "#5A5A5A", "Aqua Green": "#7CC6B6", "Frozen Matt": "#DCE4E8", "Dapper Black": "#151515",
   "Abstract Silver": "#C3C5C8", "Retro Bronze": "#8A5A34", "Natural Teak": "#B57B45", "Cherry Mahogany": "#6B2A1E",
@@ -81,7 +81,7 @@ const HEX = {
 };
 
 const cache = {};                       // one loaded catalogue per brand
-const loadCatalog = (brand) =>
+export const loadCatalog = (brand) =>
   cache[brand] ||
   (cache[brand] = fetch(BRANDS[brand].url)
     .then((r) => {
@@ -273,7 +273,7 @@ function CustomPane({ prefill, onAdd, onAdded }) {
 }
 
 /* ---------- Find product modal ---------- */
-function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) {
+export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) {
   const isCustom = brand === "custom";
   const catalog = catalogs[brand] || { items: [], groups: [], colors: {} };
   const loading = !catalogs[brand] && !errors[brand];
@@ -465,6 +465,60 @@ function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onClose }) 
       </div>
     </div>
   );
+}
+
+/* ---------- shared with the Edit Switch Quotation page ---------- */
+
+/** Loads every brand's catalogue once (cached, so calling it in several places is free). */
+export function useSwitchCatalogs() {
+  const [catalogs, setCatalogs] = useState({});
+  const [errors, setErrors] = useState({});
+  useEffect(() => {
+    let alive = true;
+    BRAND_KEYS.forEach((b) =>
+      loadCatalog(b)
+        .then((c) => alive && setCatalogs((p) => ({ ...p, [b]: c })))
+        .catch((e) => alive && setErrors((p) => ({ ...p, [b]: e.message })))
+    );
+    return () => { alive = false; };
+  }, []);
+  return {
+    catalogs,
+    errors,
+    anyLoaded: Object.keys(catalogs).length > 0,
+    allFailed: BRAND_KEYS.every((b) => errors[b]),
+  };
+}
+
+/** What FindSwitchModal's onAdd gives -> { main, frame } plain lines (frame only for designer plates). */
+export function pickToLines(catalogs, { custom, name, mrp, unit, brand: b, item, color, qty }) {
+  if (custom) {
+    return {
+      main: { code: "-", name, module: "", color: "-", category: "Custom", brand: b || "-", model: "",
+        unit: unit || "Pcs", mrp: Number(mrp) || 0, discount: 0, qty },
+      frame: null,
+    };
+  }
+  const catalog = catalogs[b];
+  const groupOf = (it) => catalog.groups.find((g) => g.id === it.group)?.name || it.group;
+  const group = groupOf(item);
+  const model = BRANDS[b].label;
+  const maker = makerOf(b);
+  const main = {
+    code: color.code || item.code || "-", name: item.name, module: item.module || "", color: color.color,
+    category: group, brand: maker, model, unit: "Pcs", mrp: color.mrp, discount: discountFor(b, group, item.name), qty,
+  };
+  let frame = null;
+  if (item.frameCode) {
+    const fr = catalog.items.find((x) => x.code === item.frameCode);
+    const fg = fr ? groupOf(fr) : group;
+    frame = {
+      code: item.frameCode, name: fr?.name || "Grid frame", module: fr?.module || item.module || "",
+      color: fr?.colors[0]?.color || "Back Grid", category: fg, brand: maker, model, unit: "Pcs",
+      mrp: fr?.colors[0]?.mrp || 0, discount: discountFor(b, fg, fr?.name || ""), qty, isFrame: true,
+    };
+  }
+  return { main, frame };
 }
 
 /* ---------- items table (what the Quotation page saves) ---------- */
