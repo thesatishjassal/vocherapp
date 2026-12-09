@@ -1,316 +1,331 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import ShowHideFilter from "../components/ShowHideFilter";
-import AddSwitchQuotProductModal from "../components/AddSwitchQuotProductModal";
+import ShowHideFilter from "./ShowHideFilter";
+import AddSwitchQuotProductModal from "./AddSwitchQuotProductModal";
+import {
+  FindSwitchModal, BRAND_KEYS, HEX, useSwitchCatalogs, pickToLines,
+} from "./GetSwitchesquotationTables";
 
-const SwitchQuotatTable = React.memo(
-  ({ items = [], onTotalAmountChange, onRowsChange, qouteId }) => {
-    // ================= STATE =================
-    const [rows, setRows] = useState(items);
-    const [isLoading, setIsLoading] = useState(!items.length && qouteId);
-    const [showAddModal, setShowAddModal] = useState(false);
-    const [editRowIndex, setEditRowIndex] = useState(null);
+/* Edit Switch Quotation — items table.
+   "Find product" = the same catalogue picker as the Add Switch Quotation page
+   (Artisa / Nowa / Venia / Englaze + Custom, colour, auto discount, grid frames).
+   ✏️ opens the item modal for one row; Qty and Disc % can also be changed right in the table. */
 
-    const emptyRow = {
-      brand: "",
-      category: "",
-      color: "",
-      description: "",
-      discount_percent: "",
-      id: null,
-      image: null,
-      item_name: "",
-      itemcode: "",
-      mrp: "",
-      net_price: "",
-      quantity: "",
-      remarks: "",
-      sr_no: "",
-      unit: "",
-      amount: "",
-    };
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.panvic.in";
 
-    const [newRow, setNewRow] = useState(emptyRow);
-   
-    const [totalAmount, setTotalAmount] = useState(0);
+const EMPTY_ROW = {
+  brand: "", category: "", color: "", description: "", discount_percent: "",
+  id: null, image: null, item_name: "", itemcode: "", mrp: "", net_price: "",
+  quantity: "", remarks: "", sr_no: "", unit: "", amount: "",
+};
 
-    const [columns, setColumns] = useState({
-      ItemCode: true,
-      Brand: true,
-      MRP: true,
-      Qty: true,
-      NetPrice: true,
-      Amount: true,
-    });
+/* ---------- helpers ---------- */
+const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const inr = (n) => (Number(n) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let seq = 0;
+const uid = () => `new-${Date.now()}-${seq++}`;
 
-    // ================= MAP API DATA =================
-const mapItemToRow = useCallback((item) => {
-  console.log("RAW ITEM:", item); // 🔥 DEBUG
+/** Net price follows MRP − discount; items without an MRP keep the net price that was typed. */
+const withTotals = (r) => {
+  const mrp = Number(r.mrp) || 0;
+  const disc = Math.min(Math.max(Number(r.discount_percent) || 0, 0), 100);
+  const net = mrp > 0 ? r2(mrp * (1 - disc / 100)) : r2(r.net_price);
+  return { ...r, net_price: net, amount: r2(net * (Number(r.quantity) || 0)) };
+};
+const renumber = (list) => list.map((r, i) => (r.sr_no === i + 1 ? r : { ...r, sr_no: i + 1 }));
 
-  return {
-    id: item.id,
-    sr_no: item.sr_no ?? "",
-    brand: item.brand ?? "",
-    category: item.category ?? "",
-    color: item.color ?? "",
-    description: item.description ?? "",
+/** A plain line from the picker -> a row in this table's (DB) shape */
+const lineToRow = (l) => withTotals({
+  id: uid(),
+  itemcode: l.code,
+  item_name: l.name,
+  description: l.module ? `${l.name} (${l.module})` : l.name,
+  brand: l.model && l.model !== l.brand ? `${l.brand} (${l.model})` : l.brand,     // e.g. "Wipro (Nowa)" — same as the Add page
+  category: l.category,
+  color: l.color,
+  unit: String(l.unit || "pcs").toLowerCase(),
+  mrp: Number(l.mrp) || 0,
+  discount_percent: Number(l.discount) || 0,
+  quantity: Number(l.qty) || 1,
+  image: null,
+  remarks: "N/A",
+});
 
-    // 🔥 FIX: check both keys
-    item_name: item.item_name || item.itemName || "",
-    itemcode: item.itemcode || item.item_code || "",
+/* same item + colour (+ price for custom items) -> add to its qty instead of a new row */
+const sameItem = (r, l) =>
+  String(r.itemcode) === String(l.code) &&
+  String(r.item_name).toLowerCase() === String(l.name).toLowerCase() &&
+  String(r.color || "-") === String(l.color || "-") &&
+  String(r.unit || "pcs").toLowerCase() === String(l.unit || "pcs").toLowerCase() &&
+  (l.category !== "Custom" || Number(r.mrp) === Number(l.mrp));
 
-    // 🔥 FIX: don't force 0
-    quantity:
-      item.quantity !== undefined && item.quantity !== null
-        ? Number(item.quantity)
-        : "",
+const mergeLines = (prev, lines) => {
+  const next = [...prev];
+  lines.filter(Boolean).forEach((l) => {
+    const i = next.findIndex((r) => sameItem(r, l));
+    if (i >= 0) next[i] = withTotals({ ...next[i], quantity: (Number(next[i].quantity) || 0) + (Number(l.qty) || 1) });
+    else next.push(lineToRow(l));
+  });
+  return renumber(next);
+};
 
-    mrp:
-      item.mrp !== undefined && item.mrp !== null
-        ? Number(item.mrp)
-        : "",
+/* ---------- styles (same look as the Add Switch Quotation table) ---------- */
+const CSS = `
+.esq-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; font-family:Arial, Helvetica, sans-serif; font-size:13px; }
+.esq-bar .esq-sp { flex:1; }
+.esq-btn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1px solid #d9d9d9; border-radius:8px; background:#fff; color:#333; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
+.esq-btn:hover { border-color:#d3a01d; }
+.esq-dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.25); display:inline-block; vertical-align:-1px; margin-right:5px; }
+.esq-cell { width:64px; height:30px; padding:0 6px; text-align:right; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; }
+.esq-cell:focus { outline:none; border-color:#d3a01d; }
+.esq-act { border:0; background:transparent; color:#aaa; font-size:14px; cursor:pointer; padding:2px 5px; }
+.esq-act:hover { color:#b98912; }
+.esq-act.del:hover { color:#c0392b; }
+.esq-print { display:none; }
+.esq-table td { white-space:normal; vertical-align:middle; }
+.esq-table td.esq-name { min-width:170px; }
+.esq-table .esq-sub { color:#8a8a8a; font-size:11px; }
+@media screen and (max-width:1024px) {
+  .esq-table.table td, .esq-table.table th { padding:6px 6px !important; font-size:12.5px !important; }
+  .esq-table .esq-cell { width:50px; height:28px; padding:0 4px; }
+  .esq-table td.esq-name { min-width:150px; }
+}
+@media print {
+  .esq-cell, .esq-act, .esq-bar, .esq-table .no-print { display:none !important; }
+  .esq-print { display:inline !important; }
+}
+`;
 
-    net_price:
-      item.net_price !== undefined && item.net_price !== null
-        ? Number(item.net_price)
-        : "",
+const SwitchQuotatTable = React.memo(({ items = [], onTotalAmountChange, onRowsChange, qouteId }) => {
+  const [rows, setRows] = useState(() => renumber(items));
+  const [isLoading, setIsLoading] = useState(!items.length && !!qouteId);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [editRowIndex, setEditRowIndex] = useState(null);
+  const [newRow, setNewRow] = useState(EMPTY_ROW);
+  const [columns, setColumns] = useState({
+    ItemCode: true, Brand: true, MRP: true, Qty: true, NetPrice: true, Amount: true,
+  });
 
-    amount:
-      item.amount !== undefined && item.amount !== null
-        ? Number(item.amount)
-        : "",
+  /* ---------- catalogue picker (same as Add page) ---------- */
+  const { catalogs, errors, anyLoaded, allFailed } = useSwitchCatalogs();
+  const [showFind, setShowFind] = useState(false);
+  const [brand, setBrand] = useState(BRAND_KEYS[0]);
 
-    discount_percent: item.discount_percent ?? "",
-    unit: item.unit ?? "pcs",
-    remarks: item.remarks ?? "",
-    image: item.image ?? null,
-  };
-}, []);
+  const onPick = useCallback((pick) => {
+    const { main, frame } = pickToLines(catalogs, pick);
+    setRows((prev) => mergeLines(prev, [frame, main]));
+  }, [catalogs]);
 
-    // ================= FETCH FROM API =================
-    useEffect(() => {
-      if (!qouteId || items.length) return;
+  // frame row that comes with a designer plate picked inside the ✏️ modal
+  const addExtraLine = useCallback((line) => setRows((prev) => mergeLines(prev, [line])), []);
 
-      const fetchQuotationItems = async () => {
-        try {
-          setIsLoading(true);
-
-          const res = await fetch(
-            `https://api.panvic.in/switch-quotations/${qouteId}`
-          );
-
-          if (!res.ok) throw new Error("Failed to fetch");
-
-          const data = await res.json();
-
-          console.log("API RESPONSE:", data);
-
-          const mappedRows = (data.items || []).map(mapItemToRow);
-
-          console.log("Mapped Rows:", mappedRows);
-
-          setRows(mappedRows);
-        } catch (err) {
-          console.error("Fetch error:", err);
-        } finally {
-          setIsLoading(false);
-        }
-      };
-
-      fetchQuotationItems();
-    }, [qouteId, items.length, mapItemToRow]);
-
-    // ================= INPUT =================
-    const handleFieldChange = useCallback((field, value) => {
-      setNewRow((prev) => ({ ...prev, [field]: value }));
-    }, []);
-
-    const inputRefs = useRef({}).current;
-
-    const handleKeyDown = useCallback((e, nextField) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        inputRefs[nextField]?.current?.focus();
+  /* ---------- fallback: load items if the page didn't pass any ---------- */
+  useEffect(() => {
+    if (!qouteId || items.length) return;
+    let alive = true;
+    (async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch(`${API_URL}/switch-quotations/${qouteId}`);
+        if (!res.ok) throw new Error("Failed to fetch");
+        const data = await res.json();
+        if (alive) setRows(renumber((data.items || []).map((it) => ({
+          ...EMPTY_ROW, ...it,
+          item_name: it.item_name || it.itemName || "",
+          itemcode: it.itemcode || it.item_code || "",
+          unit: it.unit || "pcs",
+        }))));
+      } catch (err) {
+        console.error("Fetch error:", err);
+      } finally {
+        if (alive) setIsLoading(false);
       }
-    }, []);
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [qouteId]);
 
-    // ================= ADD / EDIT =================
-    const handleAddRow = useCallback(
-      (updatedRow, passedEditRowIndex) => {
-        const editIndex = passedEditRowIndex;
+  /* ---------- modal (manual item / ✏️ edit) ---------- */
+  const handleFieldChange = useCallback((field, value) => setNewRow((p) => ({ ...p, [field]: value })), []);
+  const inputRefs = useRef({}).current;
+  const handleKeyDown = useCallback((e, nextField) => {
+    if (e.key === "Enter") { e.preventDefault(); inputRefs[nextField]?.current?.focus(); }
+  }, [inputRefs]);
 
-        if (
-          updatedRow.itemcode?.toString().trim() === "" ||
-          updatedRow.item_name?.toString().trim() === "" ||
-          updatedRow.quantity === "" ||
-          updatedRow.net_price === ""
-        ) {
-          alert("Please fill required fields");
-          return;
-        }
+  const openManual = useCallback(() => {
+    setNewRow(EMPTY_ROW);
+    setEditRowIndex(null);
+    setShowAddModal(true);
+  }, []);
 
-        if (editIndex !== null) {
-          // ✅ MERGE with existing row (VERY IMPORTANT)
-          setRows((prev) =>
-            prev.map((row, i) => {
-              if (i !== editIndex) return row;
+  const handleEditRow = useCallback((index) => {
+    setNewRow({ ...EMPTY_ROW, ...rows[index] });
+    setEditRowIndex(index);
+    setShowAddModal(true);
+  }, [rows]);
 
-              return {
-                ...row, // 👈 keep old data
-                ...updatedRow, // 👈 overwrite only changed fields
+  const handleAddRow = useCallback((updated, editIndex) => {
+    const clean = {
+      ...updated,
+      quantity: Number(updated.quantity) || 0,
+      mrp: Number(updated.mrp) || 0,
+      discount_percent: Number(updated.discount_percent) || 0,
+      net_price: r2(updated.net_price),
+      amount: r2(Number(updated.quantity) * Number(updated.net_price)),
+      unit: updated.unit || "pcs",
+    };
+    setRows((prev) => renumber(
+      editIndex !== null && editIndex !== undefined
+        ? prev.map((r, i) => (i === editIndex ? { ...r, ...clean } : r))
+        : [...prev, { ...clean, id: uid() }]
+    ));
+    setShowAddModal(false);
+    setNewRow(EMPTY_ROW);
+    setEditRowIndex(null);
+  }, []);
 
-                quantity:
-                  updatedRow.quantity !== ""
-                    ? Number(updatedRow.quantity)
-                    : row.quantity,
+  /* ---------- inline edits ---------- */
+  const setRow = useCallback((index, patch) =>
+    setRows((prev) => prev.map((r, i) => (i === index ? withTotals({ ...r, ...patch }) : r))), []);
 
-                mrp: updatedRow.mrp !== "" ? Number(updatedRow.mrp) : row.mrp,
+  const handleDeleteRow = useCallback((index) => {
+    if (!window.confirm("Delete this item?")) return;
+    setRows((prev) => renumber(prev.filter((_, i) => i !== index)));
+  }, []);
 
-                discount_percent:
-                  updatedRow.discount_percent !== ""
-                    ? Number(updatedRow.discount_percent)
-                    : row.discount_percent,
+  /* ---------- totals + sync to page ---------- */
+  const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+  const cb = useRef({});
+  cb.current = { onRowsChange, onTotalAmountChange };
+  useEffect(() => {
+    cb.current.onRowsChange?.(rows);
+    cb.current.onTotalAmountChange?.(rows.reduce((s, r) => s + (Number(r.amount) || 0), 0));
+  }, [rows]);
 
-                net_price:
-                  updatedRow.net_price !== ""
-                    ? Number(updatedRow.net_price)
-                    : row.net_price,
+  const hex = (c) => BRAND_KEYS.map((b) => catalogs[b]?.colors?.[c]).find(Boolean) || HEX[c];
 
-                amount:
-                  updatedRow.amount !== ""
-                    ? Number(updatedRow.amount)
-                    : row.amount,
-              };
-            })
-          );
-        } else {
-          // ✅ ADD NEW
-          setRows((prev) => [
-            ...prev,
-            {
-              ...updatedRow,
-              id: Date.now(),
-              sr_no: prev.length + 1,
-              quantity: Number(updatedRow.quantity) || 0,
-              mrp: Number(updatedRow.mrp) || 0,
-              discount_percent: Number(updatedRow.discount_percent) || 0,
-              net_price: Number(updatedRow.net_price) || 0,
-              amount: Number(updatedRow.amount) || 0,
-              unit: updatedRow.unit || "pcs",
-              remarks: updatedRow.remarks || "N/A",
-            },
-          ]);
-        }
+  if (isLoading) return <div style={{ padding: 18, color: "#999" }}>Loading items…</div>;
 
-        setShowAddModal(false);
-        setNewRow(emptyRow);
-        setEditRowIndex(null);
-      },
-      [emptyRow]
-    );
+  const colCount = 7 + ["ItemCode", "Brand", "MRP", "NetPrice"].filter((k) => columns[k]).length;
 
-    // ================= DELETE =================
-    const handleDeleteRow = useCallback((index) => {
-      const confirmDelete = window.confirm("Delete this item?");
-      if (!confirmDelete) return;
+  return (
+    <div>
+      <style>{CSS}</style>
 
-      setRows((prev) => prev.filter((_, i) => i !== index));
-    }, []);
-
-    // ================= EDIT =================
-    const handleEditRow = useCallback(
-      (index) => {
-        setNewRow({ ...rows[index] });
-        setEditRowIndex(index);
-        setShowAddModal(true);
-      },
-      [rows]
-    );
-
-    // ================= TOTAL =================
-    useEffect(() => {
-      const total = rows.reduce((sum, r) => sum + Number(r.amount || 0), 0);
-      setTotalAmount(total);
-      onTotalAmountChange?.(total);
-    }, [rows, onTotalAmountChange]);
-
-    // ================= SYNC TO PARENT =================
-    useEffect(() => {
-      onRowsChange?.(rows);
-    }, [rows, onRowsChange]);
-
-    // ================= UI =================
-    if (isLoading) return <div>Loading...</div>;
-
-    return (
-      <div>
-        <ShowHideFilter columns={columns} onChange={setColumns} />
-
-        <button
-          className="btn btn-primary mb-3"
-          onClick={() => {
-            setNewRow(emptyRow);
-            setEditRowIndex(null);
-            setShowAddModal(true);
-          }}
-        >
-          + Add Item
+      <div className="esq-bar no-print">
+        <button type="button" className="btn btn-warning" style={{ fontWeight: 700, margin: 0 }}
+          disabled={!anyLoaded} onClick={() => setShowFind(true)}>
+          <i className="fa-solid fa-magnifying-glass" /> &nbsp;Find product
         </button>
-
-        <div className="table-responsive">
-          <table className="tm_round_border table align-items-center justify-content-center mb-0">
-            <thead>
-              <tr>
-                <th>SR</th>
-                {columns.ItemCode && <th>Code</th>}
-                <th>Name</th>
-                {columns.Brand && <th>Brand</th>}
-                <th>Unit</th>
-                {columns.MRP && <th>MRP</th>}
-                <th>Qty</th>
-                {columns.NetPrice && <th>Net</th>}
-                {columns.Amount && <th>Amount</th>}
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {rows.map((row, i) => (
-                <tr key={row.id}>
-                  <td>{row.sr_no || i + 1}</td>
-                  {columns.ItemCode && <td>{row.itemcode}</td>}
-                  <td>{row.item_name}</td>
-                  {columns.Brand && <td>{row.brand}</td>}
-                  <td>{row.unit}</td>
-                  {columns.MRP && <td>{row.mrp}</td>}
-                  <td>{row.quantity}</td>
-                  <td>{Number(row.net_price).toFixed(2)}</td>
-                  <td>{Number(row.amount).toFixed(2)}</td>
-
-                  <td>
-                    <button onClick={() => handleEditRow(i)}>✏️</button>
-                    <button onClick={() => handleDeleteRow(i)}>🗑️</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <AddSwitchQuotProductModal
-          showAddModal={showAddModal}
-          setShowAddModal={setShowAddModal}
-          newRow={newRow}
-          setNewRow={setNewRow}
-          handleFieldChange={handleFieldChange}
-          handleKeyDown={handleKeyDown}
-          inputRefs={inputRefs}
-          editRowIndex={editRowIndex}
-          handleAddRow={handleAddRow}
-        />
+        <button type="button" className="esq-btn" onClick={openManual} title="Type an item by hand">
+          <i className="fa-solid fa-plus" /> Manual item
+        </button>
+        {!anyLoaded && (
+          <span style={{ color: allFailed ? "red" : "#999" }}>
+            {allFailed ? "Could not load products" : "Loading products…"}
+          </span>
+        )}
+        <span className="esq-sp" />
+        <ShowHideFilter columns={columns} onChange={setColumns} />
       </div>
-    );
-  }
-);
+
+      {showFind && anyLoaded && (
+        <FindSwitchModal catalogs={catalogs} errors={errors} brand={brand} setBrand={setBrand}
+          onAdd={onPick} onClose={() => setShowFind(false)} />
+      )}
+
+      <div className="table-responsive">
+        <table className="tm_round_border table align-items-center mb-0 esq-table">
+          <thead>
+            <tr>
+              <th>Sr</th>
+              {columns.ItemCode && <th>Code</th>}
+              <th>Item Name</th>
+              <th>Color</th>
+              {columns.Brand && <th>Brand</th>}
+              <th>Unit</th>
+              {columns.MRP && <th className="text-end">MRP</th>}
+              <th>Qty</th>
+              <th>Disc %</th>
+              {columns.NetPrice && <th className="text-end">Net</th>}
+              <th className="text-end">Amount</th>
+              <th className="no-print" />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={colCount + 1} className="text-center" style={{ color: "#999", padding: 18 }}>
+                  Click “Find product” to add items
+                </td>
+              </tr>
+            )}
+            {rows.map((row, i) => (
+              <tr key={row.id ?? i}>
+                <td>{i + 1}</td>
+                {columns.ItemCode && <td>{row.itemcode}</td>}
+                <td className="esq-name">
+                  {row.item_name}
+                  {row.category === "Custom" && <div className="esq-sub no-print">Custom item</div>}
+                </td>
+                <td style={{ whiteSpace: "nowrap" }}>
+                  {row.color && row.color !== "-" && hex(row.color) && (
+                    <span className="esq-dot" style={{ background: hex(row.color) }} />
+                  )}
+                  {row.color || "-"}
+                </td>
+                {columns.Brand && <td style={{ whiteSpace: "nowrap" }}>{row.brand}</td>}
+                <td>{row.unit || "pcs"}</td>
+                {columns.MRP && <td className="text-end">{Number(row.mrp) > 0 ? inr(row.mrp) : "-"}</td>}
+                <td>
+                  <input className="esq-cell" type="number" min="1" value={row.quantity}
+                    onChange={(e) => setRow(i, { quantity: e.target.value })} aria-label="Quantity" />
+                  <span className="esq-print">{row.quantity}</span>
+                </td>
+                <td>
+                  <input className="esq-cell" type="number" min="0" max="100" value={row.discount_percent}
+                    disabled={!(Number(row.mrp) > 0)} title={Number(row.mrp) > 0 ? "" : "No MRP — edit the net price with ✏️"}
+                    onChange={(e) => setRow(i, { discount_percent: e.target.value })} aria-label="Discount %" />
+                  <span className="esq-print">{Number(row.discount_percent) || 0}%</span>
+                </td>
+                {columns.NetPrice && <td className="text-end">{inr(row.net_price)}</td>}
+                <td className="text-end"><b>{inr(row.amount)}</b></td>
+                <td className="no-print" style={{ whiteSpace: "nowrap" }}>
+                  <button type="button" className="esq-act" onClick={() => handleEditRow(i)} aria-label="Edit item" title="Edit">
+                    <i className="fa-solid fa-pen" />
+                  </button>
+                  <button type="button" className="esq-act del" onClick={() => handleDeleteRow(i)} aria-label="Remove item" title="Remove">✖</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+          {rows.length > 0 && (
+            <tfoot>
+              <tr>
+                <td colSpan={colCount - 1} className="text-end"><b>Sub Total</b></td>
+                <td className="text-end"><b>₹{inr(total)}</b></td>
+                <td className="no-print" />
+              </tr>
+            </tfoot>
+          )}
+        </table>
+      </div>
+
+      <AddSwitchQuotProductModal
+        showAddModal={showAddModal}
+        setShowAddModal={setShowAddModal}
+        newRow={newRow}
+        setNewRow={setNewRow}
+        handleFieldChange={handleFieldChange}
+        handleKeyDown={handleKeyDown}
+        inputRefs={inputRefs}
+        editRowIndex={editRowIndex}
+        handleAddRow={handleAddRow}
+        onExtraLine={addExtraLine}
+      />
+    </div>
+  );
+});
+SwitchQuotatTable.displayName = "SwitchQuotatTable";
 
 export default SwitchQuotatTable;

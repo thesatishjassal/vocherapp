@@ -283,7 +283,7 @@ const AddSwitchQuotProductModal = ({
       itemcode: main.code,
       item_name: main.name,
       description: main.module ? `${main.name} (${main.module})` : main.name,
-      brand: main.model ? `${main.brand} (${main.model})` : main.brand,   // "Wipro (Nowa)"
+      brand: main.model && main.model !== main.brand ? `${main.brand} (${main.model})` : main.brand,   // "Wipro (Nowa)"
       category: main.category,
       color: main.color,
       unit: String(main.unit || "pcs").toLowerCase(),
@@ -415,7 +415,7 @@ const AddSwitchQuotProductModal = ({
             <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
           </svg>
           <input style={S.searchInput} type="text" readOnly value="" tabIndex={-1}
-            placeholder={!anyLoaded ? "Loading products…" : newRow.itemcode ? "Change item…" : "Search Artisa, Nowa, Venia, Englaze…"}
+            placeholder={!anyLoaded ? "Loading products…" : newRow.itemcode ? "Change item…" : "Search Artisa, Nowa, Venia, Englaze, OSUM…"}
             aria-label="Search item" />
           <button type="button" style={{ ...S.browse, opacity: anyLoaded ? 1 : 0.5 }} disabled={!anyLoaded}
             onClick={(e) => { e.stopPropagation(); openFind(); }}>Browse</button>

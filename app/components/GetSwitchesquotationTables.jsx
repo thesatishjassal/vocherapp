@@ -59,6 +59,19 @@ export const BRANDS = {
     ],
     defaultDiscount: 47,                                       // every other Englaze item
   },
+  osum: {
+    label: "OSUM",
+    maker: "OSUM",                                             // brand shown in the table: just "OSUM"
+    url: "/osum.json?v=1",
+    hint: "Search code or name… e.g. OS-OC-AR-6A, 2M socket, fliC-Pure 6M",
+    frameLabel: "base plate",                                  // Pure / fliC-Pure covers add their base plate
+    rules: [
+      // add OSUM discount rules here, e.g.
+      // { match: /frames/i, discount: 30 },                   // all frames
+      // { match: /ARC|GRIP/i, discount: 40 },                 // OSUMClick switches
+    ],
+    defaultDiscount: 0,                                        // TODO: set the OSUM discount
+  },
 };
 export const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
 export const BRAND_KEYS = Object.keys(BRANDS);
@@ -326,7 +339,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
   const add = () => {
     if (!canAdd) return;
     onAdd({ brand, item, color, qty: q1 });
-    setAdded(`Added ${BRANDS[brand].label} ${color.code || item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? " (+ grid frame)" : ""}`);
+    setAdded(`Added ${BRANDS[brand].label} ${color.code || item.code || item.name} · ${color.color} × ${q1}${item.frameCode ? ` (+ ${BRANDS[brand].frameLabel || "grid frame"})` : ""}`);
     backToList();
   };
 
@@ -375,7 +388,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
           <>
             <input ref={searchRef} type="search" style={S.input} value={query} onChange={(e) => setQuery(e.target.value)}
               onFocus={(e) => (e.currentTarget.style.borderColor = GOLD)} onBlur={(e) => (e.currentTarget.style.borderColor = LINE)}
-              placeholder={brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : brand === "englaze" ? "Search code or name… e.g. CB92601, 16AX switch, 4M glass plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate"}
+              placeholder={BRANDS[brand]?.hint || (brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : brand === "englaze" ? "Search code or name… e.g. CB92601, 16AX switch, 4M glass plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate")}
               aria-label="Search product" />
 
             <div style={S.chips}>
@@ -395,7 +408,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
                   <div style={S.dots} aria-hidden="true">
                     {it.colors.slice(0, 8).map((v) => <span key={v.color} style={{ ...S.mini, background: catalog.colors?.[v.color] || HEX[v.color] }} />)}
                   </div>
-                  <div style={S.code}>{it.code || (brand === "artisa" ? "Designer" : "—")}</div>
+                  <div style={S.code}>{it.code || it.tag || (brand === "artisa" ? "Designer" : "—")}</div>
                   <div style={S.rowText}>
                     <div style={S.rowName}>{it.name}</div>
                     <div style={S.rowMeta}>{[it.module, groupName(it.group)].filter(Boolean).join(" · ")}</div>
@@ -442,7 +455,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
               const fp = fr?.colors[0]?.mrp;
               return (
                 <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>
-                  + {fr?.name || "Grid frame"} ({item.frameCode}){fp != null ? ` · ${rs(fp)} − ${fd}% = ${rs(round2(fp * (1 - fd / 100)))} each` : ""} is added with it.
+                  + {fr?.name || "Base frame"} ({item.frameCode}){fp != null ? ` · ${rs(fp)} − ${fd}% = ${rs(round2(fp * (1 - fd / 100)))} each` : ""} is added with it.
                 </div>
               );
             })()}
@@ -586,7 +599,7 @@ const readPref = (k, fallback) => {
 };
 const writePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-const brandLabel = (l) => (l.model ? `${l.brand} (${l.model})` : l.brand);   // e.g. "Wipro (Nowa)"
+const brandLabel = (l) => (l.model && l.model !== l.brand ? `${l.brand} (${l.model})` : l.brand);   // "Wipro (Nowa)", "OSUM"
 
 export default function GetSwitchesquotationTables({ onTotalChange, onRowsChange }) {
   const [catalogs, setCatalogs] = useState({});      // { artisa: {...}, nowa: {...} }
