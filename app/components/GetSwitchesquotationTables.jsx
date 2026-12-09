@@ -62,13 +62,14 @@ export const BRANDS = {
   osum: {
     label: "OSUM",
     maker: "OSUM",                                             // brand shown in the table: just "OSUM"
-    url: "/osum.json?v=1",
-    hint: "Search code or name… e.g. OS-OC-AR-6A, 2M socket, fliC-Pure 6M",
+    url: "/osum.json?v=2",
+    hint: "Search code or name… e.g. 6A 1Way, USB, fliC-Pure 6M, ORBIt 2M",
     frameLabel: "base plate",                                  // Pure / fliC-Pure covers add their base plate
     rules: [
       // add OSUM discount rules here, e.g.
-      // { match: /frames/i, discount: 30 },                   // all frames
-      // { match: /ARC|GRIP/i, discount: 40 },                 // OSUMClick switches
+      // { match: /^Flick – Switches/, discount: 30 },        // fliC knobs
+      // { match: /^Orbit – Switches/, discount: 40 },        // OSUMClick switches & sockets
+      // { match: /Frames/, discount: 25 },                   // all frames + base plates
     ],
     defaultDiscount: 0,                                        // TODO: set the OSUM discount
   },
@@ -292,6 +293,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
   const loading = !catalogs[brand] && !errors[brand];
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
+  const [series, setSeries] = useState("");   // OSUM: "flick" / "orbit"
   const [item, setItem] = useState(null);     // product being added
   const [color, setColor] = useState(null);
   const [qty, setQty] = useState(1);
@@ -306,17 +308,26 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
   // switching brand: back to the full list of that brand
   const pickBrand = (b) => {
     if (b === brand) return;
-    setBrand(b); setGroup(""); setItem(null);
+    setBrand(b); setGroup(""); setSeries(""); setItem(null);
     if (b !== "custom") setTimeout(() => searchRef.current?.focus(), 0);
   };
+
+  // catalogues with a "series" level (OSUM: Flick / Orbit) show tabs, then only that series' groups
+  const seriesList = catalog.series || [];
+  const activeSeries = series || seriesList[0]?.id || "";
+  const seriesOf = (gid) => catalog.groups.find((g) => g.id === gid)?.series;
+  const groupsShown = seriesList.length ? catalog.groups.filter((g) => g.series === activeSeries) : catalog.groups;
+  const pickSeries = (id) => { setSeries(id); setGroup(""); setTimeout(() => searchRef.current?.focus(), 0); };
 
   const results = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return catalog.items.filter((it) => {
+      if (seriesList.length && seriesOf(it.group) !== activeSeries) return false;
       if (group && it.group !== group) return false;
       return words.every((w) => it._s.includes(w) || it._c.includes(w.replace(/[^a-z0-9]/g, "")));
     });
-  }, [catalog, q, group]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [catalog, q, group, activeSeries]);
 
   const groupName = (id) => catalog.groups.find((g) => g.id === id)?.name || id;
   const itemDisc = item && !isCustom ? discountFor(brand, groupName(item.group), item.name) : 0;
@@ -386,15 +397,25 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
         {/* ---------- step 1: search list ---------- */}
         {!item && !isCustom && (
           <>
+            {seriesList.length > 0 && (
+              <div style={{ ...S.brands, alignSelf: "flex-start", marginBottom: 8, flexShrink: 0 }} role="tablist" aria-label="Series">
+                {seriesList.map((sr) => (
+                  <button key={sr.id} type="button" role="tab" aria-selected={activeSeries === sr.id}
+                    style={activeSeries === sr.id ? { ...S.brand, ...S.brandOn } : S.brand} onClick={() => pickSeries(sr.id)}>
+                    {sr.name}
+                  </button>
+                ))}
+              </div>
+            )}
             <input ref={searchRef} type="search" style={S.input} value={query} onChange={(e) => setQuery(e.target.value)}
               onFocus={(e) => (e.currentTarget.style.borderColor = GOLD)} onBlur={(e) => (e.currentTarget.style.borderColor = LINE)}
               placeholder={BRANDS[brand]?.hint || (brand === "nowa" ? "Search code or name… e.g. AS110, 16A switch, 4M plate" : brand === "englaze" ? "Search code or name… e.g. CB92601, 16AX switch, 4M glass plate" : "Search code or name… e.g. R0110, 16A switch, 4M plate")}
               aria-label="Search product" />
 
             <div style={S.chips}>
-              {[{ id: "", name: "All" }, ...catalog.groups].map((g) => (
+              {[{ id: "", name: "All" }, ...groupsShown].map((g) => (
                 <button key={g.id || "all"} type="button" style={group === g.id ? { ...S.chip, ...S.chipOn } : S.chip} onClick={() => setGroup(g.id)}>
-                  {g.name.replace(" (Glass / Metal / Wood)", "")}
+                  {g.label || g.name.replace(" (Glass / Metal / Wood)", "")}
                 </button>
               ))}
             </div>
