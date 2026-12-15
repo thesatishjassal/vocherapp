@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useMemo, useRef, useState, useDeferredValue } from "react";
 
-/* Switch quotation items (Wipro Artisa, Nowa, Venia, L&K Englaze + custom items) — "Find product" modal.
+/* Switch quotation items (Wipro Artisa, Nowa, Venia, L&K Englaze, OSUM, TIS + custom items) — "Find product" modal.
    Same props as the old wizard: onRowsChange(rows), onTotalChange(total).
-   Data: /public/wipro-artisa.json, /public/wipro-nowa.json, /public/wipro-venia.json, /public/lk-englaze.json   */
+   Data: /public/wipro-artisa.json, /public/wipro-nowa.json, /public/wipro-venia.json, /public/lk-englaze.json, /public/osum.json, /public/tis.json   */
 
 const MAX_RESULTS = 60;
 
@@ -72,6 +72,18 @@ export const BRANDS = {
       // { match: /Frames/, discount: 25 },                   // all frames + base plates
     ],
     defaultDiscount: 0,                                        // TODO: set the OSUM discount
+  },
+  tis: {
+    label: "TIS",
+    maker: "TIS",                                              // brand shown in the table: just "TIS"
+    url: "/tis.json?v=1",
+    hint: "Search name or code… e.g. 8 button, USB, 4M cover, sol-2m",
+    wrapName: true,                                            // long names: show them in full in the list
+    rules: [
+      // add TIS discount rules here, e.g.
+      // { match: /cover/i, discount: 20 },                   // cover frames
+    ],
+    defaultDiscount: 0,                                        // TODO: set the TIS discount
   },
 };
 export const makerOf = (b) => BRANDS[b]?.maker || "Wipro";
@@ -155,8 +167,8 @@ const S = {
   step: { width: 36, height: 36, border: `1px solid ${LINE}`, borderRadius: 7, background: "#fff", fontSize: 18, cursor: "pointer" },
   qty: { width: 70, height: 36, textAlign: "center", border: `1px solid ${LINE}`, borderRadius: 7, font: "inherit", fontSize: 15 },
   addBtn: { flex: 1, height: 40, border: 0, borderRadius: 8, background: GOLD, color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer" },
-  brands: { display: "inline-flex", padding: 3, gap: 3, borderRadius: 9, background: "#f3f1ea" },
-  brand: { height: 28, padding: "0 14px", border: 0, borderRadius: 7, background: "transparent", color: MUTED, font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer" },
+  brands: { display: "inline-flex", flexWrap: "wrap", padding: 3, gap: 3, borderRadius: 9, background: "#f3f1ea" },
+  brand: { height: 28, padding: "0 9px", whiteSpace: "nowrap", border: 0, borderRadius: 7, background: "transparent", color: MUTED, font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer" },
   brandOn: { background: "#fff", color: "#292929", boxShadow: "0 1px 3px rgba(0,0,0,.15)" },
   brandCustom: { color: "#8a6a10" },
   label: { display: "block", margin: "0 0 4px", fontSize: 11, fontWeight: 700, color: MUTED, letterSpacing: ".03em" },
@@ -369,7 +381,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
         <header style={{ ...S.header, flexWrap: "wrap" }}>
           {item ? <button type="button" style={S.back} onClick={backToList}>← Back</button> : <h1 style={S.title}>Find product</h1>}
           {!item && (
-            <div style={S.brands} role="tablist" aria-label="Brand">
+            <div style={{ ...S.brands, order: 1 }} role="tablist" aria-label="Brand">
               {BRAND_KEYS.map((b) => (
                 <button key={b} type="button" role="tab" aria-selected={brand === b}
                   style={brand === b ? { ...S.brand, ...S.brandOn } : S.brand} onClick={() => pickBrand(b)}>
@@ -382,7 +394,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
               </button>
             </div>
           )}
-          {item && <b style={{ fontSize: 12, color: MUTED }}>{makerOf(brand)} {BRANDS[brand]?.label}</b>}
+          {item && <b style={{ fontSize: 12, color: MUTED }}>{makerOf(brand) === BRANDS[brand]?.label ? makerOf(brand) : `${makerOf(brand)} ${BRANDS[brand]?.label}`}</b>}
           <button type="button" style={S.close} onClick={onClose} aria-label="Close">&times;</button>
         </header>
 
@@ -431,7 +443,7 @@ export function FindSwitchModal({ catalogs, errors, brand, setBrand, onAdd, onCl
                   </div>
                   <div style={S.code}>{it.code || it.tag || (brand === "artisa" ? "Designer" : "—")}</div>
                   <div style={S.rowText}>
-                    <div style={S.rowName}>{it.name}</div>
+                    <div style={BRANDS[brand].wrapName ? { ...S.rowName, whiteSpace: "normal" } : S.rowName}>{it.name}</div>
                     <div style={S.rowMeta}>{[it.module, groupName(it.group)].filter(Boolean).join(" · ")}</div>
                   </div>
                   <div style={S.price}>{it._from != null ? (it.colors.length > 1 ? `from ${rs(it._from)}` : rs(it._from)) : "On request"}</div>
