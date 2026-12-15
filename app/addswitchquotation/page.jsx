@@ -4,7 +4,7 @@ import CustomerModal from "../components/customerModal";
 import GetSwitchQuotationTables from "../components/GetSwitchesquotationTables";
 import GSTCalculator from "../components/GSTCalculator";
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import axios from "axios";
+import axios from "axios"; 
 import { toast } from "react-toastify";
 import Cookies from "js-cookie";
 
