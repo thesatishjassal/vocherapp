@@ -2,6 +2,7 @@
 "use client";
 import axios from "axios";
 import QuotationItemsTable from "./QuotationItemsTable"; // Adjust path as needed
+import ArrangeItems from "./ArrangeItems";
 import React, { useState, useEffect } from "react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -126,6 +127,9 @@ const PVQ_CSS = `
 .pvq-sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--pvq-ink)}
 .pvq-remarks{padding:0 16px 12px;font-size:13px;white-space:pre-wrap}
 
+/* Staff toolbar (not printed) */
+.pvq-tools{display:flex;justify-content:flex-end;margin-bottom:10px}
+
 /* Actions */
 .pvq-actions{display:flex;justify-content:center;padding:16px}
 .pvq-btn{
@@ -175,6 +179,8 @@ export default function ClientViewQuotation({ quote }) {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [arranging, setArranging] = useState(false); // "Arrange items" window
+  const [tableKey, setTableKey] = useState(0);       // changes after a save, so the table loads the new order
 
   /* ---------------- PDF generate + upload ---------------- */
   const generateAndUploadPDF = async () => {
@@ -337,6 +343,26 @@ export default function ClientViewQuotation({ quote }) {
     <div className="pvq-root">
       <style>{PVQ_CSS}</style>
 
+      {/* ===== Staff only: needs the login cookie ===== */}
+      {userDetails && (
+        <div className="pvq-tools pvq-no-print">
+          <button type="button" className="pvq-btn" onClick={() => setArranging(true)}>
+            <i className="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+            <span>Arrange items</span>
+          </button>
+        </div>
+      )}
+      {arranging && (
+        <ArrangeItems
+          quotationId={quotation.quotation_id}
+          onClose={() => setArranging(false)}
+          onSaved={() => {
+            setArranging(false);
+            setTableKey((k) => k + 1);
+          }}
+        />
+      )}
+
       <div className="pvq-sheet">
         {/* ===== Header ===== */}
         <div className="pvq-head">
@@ -431,7 +457,7 @@ export default function ClientViewQuotation({ quote }) {
 
         {/* ===== Items table ===== */}
         <div className="pvq-table-scroll">
-          <QuotationItemsTable quotation_id={quotation.quotation_id} readOnly />
+          <QuotationItemsTable key={tableKey} quotation_id={quotation.quotation_id} readOnly />
         </div>
 
         {/* ===== Totals ===== */}
