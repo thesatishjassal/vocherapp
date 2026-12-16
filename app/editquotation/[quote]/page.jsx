@@ -89,6 +89,10 @@ const S = {
   subject: { margin: "16px 0 12px", fontSize: 13 },
   subjectKey: { color: MUTED, marginRight: 6 },
   subjectValue: { fontWeight: 700 },
+  editBtn: {
+    marginLeft: 10, height: 26, padding: "0 10px", border: "1px solid #e3e3e3", borderRadius: 6,
+    background: "#fff", color: GOLD_DARK, font: "inherit", fontSize: 12, fontWeight: 600, cursor: "pointer",
+  },
   // table + totals
   tableWrap: { marginBottom: 16 },
   footer: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, alignItems: "start" },
@@ -299,8 +303,9 @@ const EditQuotation = () => {
         quotation_no: quote,
         gst_type: gstDetails.gst_type,
         gst_percentage: gstDetails.gst_percentage,
-        salesperson: quotationInfo?.salesperson || quotation?.salesperson,
-        subject: quotationInfo?.Subject || quotation?.subject || "Quotation for Products/Services",
+        salesperson: salesperson,
+        salesperson_phone: salespersonPhone === null ? null : String(salespersonPhone),
+        subject: subject || "Quotation for Products/Services",
         amount_including_gst: Math.round(gstDetails.totalWithGST),
         without_gst: Math.round(gstDetails.withoutGST),
         gst_amount: Math.round(gstDetails.gstAmount),
@@ -384,6 +389,15 @@ const EditQuotation = () => {
     return `${base}-${String.fromCharCode(match[1].charCodeAt(0) + 1)}`;
   }, [quote]);
 
+  /* -------------------- SUBJECT / SALESPERSON / MOBILE -------------------- */
+  // Edited value first, then the saved one. Old quotations have no saved number:
+  // use the logged-in user's only if they are the salesperson.
+  const subject = quotationInfo?.Subject || quotation?.subject || "";
+  const salesperson = quotationInfo?.Salesperson || quotation?.salesperson || "";
+  const isOwnQuotation = !!salesperson && salesperson.trim() === userDetails?.name?.trim();
+  const salespersonPhone =
+    quotationInfo?.Phone ?? quotation?.salesperson_phone ?? (isOwnQuotation ? userDetails?.phone : null) ?? null;
+
   const today = useMemo(() => new Date().toLocaleDateString("en-GB"), []);
 
   if (loading) return <p style={S.loading}>Loading quotation…</p>;
@@ -434,8 +448,8 @@ const EditQuotation = () => {
             <div style={S.partyLine}><span style={S.partyKey}>Phone: </span>94172-81252, 98150-37755</div>
             <div style={S.partyLine}><span style={S.partyKey}>Email: </span>panviklighting@gmail.com</div>
             <div style={S.partyLine}>
-              <span style={S.partyKey}>Salesperson: </span>{quotation?.salesperson || "—"}
-              {userDetails?.phone && <> · {userDetails.phone}</>}
+              <span style={S.partyKey}>Salesperson: </span>{salesperson || "—"}
+              {salespersonPhone && <> · {salespersonPhone}</>}
             </div>
           </div>
         </section>
@@ -443,7 +457,10 @@ const EditQuotation = () => {
         {/* ---------- Subject ---------- */}
         <p style={S.subject}>
           <span style={S.subjectKey}>Subject</span>
-          <span style={S.subjectValue}>{quotation?.subject || "—"}</span>
+          <span style={S.subjectValue}>{subject || "—"}</span>
+          <button type="button" className="no-print" style={S.editBtn} onClick={() => setInfoModal(true)}>
+            Edit subject &amp; salesperson
+          </button>
         </p>
 
         {/* ---------- Items ---------- */}
@@ -511,6 +528,22 @@ const EditQuotation = () => {
           For: Panvik Lighting. This is a computer-generated document, hence signature is not required.
         </p>
       </div>
+
+      {/* ---------- Edit subject / salesperson / mobile ---------- */}
+      {InfoModal && (
+        <div className="no-print">
+          <QuotaionInfo
+            withPhone
+            setInfoModal={setInfoModal}
+            onConfirm={setQuotationInfo}
+            initialData={{
+              Subject: subject,
+              Salesperson: salesperson,
+              Phone: salespersonPhone === null ? null : String(salespersonPhone),
+            }}
+          />
+        </div>
+      )}
 
       {/* ---------- Floating actions ---------- */}
       <div className="no-print qt-bar" style={S.bar}>

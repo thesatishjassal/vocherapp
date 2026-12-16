@@ -346,6 +346,9 @@ export default function ClientViewQuotation({ quote }) {
 
   const quoteDate = quotation?.created_at ? new Date(quotation.created_at) : new Date();
   const salesperson = showText(quotation?.salesperson) ? quotation.salesperson : userDetails?.name;
+  // Saved number first. If none is saved, use the logged-in user's, but only when they are the salesperson.
+  const isOwnQuotation = !!salesperson && salesperson.trim() === userDetails?.name?.trim();
+  const salespersonPhone = quotation?.salesperson_phone ?? (isOwnQuotation ? userDetails?.phone : null);
   const gstAdded = totals && totals.gst > 0;
 
   return (
@@ -453,9 +456,9 @@ export default function ClientViewQuotation({ quote }) {
           </span>
           <span>
             Salesperson: <b>{salesperson || "—"}</b>
-            {userDetails?.phone && (
+            {salespersonPhone && (
               <>
-                {" "}| Mobile: <b>{userDetails.phone}</b>
+                {" "}| Mobile: <b>{salespersonPhone}</b>
               </>
             )}
           </span>
@@ -552,10 +555,10 @@ export default function ClientViewQuotation({ quote }) {
               {salesperson && (
                 <span style={{ textAlign: "right" }}>
                   <b>{salesperson}</b>
-                  {userDetails?.phone && (
+                  {salespersonPhone && (
                     <>
                       <br />
-                      Mob: <b>{userDetails.phone}</b>
+                      Mob: <b>{salespersonPhone}</b>
                     </>
                   )}
                 </span>

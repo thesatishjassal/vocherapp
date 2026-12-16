@@ -159,6 +159,10 @@ const EditSwitchQuotation = () => {
   const subject = quotationInfo?.Subject || quotation?.subject || "";
   const salesperson =
     quotationInfo?.Salesperson || quotation?.salesperson || userDetails?.name || "";
+  // Old quotations have no saved number: use the logged-in user's only if they are the salesperson
+  const isOwnQuotation = !!salesperson && salesperson.trim() === userDetails?.name?.trim();
+  const salespersonPhone =
+    quotationInfo?.Phone ?? quotation?.salesperson_phone ?? (isOwnQuotation ? userDetails?.phone : null) ?? null;
 
   const handleGSTChange = useCallback((details) => {
     setGstDetails(details);
@@ -178,6 +182,7 @@ const EditSwitchQuotation = () => {
         gst_amount: Math.round(gstDetails.gstAmount) || 0,
         amount_with_gst: Math.round(gstDetails.totalWithGST) || 0,
         salesperson: salesperson || "System",
+        salesperson_phone: salespersonPhone === null ? null : String(salespersonPhone),
         subject: subject || "Quotation for Products/Services",
         gst_exclude_percentage: 0,
         warranty_guarantee: warrantyGuarantee,
@@ -344,12 +349,12 @@ const EditSwitchQuotation = () => {
                 Email id: <b>panviklighting@gmail.com</b> <br />
                 Salesperson: <b>{salesperson || "—"}</b> |
                 Mobile Number:{" "}
-                <b>{userDetails && userDetails.phone}</b>
+                <b>{salespersonPhone || "—"}</b>
                 <button
                   type="button"
                   className="btn btn-sm btn-outline-secondary py-0 ms-2 no-print"
                   onClick={() => setInfoModal(true)}
-                  aria-label="Edit salesperson and subject"
+                  aria-label="Edit salesperson, mobile number and subject"
                 >
                   <i className="fa-solid fa-pen" /> Edit
                 </button>
@@ -385,9 +390,14 @@ const EditSwitchQuotation = () => {
             </div>
             {InfoModal && (
               <QuotationInfo
+                withPhone
                 setInfoModal={setInfoModal}
                 onConfirm={handleQuotationConfirm}
-                initialData={{ Subject: subject, Salesperson: salesperson }}
+                initialData={{
+                  Subject: subject,
+                  Salesperson: salesperson,
+                  Phone: salespersonPhone === null ? null : String(salespersonPhone),
+                }}
               />
             )}
             <div className="tm_table tm_style1 tm_mb30">

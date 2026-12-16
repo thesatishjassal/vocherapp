@@ -2,13 +2,15 @@
 import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 
-// initialData (optional): { Subject, Salesperson } — used by the Edit pages to
+// initialData (optional): { Subject, Salesperson, Phone } — used by the Edit pages to
 // pre-fill the saved values. The Create page doesn't pass it, so nothing changes there.
-const QuotationInfo = ({ setInfoModal, onConfirm, initialData = null }) => {
+// withPhone (optional): also show the salesperson's mobile number field.
+const QuotationInfo = ({ setInfoModal, onConfirm, initialData = null, withPhone = false }) => {
   const [mode, setMode] = useState("default"); // "default" | "custom"
   const [formData, setFormData] = useState({
     Subject: initialData?.Subject || "",
     Salesperson: initialData?.Salesperson || "",
+    Phone: initialData?.Phone || "",
   });
   const [userDetails, setUserDetails] = useState(null);
 
@@ -27,18 +29,25 @@ const QuotationInfo = ({ setInfoModal, onConfirm, initialData = null }) => {
       setMode("custom");
       setFormData((prev) => ({ ...prev, Salesperson: saved }));
     } else {
-      setFormData((prev) => ({ ...prev, Salesperson: accountName }));
+      setFormData((prev) => ({
+        ...prev,
+        Salesperson: accountName,
+        Phone: initialData?.Phone ?? String(parsed?.phone ?? ""),
+      }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const defaultName = userDetails?.name ?? "";
+  const defaultPhone = String(userDetails?.phone ?? "");
 
   const handleModeChange = (selected) => {
+    if (selected === mode) return; // don't wipe what was typed
     setMode(selected);
     setFormData((prev) => ({
       ...prev,
       Salesperson: selected === "default" ? defaultName : "",
+      Phone: selected === "default" ? defaultPhone : "",
     }));
   };
 
@@ -47,14 +56,14 @@ const QuotationInfo = ({ setInfoModal, onConfirm, initialData = null }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-const handleSubmit = (e) => {
-  e.preventDefault();
-  const finalSalesperson = mode === "default" ? defaultName : formData.Salesperson;
-  onConfirm({ ...formData, Salesperson: finalSalesperson });
-  setFormData({ Subject: "", Salesperson: defaultName });
-  setMode("default");
-  setInfoModal(false);
-};
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const finalSalesperson = mode === "default" ? defaultName : formData.Salesperson;
+    onConfirm({ ...formData, Salesperson: finalSalesperson, Phone: formData.Phone.trim() });
+    setFormData({ Subject: "", Salesperson: defaultName, Phone: defaultPhone });
+    setMode("default");
+    setInfoModal(false);
+  };
 
   return (
     <>
@@ -139,10 +148,27 @@ const handleSubmit = (e) => {
                         }
                         onChange={handleChange}
                         disabled={mode === "default"}
+                        maxLength={50}
                         required
                       />
                     </div>
-                    <div className="col-md-6">
+                    {withPhone && (
+                      <div className="col-md-6">
+                        <label className="form-label small fw-semibold text-muted">
+                          Mobile number
+                        </label>
+                        <input
+                          type="tel"
+                          name="Phone"
+                          className="form-control"
+                          placeholder="Salesperson mobile number"
+                          value={formData.Phone}
+                          onChange={handleChange}
+                          maxLength={20}
+                        />
+                      </div>
+                    )}
+                    <div className={withPhone ? "col-12" : "col-md-6"}>
                       <label className="form-label small fw-semibold text-muted">
                         Subject <span className="text-danger">*</span>
                       </label>
@@ -153,6 +179,7 @@ const handleSubmit = (e) => {
                         placeholder="Enter subject"
                         value={formData.Subject}
                         onChange={handleChange}
+                        maxLength={50}
                         required
                       />
                     </div>
