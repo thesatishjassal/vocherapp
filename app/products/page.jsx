@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import AddProductForm from "../components/AddProductForm";
 import CategoryTable from "../components/CategoryTable";
 import SubcategoryTable from "../components/SubcategoryTable";
@@ -10,8 +10,8 @@ const Products = () => {
   const [showModal, setShowModal] = useState(false);
   const [activeTab, setActiveTab] = useState("products");
   const [tableKey, setTableKey] = useState(0); // bump to reload the products table
-
-  const closeModal = () => setShowModal(false);
+const closeModal = useCallback(() => setShowModal(false), []);
+  // const closeModal = () => setShowModal(false);
   const onProductSaved = () => {
     setShowModal(false);
     setActiveTab("products");
@@ -79,12 +79,11 @@ const Products = () => {
       </div>
 
       {/* Add Product popup (AddProductForm has its own modal) */}
-      <AddProductForm
-        showModal={showModal}
-        setShowModal={setShowModal}
-        onClose={closeModal}
-        onSuccess={onProductSaved}
-      />
+<AddProductForm
+  show={showModal}
+  onClose={closeModal}
+  onSave={onProductSaved}
+/>
     </>
   );
 };
