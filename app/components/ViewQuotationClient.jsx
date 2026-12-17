@@ -32,8 +32,7 @@ const PVQ_CSS = `
   --pvq-maroon:#7a0a0a;
   --pvq-red:#c0141b;
   --pvq-gold:#d4a91c;
-  --pvq-ink:#1c1c1c;
-  --pvq-muted:#555;
+  --pvq-ink:#000;
   --pvq-soft:#faf6f0;
   font-family:"Segoe UI",Arial,Helvetica,sans-serif;
   color:var(--pvq-ink);
@@ -43,6 +42,8 @@ const PVQ_CSS = `
   box-sizing:border-box;
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 .pvq-root *,.pvq-root *::before,.pvq-root *::after{box-sizing:border-box}
 .pvq-root p {
@@ -53,6 +54,10 @@ const PVQ_CSS = `
 
 /* Sheet */
 .pvq-sheet{background:#fff;border:1px solid var(--pvq-ink);overflow:hidden}
+
+/* All body text is black, whatever colour the site theme gives p, td, h6... */
+.pvq-sheet :where(p,div,span,b,dt,dd,td,h1,h2,h6){color:var(--pvq-ink)}
+.pvq-sheet tbody td{color:var(--pvq-ink)!important}
 
 /* Header */
 .pvq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 16px 10px}
@@ -81,7 +86,6 @@ const PVQ_CSS = `
 .pvq-details dt{margin:0;font-weight:400}
 .pvq-details dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .pvq-company{flex:1 1 50%;min-width:0;text-align:right;font-size:14px;line-height:1.75}
-.pvq-company-name{font-weight:700;color:var(--pvq-maroon);font-size:15px}
 .pvq-company a{color:inherit;text-decoration:none}
 
 /* Subject row */
@@ -116,12 +120,11 @@ const PVQ_CSS = `
 .pvq-totals td:last-child{text-align:right;white-space:nowrap}
 .pvq-totals tr + tr td{border-top:1px solid #e3d9c6}
 .pvq-total-row td{font-size:15px;font-weight:700;border-top:0!important}
-.pvq-discount td{color:var(--pvq-red)}
 
 /* Thank-you + terms */
 .pvq-thanks{padding:0 16px 12px;font-size:14px;font-style:italic;font-weight:700}
 .pvq-terms{margin:0 16px 16px;padding:12px 14px;font-size:13px;line-height:1.55}
-.pvq-terms-title{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--pvq-maroon)}
+.pvq-terms-title{margin:0 0 8px;font-size:15px;font-weight:700}
 .pvq-terms p + p{margin-top:6px}
 .pvq-terms hr{border:0;border-top:1px solid #dccfb4;margin:12px 0 8px}
 .pvq-sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--pvq-ink)}
@@ -140,15 +143,19 @@ const PVQ_CSS = `
 .pvq-btn:focus-visible{outline:3px solid var(--pvq-gold);outline-offset:2px}
 .pvq-btn:disabled{opacity:.6;cursor:wait}
 
-/* Tablet & mobile */
-@media (max-width:768px){
+/* Tablet & mobile. "screen" keeps these rules out of the A4 print */
+@media screen and (max-width:768px){
   .pvq-root{padding:0 6px;margin:8px auto}
   .pvq-head,.pvq-parties{padding-left:12px;padding-right:12px}
   .pvq-subject-row,.pvq-footer{padding-left:12px;padding-right:12px}
   .pvq-thanks{padding-left:12px;padding-right:12px}
   .pvq-terms{margin-left:12px;margin-right:12px}
 }
-@media (max-width:600px){
+@media screen and (max-width:640px){
+  .pvq-table-scroll{overflow:visible}
+  .pvq-tools .pvq-btn{width:100%;justify-content:center;min-height:44px}
+}
+@media screen and (max-width:600px){
   .pvq-head{flex-direction:column;gap:8px}
   .pvq-head-right{text-align:left;width:100%}
   .pvq-brand{width:100%;flex-basis:auto}
@@ -159,11 +166,43 @@ const PVQ_CSS = `
   .pvq-btn{width:100%;justify-content:center}
 }
 
-/* Print */
+/* Print: always the full A4 layout, also when printing from a phone */
 @media print{
+  html,body{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important}
   .pvq-no-print{display:none!important}
-  .pvq-root{margin:0;padding:0;max-width:none}
-  .pvq-sheet{border:0}
+  .pvq-root{width:100%;max-width:none;margin:0;padding:0}
+  .pvq-sheet{border:0;overflow:visible}
+  .pvq-table-scroll{overflow:visible}
+  .pvq-table-scroll table{min-width:0}
+  .pvq-table-scroll thead{display:table-header-group}
+  .pvq-table-scroll thead th{padding:6px 4px}
+  .pvq-table-scroll tbody td{padding:5px 4px}
+  .pvq-table-scroll tr{break-inside:avoid;page-break-inside:avoid}
+
+  .pvq-head{padding:0 0 4px}
+  .pvq-logo{max-width:140px}
+  .pvq-title{font-size:22px}
+  .pvq-meta{margin-top:2px;font-size:12px}
+  .pvq-brand-line{margin:4px 0 6px}
+  .pvq-brand-name{font-size:18px}
+  .pvq-bar{height:8px}
+  .pvq-parties{padding:8px 0 4px}
+  .pvq-heading{font-size:14px;margin-bottom:4px}
+  .pvq-details{font-size:12px;gap:2px 12px}
+  .pvq-company{font-size:12px;line-height:1.5}
+  .pvq-subject-row{padding:4px 0 8px;font-size:12px}
+  .pvq-footer{padding:8px 0}
+  .pvq-totals{font-size:12px;max-width:300px}
+  .pvq-totals td{padding:4px 8px}
+  .pvq-total-row td{font-size:13px}
+  .pvq-remarks,.pvq-thanks{padding:0 0 8px}
+  .pvq-terms{margin:0;padding:4px 0 0;line-height:1.4}
+  .pvq-terms-title{font-size:13px;margin-bottom:4px}
+  .pvq-terms p{font-size:11px}
+  .pvq-terms p + p{margin-top:3px}
+  .pvq-terms hr{margin:8px 0 6px}
+  .pvq-terms-title{break-after:avoid;page-break-after:avoid}
+  .pvq-parties,.pvq-footer,.pvq-terms p,.pvq-sign{break-inside:avoid;page-break-inside:avoid}
 }
 `;
 

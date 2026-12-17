@@ -44,6 +44,44 @@ const specsFor = (item, product = {}) =>
     ["Lumens", first(item.lumens, product.lumens)],
   ].filter(([, v]) => v);
 
+/* ---------- Phone layout ----------
+   Up to 640px wide the table is replaced by a list. Print always uses the table. */
+const QIT_CSS = `
+.qit-list,.qit-phone-only{display:none}
+#quotation-table tbody td{color:#000}
+@media screen and (max-width:640px){
+  .qit-root{overflow:visible!important}
+  #quotation-table{display:none!important}
+  .qit-phone-only{display:inline}
+
+  .qit-bar{display:grid!important;grid-template-columns:1fr 1fr;padding:0 12px}
+  .qit-seg{display:grid!important;grid-template-columns:1fr 1fr;grid-column:1 / -1}
+  .qit-seg button{height:40px!important;justify-content:center;font-size:14px!important}
+  .qit-btn{width:100%;height:44px!important;justify-content:center;font-size:14px!important;color:#000!important}
+
+  .qit-menu{
+    position:fixed!important;inset:auto 0 0 0!important;z-index:1000!important;max-height:75vh;overflow-y:auto;
+    padding:8px 8px calc(12px + env(safe-area-inset-bottom))!important;border-radius:16px 16px 0 0!important;
+    box-shadow:0 0 0 100vmax rgba(0,0,0,.4)!important;
+  }
+  .qit-menu label{min-height:44px;margin:0;font-size:16px!important;color:#000!important}
+  .qit-menu input{width:20px;height:20px}
+  .qit-menu button{padding:10px 8px!important;font-size:14px!important}
+
+  .qit-list{display:block;margin:0;padding:0;list-style:none;border-top:1px solid #000;color:#000}
+  .qit-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px;border-bottom:1px solid #cfcfcf;background:#fff}
+  .qit-row:last-child{border-bottom-color:#000}
+  .qit-thumb{display:block;width:64px;height:64px;margin:0;border:1px solid #e3e3e3;border-radius:8px;overflow:hidden;background:#fff}
+  .qit-thumb img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain}
+  .qit-main{grid-column:2;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+  .qit-name{font-size:15px;font-weight:700;line-height:1.3}
+  .qit-specs{margin-top:2px}
+  .qit-sum{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px;font-size:14px}
+  .qit-sum strong{margin-left:auto;font-size:16px;font-weight:700;white-space:nowrap}
+}
+`;
+const rupees = (v) => `₹${(Math.round(Number(v)) || 0).toLocaleString("en-IN")}`;
+
 /* ---------- "Columns" dropdown (hidden when printing) ---------- */
 const COLUMN_LABELS = {
   srNo: "Sr no",
@@ -108,15 +146,20 @@ const ColumnMenu = ({ columns, onChange, onReset }) => {
   const shown = keys.filter((k) => columns[k]).length;
   return (
     <div style={T.wrap} ref={ref}>
-      <button type="button" style={{ ...T.btn, ...(open ? { borderColor: "#d3a01d", color: "#222" } : null) }}
+      <button type="button" className="qit-btn" style={{ ...T.btn, ...(open ? { borderColor: "#d3a01d", color: "#222" } : null) }}
         aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>
         <Svg d="M4 5h16v14H4zM10 5v14M16 5v14" /> Columns <span style={T.count}>{shown}/{keys.length}</span>
       </button>
       {open && (
-        <div style={T.menu} role="menu">
+        <div className="qit-menu" style={T.menu} role="menu">
           <div style={T.menuHead}>
             <span>Show in table &amp; print</span>
-            <button type="button" style={T.link} onClick={onReset}>Reset</button>
+            <span>
+              <button type="button" style={T.link} onClick={onReset}>Reset</button>
+              <span className="qit-phone-only">
+                <button type="button" style={T.link} onClick={() => setOpen(false)}>Done</button>
+              </span>
+            </span>
           </div>
           {keys.map((k) => (
             <label key={k} style={T.item}
@@ -141,7 +184,7 @@ const PAGE_ICON = {
   landscape: "M3 7h18v10H3z",
 };
 const OrientationToggle = ({ value, onChange }) => (
-  <div style={T.seg} role="radiogroup" aria-label="Print orientation">
+  <div className="qit-seg" style={T.seg} role="radiogroup" aria-label="Print orientation">
     {[["portrait", "Portrait"], ["landscape", "Landscape"]].map(([v, label]) => (
       <button key={v} type="button" role="radio" aria-checked={value === v}
         style={value === v ? { ...T.segBtn, ...T.segOn } : T.segBtn}
@@ -183,6 +226,7 @@ const QuotationItemsTable = ({ quotation_id, selectedRevision, readOnly = false 
     try {
       const saved = localStorage.getItem(ORIENT_KEY);
       if (saved === "portrait" || saved === "landscape") setOrientation(saved);
+      else if (window.matchMedia("(max-width:640px)").matches) setOrientation("portrait"); // phones start on portrait A4
     } catch (_) {}
   }, []);
 
@@ -442,7 +486,8 @@ const getFinalPrice = (item) => {
   );
 };
   return (
-    <div className="relative overflow-x-auto">
+    <div className="qit-root relative overflow-x-auto">
+      <style>{QIT_CSS}</style>
       <style jsx>{`
         @media print {
           .no-print {
@@ -458,14 +503,19 @@ const getFinalPrice = (item) => {
       <style>{`@media print {
         .qit-no-print { display: none !important; }
         @page { size: A4 ${orientation}; margin: ${orientation === "portrait" ? "8mm" : "10mm"}; }
-        #quotation-table { width: 100% !important; font-size: ${orientation === "portrait" ? 10 : 12}px !important; }
-        #quotation-table img { max-width: ${orientation === "portrait" ? 44 : 60}px !important; max-height: ${orientation === "portrait" ? 44 : 60}px !important; }
+        .qit-root { overflow: visible !important; }
+        .qit-list { display: none !important; }
+        #quotation-table { display: table !important; width: 100% !important; min-width: 0 !important; font-size: ${orientation === "portrait" ? 10 : 12}px !important; }
+        #quotation-table th, #quotation-table td { white-space: normal !important; font-size: inherit !important; }
+        #quotation-table .qit-cell-img { width: ${orientation === "portrait" ? 44 : 56}px !important; height: ${orientation === "portrait" ? 44 : 56}px !important; margin: 0 auto; }
+        #quotation-table img { max-width: 100% !important; max-height: 100% !important; }
+        #quotation-table .qit-cell-specs { font-size: ${orientation === "portrait" ? 9 : 11}px !important; }
       }`}</style>
-      <div className={NO_PRINT} style={T.bar}>
+      <div className={`qit-bar ${NO_PRINT}`} style={T.bar}>
         <OrientationToggle value={orientation} onChange={changeOrientation} />
         <ColumnMenu columns={visibleColumns} onChange={setVisibleColumns}
           onReset={() => setVisibleColumns(DEFAULT_COLUMNS)} />
-        <button type="button" style={T.btn} onClick={handlePrint}>
+        <button type="button" className="qit-btn" style={T.btn} onClick={handlePrint}>
           <Svg d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v6H7z" /> Print
         </button>
       </div>
@@ -562,7 +612,7 @@ const getFinalPrice = (item) => {
                 {visibleColumns.image && (
                   <td>
                     <div
-                      className="relative group"
+                      className="qit-cell-img relative group"
                       style={{
                         width: "60px",
                         height: "60px",
@@ -617,7 +667,7 @@ const getFinalPrice = (item) => {
                     {(() => {
                       const specs = specsFor(item, product);
                       return visibleColumns.specs && specs.length ? (
-                        <div style={{ marginTop: 2, fontSize: 11, fontWeight: 700, color: "#6b7280" }}>
+                        <div className="qit-cell-specs" style={{ marginTop: 2, fontSize: 11, fontWeight: 700, color: "#000" }}>
                           {specs.map(([k, v]) => `${k}: ${v}`).join(" | ")}
                         </div>
                       ) : null;
@@ -660,6 +710,76 @@ const getFinalPrice = (item) => {
           })}
         </tbody>
       </table>
+
+      {/* ===== Phone list (same items, same "Columns" choices) ===== */}
+      <ul className="qit-list">
+        {items.map((item, index) => {
+          const show = visibleColumns;
+          const isDraggable = !selectedRevision && !readOnly;
+          const specs = show.specs ? specsFor(item, products[item.itemcode]) : [];
+          const codeLine = [show.itemCode && clean(item.itemcode), show.brand && clean(item.brand)]
+            .filter(Boolean).join(" · ");
+          const extras = [
+            show.customerCode && clean(item.customercode) && `Customer code: ${item.customercode}`,
+            show.customerDescription && clean(item.customerdescription),
+            [
+              show.mrp && `MRP: ${rupees(item.mrp)}`,
+              show.discount && `Discount: ${Number(item.discount) || 0}%`,
+            ].filter(Boolean).join(" · "),
+          ].filter(Boolean);
+          const qty = [show.qty && item.quantity, show.unit && clean(item.unit)].filter(Boolean).join(" ");
+          const rate = show.netPrice && rupees(getFinalPrice(item));
+          const photo = (
+            <img
+              src={item.preview || PLACEHOLDER}
+              onError={(e) => {
+                if (e.currentTarget.src !== PLACEHOLDER) e.currentTarget.src = PLACEHOLDER;
+              }}
+              alt=""
+            />
+          );
+          return (
+            <li
+              key={item.id || index}
+              className="qit-row"
+              draggable={isDraggable}
+              onDragStart={(e) => handleDragStart(e, index)}
+              onDragOver={handleDragOver}
+              onDrop={(e) => handleDrop(e, index)}
+            >
+              {show.image &&
+                (readOnly ? (
+                  <span className="qit-thumb">{photo}</span>
+                ) : (
+                  <label className="qit-thumb" title="Tap to change image">
+                    {photo}
+                    <input type="file" accept="image/*" style={{ display: "none" }}
+                      onChange={(e) => handleImageChange(e, index)} />
+                  </label>
+                ))}
+              <div className="qit-main">
+                {(show.srNo || show.itemName) && (
+                  <div className="qit-name">
+                    {show.srNo && `${index + 1}. `}
+                    {show.itemName && item.item_name}
+                  </div>
+                )}
+                {codeLine && <div>{codeLine}</div>}
+                {specs.length > 0 && (
+                  <div className="qit-specs">{specs.map(([k, v]) => `${k}: ${v}`).join(" | ")}</div>
+                )}
+                {extras.map((line) => <div key={line}>{line}</div>)}
+              </div>
+              {(qty || rate || show.amount) && (
+                <div className="qit-sum">
+                  <span>{[qty, rate].filter(Boolean).join(" × ")}</span>
+                  {show.amount && <strong>{rupees(Number(item.quantity) * getFinalPrice(item))}</strong>}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };
