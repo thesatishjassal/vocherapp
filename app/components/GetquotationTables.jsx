@@ -1,6 +1,5 @@
 "use client";
-import { useState, useEffect, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -11,7 +10,6 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 /* ---------- Styles (inline, created once — same palette as the quotation pages) ---------- */
 
 const GOLD = "#d3a01d";
-const GOLD_SOFT = "#fbf5e9";
 const LINE = "#eeeeee";
 const MUTED = "#8a8a8a";
 const INK = "#222";
@@ -24,16 +22,9 @@ const STATUS = {
 };
 const statusKey = (s) => (STATUS[String(s || "").toLowerCase()] ? String(s).toLowerCase() : "active");
 
-const th = {
-  padding: "8px 10px", borderBottom: `1px solid ${LINE}`, color: MUTED, fontSize: 11,
-  fontWeight: 600, textAlign: "left", textTransform: "uppercase", letterSpacing: "0.04em",
-  whiteSpace: "nowrap", background: "#fff",
-};
-const td = { padding: "12px 10px", borderBottom: `1px solid ${LINE}`, verticalAlign: "top" };
-
 const S = {
   card: {
-    padding: 20, background: "#fff", borderRadius: 12, color: INK, fontSize: 13, lineHeight: 1.45,
+    background: "#fff", borderRadius: 12, color: INK, fontSize: 13, lineHeight: 1.45,
     fontFamily: "Arial, Helvetica, sans-serif",
     boxShadow: "0 1px 3px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.04)", boxSizing: "border-box",
   },
@@ -51,69 +42,106 @@ const S = {
   },
   search: { flex: 1, minWidth: 0, border: 0, outline: 0, background: "transparent", font: "inherit", fontSize: 13, color: INK },
   clear: { border: 0, background: "transparent", color: MUTED, fontSize: 16, cursor: "pointer", padding: 0, lineHeight: 1 },
-  tabs: { display: "flex", padding: 3, borderRadius: 8, background: "#f3f3f3" },
-  tab: {
-    display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px", border: 0,
-    borderRadius: 6, background: "transparent", color: MUTED, font: "inherit", fontSize: 12,
-    fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
-  },
-  tabOn: { background: "#fff", color: INK, boxShadow: "0 1px 3px rgba(0,0,0,.1)" },
-  tabCount: { color: MUTED, fontWeight: 400 },
   sort: {
     height: 36, padding: "0 30px 0 10px", border: `1px solid #e3e3e3`, borderRadius: 8, outline: "none",
     font: "inherit", fontSize: 12, color: INK, cursor: "pointer", appearance: "none",
     background: "#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238a8a8a' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E\") no-repeat right 10px center",
   },
-  wrap: { overflowX: "auto" },
-  table: { width: "100%", borderCollapse: "collapse" },
-  th,
-  thNum: { ...th, textAlign: "right" },
-  td,
-  tdNum: { ...td, textAlign: "right", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
-  strong: { fontWeight: 700 },
-  small: { marginTop: 2, color: MUTED, fontSize: 11 },
-  ellipsis: { maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  status: {
-    height: 26, padding: "0 24px 0 10px", border: 0, borderRadius: 999, outline: "none",
-    font: "inherit", fontSize: 12, fontWeight: 600, cursor: "pointer", appearance: "none",
-  },
-  actions: { display: "flex", justifyContent: "flex-end", gap: 2 },
-  iconBtn: {
-    display: "inline-flex", alignItems: "center", justifyContent: "center", width: 30, height: 30,
-    padding: 0, border: 0, borderRadius: 6, background: "transparent", color: MUTED, cursor: "pointer",
-  },
-  empty: { padding: "40px 10px", color: MUTED, textAlign: "center" },
-  // three-dot menu
-  menu: {
-    position: "fixed", zIndex: 1000, minWidth: 160, padding: 4, border: `1px solid ${LINE}`,
-    borderRadius: 10, background: "#fff", boxShadow: "0 8px 24px rgba(0,0,0,.12)",
-  },
-  menuItem: {
-    display: "flex", alignItems: "center", gap: 8, width: "100%", height: 32, padding: "0 10px",
-    border: 0, borderRadius: 6, background: "#fff", color: INK, font: "inherit", fontSize: 13,
-    textAlign: "left", cursor: "pointer", boxSizing: "border-box",
-  },
-  menuSep: { height: 1, margin: "4px 0", background: LINE },
   // pagination
   pager: {
     display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
     marginTop: 12, flexWrap: "wrap", color: MUTED, fontSize: 12,
   },
   pagerLeft: { display: "flex", alignItems: "center", gap: 8 },
-  pagerBtns: { display: "flex", alignItems: "center", gap: 4 },
+  pagerBtns: { display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: 4 },
   pageBtn: {
-    minWidth: 30, height: 30, padding: "0 8px", border: `1px solid #e3e3e3`, borderRadius: 7,
+    minWidth: 34, height: 34, padding: "0 8px", border: `1px solid #e3e3e3`, borderRadius: 7,
     background: "#fff", color: INK, font: "inherit", fontSize: 12, cursor: "pointer",
   },
   pageOn: { borderColor: GOLD, background: GOLD, color: "#fff", fontWeight: 700 },
   pageOff: { opacity: 0.4, cursor: "default" },
   pageGap: { padding: "0 4px", color: MUTED },
   pageSize: {
-    height: 30, padding: "0 24px 0 8px", border: `1px solid #e3e3e3`, borderRadius: 7, outline: "none",
+    height: 34, padding: "0 24px 0 8px", border: `1px solid #e3e3e3`, borderRadius: 7, outline: "none",
     font: "inherit", fontSize: 12, color: INK, cursor: "pointer", appearance: "none",
     background: "#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' fill='none' stroke='%238a8a8a' stroke-width='1.5'%3E%3Cpath d='m1 1 3 3 3-3'/%3E%3C/svg%3E\") no-repeat right 8px center",
   },
 };
+
+/* ---------- List styles ----------
+   Nothing scrolls sideways: the list looks at the width of its own box (container query),
+   so it also fits next to a sidebar.
+     wide (900px+) -> one line per quotation,  tablet -> two lines,  phone -> small card */
+const CSS = `
+.ql { container-type:inline-size; padding:20px; --act:34px; }
+.ql, .ql * { box-sizing:border-box; }
+.ql-tabs { display:flex; padding:3px; border-radius:8px; background:#f3f3f3; }
+.ql-tab { display:inline-flex; align-items:center; justify-content:center; gap:5px; height:34px; padding:0 12px; border:0; border-radius:6px; background:transparent; color:#6b6b6b; font:inherit; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer; }
+.ql-tab i { font-style:normal; font-weight:400; }
+.ql-tab[aria-selected="true"] { background:#fff; color:#222; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+
+.ql-head { display:none; }
+.ql-row { display:grid; gap:6px 8px; align-items:center; padding:14px 0; border-top:1px solid #eee; grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"no total" "client status" "date acts" "person acts"; }
+.ql-row.draft { grid-template-areas:"no total" "client person" "date acts"; }
+.ql-row > * { min-width:0; }
+.ql-no { grid-area:no; } .ql-client { grid-area:client; } .ql-date { grid-area:date; } .ql-person { grid-area:person; }
+.ql-total { grid-area:total; text-align:right; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ql-status { grid-area:status; justify-self:end; }
+.ql-acts { grid-area:acts; justify-self:end; display:flex; gap:4px; }
+.ql-cut { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ql-sub { color:#707070; font-size:12px; }
+.ql-date, .ql-person { color:#707070; font-size:12px; }
+.ql-row.draft .ql-person { text-align:right; }
+.ql a.ql-link { color:#222; font-weight:700; text-decoration:none; }
+.ql a.ql-link:hover { color:#946c00; }
+.ql-status select { height:28px; padding:0 24px 0 10px; border:0; border-radius:999px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; appearance:none; }
+
+/* coloured action icons */
+.ql .ql-act { display:inline-flex; align-items:center; justify-content:center; flex:0 0 var(--act); width:var(--act); height:var(--act); padding:0; border:0; border-radius:8px; color:var(--c); background:var(--b); cursor:pointer; text-decoration:none; touch-action:manipulation; transition:background .12s, color .12s; }
+.ql .ql-act:hover { color:#fff; background:var(--c); }
+.ql-act.view { --c:#2f5fd0; --b:#eaf0fd; }
+.ql-act.edit { --c:#a87900; --b:#fbf1d8; }
+.ql-act.copy { --c:#1f8a4c; --b:#e8f6ee; }
+.ql-act.del  { --c:#d03a3a; --b:#fdecec; }
+.ql-act:focus-visible, .ql-tab:focus-visible, .ql-status select:focus-visible { outline:2px solid #d3a01d; outline-offset:1px; }
+.ql-empty { padding:40px 10px; border-top:1px solid #eee; color:#707070; text-align:center; }
+
+/* phone: tabs share the full width, count under the name */
+@container (max-width:519px) {
+  .ql-tabs { flex:1 1 100%; }
+  .ql-tab { flex:1 1 auto; flex-direction:column; gap:0; height:42px; padding:0 4px; line-height:1.25; }
+  .ql-tools select { flex:1 1 100%; }
+}
+/* tablet: two lines */
+@container (min-width:620px) {
+  .ql-row { gap:6px 14px; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 104px calc(4 * var(--act) + 12px);
+    grid-template-areas:"no client total acts" "date person . status"; }
+  .ql-row.draft { grid-template-areas:"no client total acts" "date person . ."; }
+  .ql-row.draft .ql-person { text-align:left; }
+}
+/* wide: one line with headings */
+@container (min-width:900px) {
+  .ql-head, .ql-row, .ql-row.draft { display:grid; gap:14px; padding:12px 8px;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1.5fr) 84px minmax(0,1fr) 100px 100px calc(4 * var(--act) + 12px);
+    grid-template-areas:"no client date person total status acts"; }
+  .ql-head { padding:8px; color:#707070; font-size:12px; font-weight:600; }
+  .ql-head .ql-total { font-weight:600; }
+  .ql-head .ql-status { justify-self:start; }
+  .ql-row:hover { background:#fafafa; }
+  .ql-status { justify-self:start; }
+  .ql-date, .ql-person { font-size:13px; }
+}
+@media (max-width:640px) { .ql { padding:14px; } }
+/* touch screens: bigger targets, and 16px text so iPad / iPhone don't zoom in */
+@media (pointer:coarse) {
+  .ql { --act:40px; }
+  .ql input, .ql .ql-tools select { font-size:16px !important; }
+  .ql-tools select, .ql-tools label { height:42px !important; }
+  .ql-tab { height:40px; }
+  .ql-status select { height:34px; font-size:16px; padding-left:12px; }
+}
+`;
 
 const PAGE_SIZES = [10, 25, 50, 100];
 
@@ -133,19 +161,6 @@ const pageList = (page, total) => {
 const caret = (color) =>
   `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' fill='none' stroke='${encodeURIComponent(color)}' stroke-width='1.5'%3E%3Cpath d='m1 1 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 9px center`;
 
-// Hover effects done on the DOM node (no re-render)
-const rowOn = (e) => (e.currentTarget.style.background = "#fafafa");
-const rowOff = (e) => (e.currentTarget.style.background = "transparent");
-const iconOn = (e) => {
-  const danger = e.currentTarget.dataset.danger;
-  e.currentTarget.style.background = danger ? "#fdecec" : GOLD_SOFT;
-  e.currentTarget.style.color = danger ? RED : GOLD;
-};
-const iconOff = (e) => {
-  e.currentTarget.style.background = "transparent";
-  e.currentTarget.style.color = MUTED;
-};
-
 const Icon = ({ d, size = 15 }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor"
     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -159,79 +174,19 @@ const ICON = {
   trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
   plus: "M12 5v14M5 12h14",
-  dots: "M12 6h.01M12 12h.01M12 18h.01",
   prev: "M15 18l-6-6 6-6",
   next: "M9 18l6-6-6-6",
 };
 
-const menuOn = (e) => {
-  e.currentTarget.style.background = e.currentTarget.dataset.danger ? "#fdecec" : "#f6f6f6";
-};
-const menuOff = (e) => (e.currentTarget.style.background = "#fff");
-
-/* Three-dot button + dropdown. The menu is position: fixed so the table's
-   horizontal scroll never cuts it off; it opens under the button (or above if no room). */
-const RowMenu = ({ items, label }) => {
-  const [pos, setPos] = useState(null);
-  const btnRef = useRef(null);
-  const menuRef = useRef(null);
-
-  useEffect(() => {
-    if (!pos) return;
-    const close = (e) => {
-      if (menuRef.current?.contains(e.target) || btnRef.current?.contains(e.target)) return;
-      setPos(null);
-    };
-    const shut = () => setPos(null);
-    const esc = (e) => e.key === "Escape" && (setPos(null), btnRef.current?.focus());
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", esc);
-    window.addEventListener("scroll", shut, true);
-    window.addEventListener("resize", shut);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", esc);
-      window.removeEventListener("scroll", shut, true);
-      window.removeEventListener("resize", shut);
-    };
-  }, [pos]);
-
-  const toggle = () => {
-    if (pos) return setPos(null);
-    const r = btnRef.current.getBoundingClientRect();
-    const menuH = items.length * 32 + 20;
-    const below = r.bottom + 4 + menuH < window.innerHeight;
-    setPos({ top: below ? r.bottom + 4 : r.top - 4 - menuH, right: window.innerWidth - r.right });
-  };
-
-  return (
-    <>
-      <button ref={btnRef} type="button" style={{ ...S.iconBtn, ...(pos ? { background: GOLD_SOFT, color: GOLD } : null) }}
-        onMouseOver={iconOn} onMouseOut={(e) => !pos && iconOff(e)}
-        onClick={toggle} aria-haspopup="menu" aria-expanded={!!pos} aria-label={label} title="Actions">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-          strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d={ICON.dots} /></svg>
-      </button>
-      {pos && (
-        <div ref={menuRef} role="menu" style={{ ...S.menu, top: pos.top, right: pos.right }}>
-          {items.map((it, i) =>
-            it === "sep" ? (
-              <div key={`sep-${i}`} style={S.menuSep} />
-            ) : (
-              <button key={it.label} type="button" role="menuitem" data-danger={it.danger ? "1" : undefined}
-                style={{ ...S.menuItem, color: it.danger ? RED : INK }}
-                onMouseOver={menuOn} onMouseOut={menuOff}
-                onClick={() => { setPos(null); it.onClick(); }}>
-                <span style={{ color: it.danger ? RED : MUTED, display: "inline-flex" }}><Icon d={it.icon} size={14} /></span>
-                {it.label}
-              </button>
-            )
-          )}
-        </div>
-      )}
-    </>
+/* Coloured icon for one action: a link when it has href, otherwise a button */
+const Action = ({ type, icon, label, href, onClick }) =>
+  href ? (
+    <Link href={href} className={`ql-act ${type}`} title={label} aria-label={label}><Icon d={icon} size={16} /></Link>
+  ) : (
+    <button type="button" className={`ql-act ${type}`} title={label} aria-label={label} onClick={onClick}>
+      <Icon d={icon} size={16} />
+    </button>
   );
-};
 
 /* ---------- Formatting ---------- */
 
@@ -243,8 +198,8 @@ const money = (v) =>
   `₹${(Number(v) || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 const formatDate = (iso) =>
   iso ? new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "N/A";
-const formatTime = (iso) =>
-  iso ? new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true }) : "";
+/** Total with GST (older rows only have amount_with_gst) */
+const totalOf = (q) => Number(q.amount_including_gst ?? q.amount_with_gst) || 0;
 
 const SORTS = [
   ["latest", "Newest first"],
@@ -266,7 +221,6 @@ const GetQuotationTables = () => {
   const [userDetails, setUserDetails] = useState(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
-  const router = useRouter();
 
   useEffect(() => {
     const cookie = Cookies.get("user_details");
@@ -383,10 +337,9 @@ const GetQuotationTables = () => {
           .some((v) => String(v ?? "").toLowerCase().includes(term));
       })
       .sort((a, b) => {
-        const amt = (q) => Number(q.amount_including_gst ?? q.amount_with_gst) || 0;
         if (sortOrder === "oldest") return a.quotation_id - b.quotation_id;
-        if (sortOrder === "amount_high") return amt(b) - amt(a);
-        if (sortOrder === "amount_low") return amt(a) - amt(b);
+        if (sortOrder === "amount_high") return totalOf(b) - totalOf(a);
+        if (sortOrder === "amount_low") return totalOf(a) - totalOf(b);
         return b.quotation_id - a.quotation_id;
       });
   }, [quotations, searchQuery, statusFilter, sortOrder]);
@@ -427,7 +380,9 @@ const GetQuotationTables = () => {
   ];
 
   return (
-    <section style={S.card}>
+    <section className="ql" style={S.card}>
+      <style>{CSS}</style>
+
       {/* ---------- Header ---------- */}
       <header style={S.head}>
         <div>
@@ -443,13 +398,13 @@ const GetQuotationTables = () => {
       </header>
 
       {/* ---------- Search, status, sort ---------- */}
-      <div style={S.tools}>
+      <div className="ql-tools" style={S.tools}>
         <label style={S.searchWrap}>
           <Icon d={ICON.search} size={14} />
           <input
             type="search" style={S.search} value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search quotation no, client, salesperson or subject"
+            placeholder="Search number, client, salesperson…"
             aria-label="Search quotations"
           />
           {searchQuery && (
@@ -457,12 +412,11 @@ const GetQuotationTables = () => {
           )}
         </label>
 
-        <div style={S.tabs} role="tablist" aria-label="Filter by status">
+        <div className="ql-tabs" role="tablist" aria-label="Filter by status">
           {tabs.map(([key, label, count]) => (
             <button key={key || "all"} type="button" role="tab" aria-selected={statusFilter === key}
-              style={statusFilter === key ? { ...S.tab, ...S.tabOn } : S.tab}
-              onClick={() => setStatusFilter(key)}>
-              {label} <span style={S.tabCount}>{count}</span>
+              className="ql-tab" onClick={() => setStatusFilter(key)}>
+              {label} <i>{count}</i>
             </button>
           ))}
         </div>
@@ -474,150 +428,86 @@ const GetQuotationTables = () => {
 
       {/* ---------- Drafts ---------- */}
       {statusFilter === "drafts" && (
-        <div style={S.wrap}>
-          <table style={S.table}>
-            <thead>
-              <tr>
-                <th style={S.th}>Draft</th>
-                <th style={S.th}>Client</th>
-                <th style={S.thNum}>Items</th>
-                <th style={S.thNum}>Total</th>
-                <th style={S.th}>Last saved</th>
-                <th style={{ ...S.th, textAlign: "right" }}><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {shownDrafts.map((d) => (
-                <tr key={d.id} onMouseOver={rowOn} onMouseOut={rowOff}>
-                  <td style={S.td}>
-                    <Link href={`/addquotation?draft=${d.id}`} style={{ ...S.strong, color: INK, textDecoration: "none" }}>
-                      {d.title || "Untitled draft"}
-                    </Link>
-                    <div style={S.small}>Draft #{d.id}{d.created_by ? ` · by ${d.created_by}` : ""}</div>
-                  </td>
-                  <td style={S.td}><div style={S.ellipsis}>{d.client_name || "—"}</div></td>
-                  <td style={S.tdNum}>{d.item_count}</td>
-                  <td style={S.tdNum}><span style={S.strong}>{money(d.total)}</span></td>
-                  <td style={{ ...S.td, whiteSpace: "nowrap" }}>
-                    {formatDate(d.updated_at || d.created_at)}
-                    <div style={S.small}>{formatTime(d.updated_at || d.created_at)}</div>
-                  </td>
-                  <td style={S.td}>
-                    <div style={S.actions}>
-                      <RowMenu
-                        label={`Actions for draft ${d.id}`}
-                        items={[
-                          { label: "Continue editing", icon: ICON.edit, onClick: () => router.push(`/addquotation?draft=${d.id}`) },
-                          "sep",
-                          { label: "Delete draft", icon: ICON.trash, danger: true, onClick: () => handleDeleteDraft(d.id) },
-                        ]}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              ))}
-              {!draftsLoading && shownDrafts.length === 0 && (
-                <tr>
-                  <td style={S.empty} colSpan={6}>
-                    {drafts.length ? "No drafts match your search." : "No drafts. On a new quotation, press “Save draft” to keep it here."}
-                  </td>
-                </tr>
-              )}
-              {draftsLoading && <tr><td style={S.empty} colSpan={6}>Loading drafts…</td></tr>}
-            </tbody>
-          </table>
+        <div>
+          {shownDrafts.map((d) => (
+            <div className="ql-row draft" key={d.id}>
+              <div className="ql-no">
+                <Link href={`/addquotation?draft=${d.id}`} className="ql-link ql-cut">{d.title || "Untitled draft"}</Link>
+                <span className="ql-sub ql-cut">Draft #{d.id}{d.created_by ? ` · by ${d.created_by}` : ""}</span>
+              </div>
+              <div className="ql-client ql-cut" title={d.client_name}>{d.client_name || "—"}</div>
+              <div className="ql-date">{formatDate(d.updated_at || d.created_at)}</div>
+              <div className="ql-person">{Number(d.item_count) || 0} {Number(d.item_count) === 1 ? "item" : "items"}</div>
+              <div className="ql-total">{money(d.total)}</div>
+              <div className="ql-acts">
+                <Action type="edit" icon={ICON.edit} label={`Continue draft ${d.id}`} href={`/addquotation?draft=${d.id}`} />
+                <Action type="del" icon={ICON.trash} label={`Delete draft ${d.id}`} onClick={() => handleDeleteDraft(d.id)} />
+              </div>
+            </div>
+          ))}
+          {!draftsLoading && shownDrafts.length === 0 && (
+            <div className="ql-empty">
+              {drafts.length ? "No drafts match your search." : "No drafts. On a new quotation, press “Save draft” to keep it here."}
+            </div>
+          )}
+          {draftsLoading && <div className="ql-empty">Loading drafts…</div>}
         </div>
       )}
 
-      {/* ---------- Table ---------- */}
+      {/* ---------- Quotations ---------- */}
       {statusFilter !== "drafts" && (<>
-      <div style={S.wrap}>
-        <table style={S.table}>
-          <thead>
-            <tr>
-              <th style={S.th}>Quotation</th>
-              <th style={S.th}>Client</th>
-              <th style={S.th}>Date</th>
-              <th style={S.th}>Salesperson</th>
-              <th style={S.thNum}>Total (incl. GST)</th>
-              <th style={S.th}>Status</th>
-              <th style={{ ...S.th, textAlign: "right" }}><span style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {pageRows.map((q) => {
-              const key = statusKey(q.status);
-              const st = STATUS[key];
-              return (
-                <tr key={q.quotation_id} onMouseOver={rowOn} onMouseOut={rowOff}>
-                  <td style={S.td}>
-                    <Link href={`/viewquotation/${q.quotation_id}`} style={{ ...S.strong, color: INK, textDecoration: "none" }}>
-                      {formatQuotationNo(q.quotation_no)}
-                    </Link>
-                    <div style={{ ...S.small, ...S.ellipsis }} title={q.subject}>
-                      {q.subject || "No subject"}
-                    </div>
-                  </td>
-                  <td style={S.td}>
-                    <div style={S.ellipsis}>{q.client_name || q.businessname || "—"}</div>
-                    <div style={S.small}>ID {q.quotation_id}</div>
-                  </td>
-                  <td style={{ ...S.td, whiteSpace: "nowrap" }}>
-                    {formatDate(q.created_at)}
-                    <div style={S.small}>{formatTime(q.created_at)}</div>
-                  </td>
-                  <td style={S.td}>
-                    {q.salesperson || "—"}
-                    {q.created_by && q.created_by !== q.salesperson && (
-                      <div style={S.small}>by {q.created_by}</div>
-                    )}
-                  </td>
-                  <td style={S.tdNum}>
-                    <span style={S.strong}>{money(q.amount_including_gst)}</span>
-                    <div style={S.small}>
-                      {money(q.without_gst)} + GST {money(q.gst_amount)}
-                    </div>
-                  </td>
-                  <td style={S.td}>
-                    <select
-                      value={st.label}
-                      onChange={(e) => handleStatusChange(q.quotation_id, e.target.value)}
-                      style={{ ...S.status, color: st.color, background: `${st.bg} ${caret(st.color)}` }}
-                      aria-label={`Status for ${formatQuotationNo(q.quotation_no)}`}
-                    >
-                      {Object.values(STATUS).map((s) => <option key={s.label} value={s.label}>{s.label}</option>)}
-                    </select>
-                  </td>
-                  <td style={S.td}>
-                    <div style={S.actions}>
-                      <RowMenu
-                        label={`Actions for ${formatQuotationNo(q.quotation_no)}`}
-                        items={[
-                          { label: "View", icon: ICON.view, onClick: () => router.push(`/viewquotation/${q.quotation_id}`) },
-                          { label: "Edit", icon: ICON.edit, onClick: () => router.push(`/editquotation/${q.quotation_id}`) },
-                          { label: "Clone", icon: ICON.copy, onClick: () => handleClone(q.quotation_id) },
-                          "sep",
-                          { label: "Delete", icon: ICON.trash, danger: true, onClick: () => handleDelete(q.quotation_id) },
-                        ]}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+      <div>
+        {pageRows.length > 0 && (
+          <div className="ql-head" aria-hidden="true">
+            <span className="ql-no">Quotation</span>
+            <span className="ql-client">Client</span>
+            <span className="ql-date" style={{ fontSize: 12 }}>Date</span>
+            <span className="ql-person" style={{ fontSize: 12 }}>Salesperson</span>
+            <span className="ql-total">Total</span>
+            <span className="ql-status">Status</span>
+            <span className="ql-acts" />
+          </div>
+        )}
+        {pageRows.map((q) => {
+          const st = STATUS[statusKey(q.status)];
+          const no = formatQuotationNo(q.quotation_no);
+          const client = q.client_name || q.businessname || "—";
+          return (
+            <div className="ql-row" key={q.quotation_id}>
+              <div className="ql-no">
+                <Link href={`/viewquotation/${q.quotation_id}`} className="ql-link ql-cut">{no}</Link>
+                {q.subject && <span className="ql-sub ql-cut" title={q.subject}>{q.subject}</span>}
+              </div>
+              <div className="ql-client ql-cut" title={client}>{client}</div>
+              <div className="ql-date" title={q.created_at ? new Date(q.created_at).toLocaleString("en-IN") : ""}>{formatDate(q.created_at)}</div>
+              <div className="ql-person ql-cut" title={q.created_by ? `Created by ${q.created_by}` : ""}>{q.salesperson || "—"}</div>
+              <div className="ql-total" title={`${money(q.without_gst)} + GST ${money(q.gst_amount)}`}>{money(totalOf(q))}</div>
+              <div className="ql-status">
+                <select
+                  value={st.label}
+                  onChange={(e) => handleStatusChange(q.quotation_id, e.target.value)}
+                  style={{ color: st.color, background: `${st.bg} ${caret(st.color)}` }}
+                  aria-label={`Status for ${no}`}
+                >
+                  {Object.values(STATUS).map((s) => <option key={s.label} value={s.label}>{s.label}</option>)}
+                </select>
+              </div>
+              <div className="ql-acts">
+                <Action type="view" icon={ICON.view} label={`View ${no}`} href={`/viewquotation/${q.quotation_id}`} />
+                <Action type="edit" icon={ICON.edit} label={`Edit ${no}`} href={`/editquotation/${q.quotation_id}`} />
+                <Action type="copy" icon={ICON.copy} label={`Clone ${no}`} onClick={() => handleClone(q.quotation_id)} />
+                <Action type="del" icon={ICON.trash} label={`Delete ${no}`} onClick={() => handleDelete(q.quotation_id)} />
+              </div>
+            </div>
+          );
+        })}
 
-            {!loading && filteredQuotations.length === 0 && (
-              <tr>
-                <td style={S.empty} colSpan={7}>
-                  {quotations.length ? "No quotations match your search." : "No quotations yet — create your first one."}
-                </td>
-              </tr>
-            )}
-            {loading && (
-              <tr><td style={S.empty} colSpan={7}>Loading quotations…</td></tr>
-            )}
-          </tbody>
-        </table>
+        {!loading && filteredQuotations.length === 0 && (
+          <div className="ql-empty">
+            {quotations.length ? "No quotations match your search." : "No quotations yet — create your first one."}
+          </div>
+        )}
+        {loading && <div className="ql-empty">Loading quotations…</div>}
       </div>
 
       {!loading && filteredQuotations.length > 0 && (

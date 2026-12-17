@@ -8,11 +8,9 @@ import CustomAddModal from "./CustomAddModal";
 /* ---------- Styles (inline, created once) ---------- */
 
 const GOLD = "#d3a01d";
-const GOLD_SOFT = "#fbf5e9";
 const LINE = "#eeeeee";
 const MUTED = "#8a8a8a";
 const INK = "#222";
-const RED = "#d64545";
 
 const th = {
   padding: "8px 10px", borderBottom: `1px solid ${LINE}`, color: MUTED, fontSize: 11,
@@ -26,13 +24,11 @@ const S = {
   root: { color: INK, fontSize: 13, lineHeight: 1.45 },
   bar: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 },
   count: { color: MUTED, fontSize: 12 },
-  wrap: { overflowX: "auto" },
   table: { width: "100%", borderCollapse: "collapse" },
   th,
   thNum: { ...th, textAlign: "right" },
   thSr: { ...th, width: 32 },
   thName: { ...th, minWidth: 260 },
-  thActions: { ...th, width: 96 },
   td,
   tdMuted: { ...td, color: MUTED },
   tdCode: { ...td, fontWeight: 600, whiteSpace: "nowrap" },
@@ -41,26 +37,19 @@ const S = {
   name: { maxWidth: 460, textAlign: "left", textTransform: "none" },
   remarks: { marginTop: 4, color: MUTED, fontSize: 12 },
   img: { width: 40, height: 40, borderRadius: 6, objectFit: "cover" },
-  actions: { display: "flex", justifyContent: "flex-end", gap: 2 },
-  iconBtn: {
-    display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28,
-    padding: 0, border: 0, borderRadius: 6, background: "transparent", color: MUTED, cursor: "pointer",
-  },
-  empty: { padding: "36px 10px", color: MUTED, textAlign: "center" },
   totalCell: { ...td, borderBottom: 0, color: MUTED, textAlign: "right" },
   totalValue: { marginLeft: 16, color: INK, fontSize: 14, fontWeight: 700, fontVariantNumeric: "tabular-nums" },
-  add: { display: "flex", gap: 8, marginTop: 12 },
+  add: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 },
   addBtn: {
-    display: "inline-flex", alignItems: "center", gap: 6, height: 34, padding: "0 14px",
+    display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 14px",
     border: `1px solid ${GOLD}`, borderRadius: 8, background: GOLD, color: "#fff",
     font: "inherit", fontWeight: 600, cursor: "pointer",
   },
   addGhost: {
-    display: "inline-flex", alignItems: "center", gap: 6, height: 34, padding: "0 14px",
+    display: "inline-flex", alignItems: "center", gap: 6, height: 40, padding: "0 14px",
     border: `1px solid ${LINE}`, borderRadius: 8, background: "#fff", color: INK,
     font: "inherit", fontWeight: 600, cursor: "pointer",
   },
-  srOnly: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" },
   // column menu
   colWrap: { position: "relative" },
   colToggle: {
@@ -81,21 +70,105 @@ const S = {
 };
 
 // Hover effects done on the DOM node (no re-render), same pattern as the modals
-const rowOn = (e) => (e.currentTarget.style.background = "#fafafa");
-const rowOff = (e) => (e.currentTarget.style.background = "transparent");
-const iconOn = (e) => {
-  const danger = e.currentTarget.dataset.danger;
-  e.currentTarget.style.background = danger ? "#fdecec" : GOLD_SOFT;
-  e.currentTarget.style.color = danger ? RED : GOLD;
-};
-const iconOff = (e) => {
-  e.currentTarget.style.background = "transparent";
-  e.currentTarget.style.color = MUTED;
-};
 const softOn = (e) => (e.currentTarget.style.background = "#fafafa");
 const softOff = (e) => (e.currentTarget.style.background = "#fff");
 const dimOn = (e) => (e.currentTarget.style.filter = "brightness(.95)");
 const dimOff = (e) => (e.currentTarget.style.filter = "none");
+
+/* ---------- Items list styles ----------
+   Screen: a list that always fits its box, so there is no sideways scroll.
+     wide box (900px+) -> one line per item
+     tablet            -> item on top, all fields on one line below
+     phone             -> item, then Qty + Disc, then prices, then the buttons
+   It looks at the width of the box itself (container query), so a sidebar or page padding can't break it.
+   Print: the normal table with every column. */
+const CSS = `
+.qtb-box { container-type:inline-size; width:100%; min-width:0; }
+.qtb-list, .qtb-list * { box-sizing:border-box; }
+.qtb-list { border:1px solid #e6e6e6; border-radius:10px; overflow:hidden; background:#fff; }
+.qtb-head { display:none; }
+.qtb-empty { padding:32px 12px; color:#777; text-align:center; }
+
+/* phone layout (default) */
+.qtb-row { display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px 8px; padding:12px; border-top:1px solid #eee; }
+.qtb-list > .qtb-row:first-child, .qtb-head + .qtb-row { border-top:0; }
+.qtb-sr { flex:0 0 20px; color:#777; }
+.qtb-img { flex:0 0 44px; }
+.qtb-img:empty { display:none; }
+.qtb-img img { display:block; width:44px; height:44px; border-radius:6px; object-fit:cover; }
+.qtb-item { flex:1 1 0; min-width:0; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; text-transform:none; white-space:normal; cursor:pointer; overflow-wrap:anywhere; }
+.qtb-item span { display:block; }
+.qtb-code { font-weight:700; }
+.qtb-item:hover .qtb-code { color:#946c00; }
+.qtb-meta { margin-top:3px; color:#707070; font-size:12px; }
+.qtb-nums { order:3; flex:0 0 100%; display:flex; flex-wrap:wrap; gap:10px 12px; align-items:flex-end; }
+.qtb-f { flex:1 1 auto; min-width:0; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.qtb-f::before { content:attr(data-label); display:block; margin-bottom:3px; color:#777; font-size:11.5px; font-weight:400; }
+.qtb-f.qty, .qtb-f.disc { order:-1; flex:1 1 calc(50% - 6px); text-align:left; }
+.qtb-f.mrp { text-align:left; }
+.qtb-f.amt { font-weight:700; }
+.qtb-step { display:flex; height:42px; border:1px solid #d5d5d5; border-radius:8px; overflow:hidden; background:#fff; }
+.qtb-step:focus-within, .qtb-in:focus { outline:none; border-color:#d3a01d; box-shadow:0 0 0 2px rgba(211,160,29,.25); }
+.qtb-step button { flex:0 0 42px; padding:0; border:0; background:#f6f6f6; color:#333; font-size:19px; line-height:1; cursor:pointer; touch-action:manipulation; }
+.qtb-step button:hover:not(:disabled) { background:#f8edcc; }
+.qtb-step button:disabled { color:#bbb; cursor:default; }
+.qtb-step input { flex:1 1 0; width:0; min-width:0; padding:0; border:0; outline:none; background:transparent; color:#222; font-size:16px; text-align:center; }
+.qtb-in { display:block; width:100%; height:42px; padding:0 4px; border:1px solid #d5d5d5; border-radius:8px; background:#fff; color:#222; font-size:16px; text-align:center; }
+.qtb-in:disabled { background:#f4f4f4; color:#888; }
+.qtb-in { appearance:textfield; -moz-appearance:textfield; }
+.qtb-in::-webkit-inner-spin-button, .qtb-in::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.qtb-acts { order:4; flex:0 0 100%; display:flex; gap:8px; }
+.qtb-act { display:inline-flex; flex:1 1 0; align-items:center; justify-content:center; gap:6px; height:40px; padding:0; border:1px solid #e6e6e6; border-radius:8px; background:#fff; color:#666; font:inherit; font-size:12.5px; cursor:pointer; touch-action:manipulation; }
+.qtb-act:hover { background:#fbf5e9; color:#946c00; }
+.qtb-act.del:hover { background:#fdecec; color:#c0392b; }
+.qtb-total { display:flex; justify-content:flex-end; align-items:baseline; gap:16px; padding:12px; border-top:1px solid #e6e6e6; background:#faf8f2; color:#666; }
+.qtb-total b { color:#222; font-size:15px; font-variant-numeric:tabular-nums; }
+
+/* tablet: buttons at the top right, all fields on one line under the item */
+@container (min-width:480px) {
+  .qtb-acts { order:2; flex:0 0 auto; gap:0; margin:-6px -6px 0 0; }
+  .qtb-act { flex:0 0 40px; border:0; background:transparent; }
+  .qtb-act span { display:none; }
+  .qtb-nums { flex-wrap:nowrap; padding-left:28px; }
+  .qtb-f.mrp, .qtb-f.net, .qtb-f.amt { flex:1 1 0; padding-bottom:12px; text-align:right; }
+  .qtb-f.mrp::before, .qtb-f.net::before, .qtb-f.amt::before { margin-bottom:14px; }
+  .qtb-f.qty { flex:0 0 128px; }
+  .qtb-f.disc { flex:0 0 72px; }
+}
+
+/* wide: one line per item, with column headings */
+@container (min-width:900px) {
+  .qtb-head, .qtb-row { display:flex; flex-wrap:nowrap; align-items:center; gap:10px; padding:10px 12px; }
+  .qtb-head { background:#faf8f2; color:#666; font-size:12px; font-weight:700; }
+  .qtb-head + .qtb-row { border-top:1px solid #e6e6e6; }
+  .qtb-img:empty { display:block; }
+  .qtb-nums { display:contents; }
+  .qtb-f, .qtb-f.mrp, .qtb-f.net, .qtb-f.amt { order:3; padding:0; text-align:right; }
+  .qtb-f::before { display:none !important; }
+  .qtb-f.mrp { flex:0 0 70px; }
+  .qtb-f.qty { order:3; flex:0 0 112px; text-align:center; }
+  .qtb-f.disc { order:3; flex:0 0 62px; text-align:center; }
+  .qtb-f.net { flex:0 0 82px; }
+  .qtb-f.amt { flex:0 0 96px; }
+  .qtb-acts { order:4; flex:0 0 96px; margin:0; }
+  .qtb-act { flex:0 0 32px; height:36px; }
+  .qtb-step, .qtb-in { height:36px; }
+  .qtb-step button { flex-basis:32px; }
+  .qtb-step input, .qtb-in { font-size:14px; }
+  .qtb-total { padding-right:118px; }
+}
+/* touch screens: keep 16px text so iPad / iPhone don't zoom in when a box is tapped */
+@media (pointer:coarse) {
+  .qtb-list .qtb-step input, .qtb-list .qtb-in { font-size:16px; }
+  .qtb-list .qtb-step, .qtb-list .qtb-in, .qtb-list .qtb-act { height:42px; }
+}
+
+.qtb-print { display:none; }
+@media print {
+  .qtb-box { display:none !important; }
+  .qtb-print { display:block !important; }
+}
+`;
 
 /* ---------- Specs from the item name -> DB columns (cct, beamangle, cri, cutoutdia, lumens) ---------- */
 
@@ -144,6 +217,9 @@ const imgSrc = (src, base = "") => {
   return `${base || ""}${v.startsWith("/") ? "" : "/"}${v}`;
 };
 const plain = (v) => (Number(v) || 0).toLocaleString("en-IN");
+
+/** Always a free id, also after rows were deleted (used as the React key) */
+const nextId = (list) => Math.max(0, ...list.map((r) => Number(r.id) || 0)) + 1;
 
 const COLUMN_LABELS = {
   Image: "Image",
@@ -324,8 +400,11 @@ const QuotationTable = ({
   };
 
   /* ---------- Effects ---------- */
+  // Saved items are copied in once only, so deleting the last row doesn't bring them all back
+  const itemsLoaded = useRef(false);
   useEffect(() => {
-    if (items.length > 0 && rows.length === 0) {
+    if (items.length > 0 && !itemsLoaded.current) {
+      itemsLoaded.current = true;
       setRows(
         items.map((item, index) => {
           const mrp = Number(item.mrp) || 0;
@@ -358,7 +437,7 @@ const QuotationTable = ({
         }).map(withSpecs)
       );
     }
-  }, [items, rows.length]);
+  }, [items]);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -492,7 +571,7 @@ const QuotationTable = ({
       );
       setEditRowIndex(null);
     } else {
-      setRows((prev) => [...prev, { id: prev.length + 1, ...payload }]);
+      setRows((prev) => [...prev, { ...payload, id: nextId(prev) }]);
     }
 
     resetNewRow();
@@ -524,7 +603,7 @@ const QuotationTable = ({
     if (!savedItem) return;
 
     const newRowData = {
-      id: editIndex !== null ? rows[editIndex].id : rows.length + 1,
+      id: editIndex !== null ? rows[editIndex].id : nextId(rows),
       customerCode: rowData.cus_customercode || "",
       customerDescription: rowData.cus_customerdescription || "",
       itemCode: rowData.cus_itemcode || "",
@@ -616,7 +695,30 @@ const QuotationTable = ({
     setShowCusAddModal(true);
   };
 
+  // Always start from an empty form: a cancelled edit must not turn "Add" into "overwrite that row"
+  const openAdd = (open) => {
+    resetNewRow();
+    setEditRowIndex(null);
+    open(true);
+  };
+
+  /* Qty / Disc % typed right in the list (same maths as the modal) */
+  const setQty = (index, value) =>
+    setRows((prev) => prev.map((r, i) =>
+      i === index ? { ...r, qty: value, amount: calculateAmount(value, r.netPrice) } : r));
+
+  const setDiscount = (index, value) => {
+    const discount = Number(value) > 100 ? 100 : Number(value) < 0 ? 0 : value;
+    setRows((prev) => prev.map((r, i) => {
+      if (i !== index) return r;
+      const netPrice = calculateNetPrice(r.mrp, discount);
+      return { ...r, discount, netPrice, amount: calculateAmount(r.qty, netPrice) };
+    }));
+  };
+  const selectAll = (e) => e.target.select();
+
   const handleDeleteRow = (index) => {
+    if (!window.confirm("Delete this item?")) return;
     setRows((prevRows) => prevRows.filter((_, i) => i !== index));
   };
 
@@ -626,6 +728,8 @@ const QuotationTable = ({
   /* ---------- JSX ---------- */
   return (
     <section style={S.root}>
+      <style>{CSS}</style>
+
       <div className="no-print" style={S.bar}>
         <span style={S.count}>
           {rows.length} {rows.length === 1 ? "item" : "items"}
@@ -633,7 +737,106 @@ const QuotationTable = ({
         <ColumnMenu columns={columns} onChange={handleColumnVisibilityChange} />
       </div>
 
-      <div style={S.wrap}>
+      {/* ---------- screen: editable list, never scrolls sideways ---------- */}
+      <div className="qtb-box no-print">
+        <div className="qtb-list">
+          {rows.length === 0 && <div className="qtb-empty">No items yet — add your first product below.</div>}
+          {rows.length > 0 && (
+            <div className="qtb-head" aria-hidden="true">
+              <span className="qtb-sr">#</span>
+              {columns.Image && <span className="qtb-img" />}
+              <span className="qtb-item" style={{ cursor: "default" }}>Item</span>
+              {columns.MRP && <span className="qtb-f mrp">MRP</span>}
+              {columns.Qty && <span className="qtb-f qty">Qty</span>}
+              {columns.Dist && <span className="qtb-f disc">Disc %</span>}
+              {columns.NetPrice && <span className="qtb-f net">Net price</span>}
+              {columns.Amount && <span className="qtb-f amt">Amount</span>}
+              <span className="qtb-acts" />
+            </div>
+          )}
+
+          {rows.map((row, index) => {
+            const qty = Number(row.qty) || 0;
+            const hasMrp = Number(row.mrp) > 0;
+            const meta = [
+              columns.Brand && row.brand,
+              row.unit,
+              columns.customerCode && row.customerCode && `Cust code: ${row.customerCode}`,
+              columns.customerDescription && row.customerDescription,
+            ].filter(Boolean).join(" · ");
+            return (
+              <div className="qtb-row" key={row.id}>
+                <span className="qtb-sr">{index + 1}</span>
+                {columns.Image && (
+                  <span className="qtb-img">
+                    {row.image && (
+                      <img src={imgSrc(row.image, API_URL)} alt="" loading="lazy"
+                        onError={(e) => (e.currentTarget.style.display = "none")} />
+                    )}
+                  </span>
+                )}
+
+                <button type="button" className="qtb-item" onClick={() => handleEditRow(index)} title="Edit item">
+                  {columns.ItemCode && <span className="qtb-code">{row.itemCode}</span>}
+                  <span>{row.itemName}</span>
+                  {meta && <span className="qtb-meta">{meta}</span>}
+                  {row.cct && CCT_MAP[String(row.itemCode).toUpperCase()] && <span className="qtb-meta">CCT: {row.cct}</span>}
+                  {hasRemarks(row.remarks) && <span className="qtb-meta">{row.remarks}</span>}
+                </button>
+
+                <div className="qtb-nums">
+                  {columns.MRP && <div className="qtb-f mrp" data-label="MRP">{plain(row.mrp)}</div>}
+                  {columns.Qty && (
+                    <div className="qtb-f qty" data-label="Qty">
+                      <div className="qtb-step">
+                        <button type="button" disabled={qty <= 1} aria-label={`Less ${row.itemCode}`}
+                          onClick={() => setQty(index, Math.max(1, qty - 1))}>−</button>
+                        {/* whole numbers only; an empty box goes back to 1 */}
+                        <input type="text" inputMode="numeric" value={row.qty} aria-label="Quantity"
+                          onFocus={selectAll}
+                          onChange={(e) => setQty(index, e.target.value.replace(/\D/g, ""))}
+                          onBlur={() => qty < 1 && setQty(index, 1)} />
+                        <button type="button" aria-label={`More ${row.itemCode}`}
+                          onClick={() => setQty(index, qty + 1)}>+</button>
+                      </div>
+                    </div>
+                  )}
+                  {columns.Dist && (
+                    <div className="qtb-f disc" data-label="Disc %">
+                      <input className="qtb-in" type="number" inputMode="decimal" min="0" max="100" step="any"
+                        value={row.discount} disabled={!hasMrp} aria-label="Discount %"
+                        title={hasMrp ? "" : "No MRP — use Edit to change the net price"}
+                        onFocus={selectAll} onWheel={(e) => e.currentTarget.blur()}
+                        onChange={(e) => setDiscount(index, e.target.value)} />
+                    </div>
+                  )}
+                  {columns.NetPrice && <div className="qtb-f net" data-label="Net price">{money(row.netPrice)}</div>}
+                  {columns.Amount && <div className="qtb-f amt" data-label="Amount">{money(row.amount)}</div>}
+                </div>
+
+                <div className="qtb-acts">
+                  <button type="button" className="qtb-act" onClick={() => handleEditRow(index)} aria-label="Edit" title="Edit">
+                    <Icon d={ICON.edit} /> <span>Edit</span>
+                  </button>
+                  <button type="button" className="qtb-act" onClick={() => handleEditCustomRow(index)} aria-label="Edit as custom" title="Edit as custom">
+                    <Icon d={ICON.custom} /> <span>Custom</span>
+                  </button>
+                  <button type="button" className="qtb-act del" onClick={() => handleDeleteRow(index)} aria-label="Delete" title="Delete">
+                    <Icon d={ICON.trash} /> <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+
+          {rows.length > 0 && columns.Amount && (
+            <div className="qtb-total">Subtotal <b>₹{money(totalAmount)}</b></div>
+          )}
+        </div>
+      </div>
+
+      {/* ---------- print only: the full table with every column ---------- */}
+      <div className="qtb-print">
         <table style={S.table}>
           <thead>
             <tr>
@@ -650,12 +853,11 @@ const QuotationTable = ({
               {columns.Dist && <th style={S.thNum}>Disc %</th>}
               {columns.NetPrice && <th style={S.thNum}>Net price</th>}
               {columns.Amount && <th style={S.thNum}>Amount</th>}
-              <th className="no-print" style={S.thActions}><span style={S.srOnly}>Actions</span></th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row, index) => (
-              <tr key={row.id} onMouseOver={rowOn} onMouseOut={rowOff}>
+              <tr key={row.id}>
                 <td style={S.tdMuted}>{index + 1}</td>
                 {columns.Image && (
                   <td style={S.td}>
@@ -663,7 +865,6 @@ const QuotationTable = ({
                       <img
                         src={imgSrc(row.image, API_URL)}
                         alt=""
-                        loading="lazy"
                         style={S.img}
                         onError={(e) => (e.currentTarget.style.display = "none")}
                       />
@@ -687,27 +888,8 @@ const QuotationTable = ({
                 {columns.Dist && <td style={S.tdNum}>{row.discount}</td>}
                 {columns.NetPrice && <td style={S.tdNum}>{money(row.netPrice)}</td>}
                 {columns.Amount && <td style={S.tdStrong}>{money(row.amount)}</td>}
-                <td className="no-print" style={S.td}>
-                  <div style={S.actions}>
-                    <button type="button" style={S.iconBtn} onMouseOver={iconOn} onMouseOut={iconOff} onClick={() => handleEditRow(index)} aria-label="Edit" title="Edit">
-                      <Icon d={ICON.edit} />
-                    </button>
-                    <button type="button" style={S.iconBtn} onMouseOver={iconOn} onMouseOut={iconOff} onClick={() => handleEditCustomRow(index)} aria-label="Edit as custom" title="Edit as custom">
-                      <Icon d={ICON.custom} />
-                    </button>
-                    <button type="button" style={S.iconBtn} data-danger="1" onMouseOver={iconOn} onMouseOut={iconOff} onClick={() => handleDeleteRow(index)} aria-label="Delete" title="Delete">
-                      <Icon d={ICON.trash} />
-                    </button>
-                  </div>
-                </td>
               </tr>
             ))}
-
-            {rows.length === 0 && (
-              <tr>
-                <td style={S.empty} colSpan={20}>No items yet — add your first product below.</td>
-              </tr>
-            )}
           </tbody>
           {rows.length > 0 && columns.Amount && (
             <tfoot>
@@ -722,10 +904,10 @@ const QuotationTable = ({
       </div>
 
       <div className="no-print" style={S.add}>
-        <button type="button" style={S.addBtn} onMouseOver={dimOn} onMouseOut={dimOff} onClick={() => setShowAddModal(true)}>
+        <button type="button" style={S.addBtn} onMouseOver={dimOn} onMouseOut={dimOff} onClick={() => openAdd(setShowAddModal)}>
           <Icon d={ICON.plus} /> Add product
         </button>
-        <button type="button" style={S.addGhost} onMouseOver={softOn} onMouseOut={softOff} onClick={() => setShowCusAddModal(true)}>
+        <button type="button" style={S.addGhost} onMouseOver={softOn} onMouseOut={softOff} onClick={() => openAdd(setShowCusAddModal)}>
           <Icon d={ICON.plus} /> Custom item
         </button>
       </div>
